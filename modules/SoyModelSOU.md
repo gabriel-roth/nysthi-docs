@@ -20,7 +20,7 @@ Each section picks a random voltage from 0 to 10 V at a regular rate. All values
 | **TIME** | Rate of the internal clock, from one voltage every 20 seconds to 50 per second. Default 0.5, about 1.5 per second. |
 | **HARD** | The random voltage, held until the next one. |
 | **SMOOTH** (output) | A smoothed version of HARD. The two sections do this differently: see below. |
-| **PROBABILTY**, **PROB.** | Controls the red and yellow outputs. It doesn't affect HARD or SMOOTH. |
+| **PROBABILTY** (spelled this way on the panel), **PROB.** | Controls the red and yellow outputs. It doesn't affect HARD or SMOOTH. |
 | **PULSE** (red jack) | A trigger when a new voltage is picked, with the chance set by PROBABILITY. |
 | **PULSE** (yellow jack) | A gate with the same chance. It stays high until a new voltage misses. |
 | **SMOOTH** (knob and jack, section 2 only) | Speed of the smoothing in section 2. |
