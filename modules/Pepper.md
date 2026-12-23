@@ -8,7 +8,7 @@ Pepper handles only text. It has no outputs and doesn't affect any signal.
 
 ![Pepper panel](images/Pepper.png)
 
-*Two scenes are stored, and the second, "chorus", is loaded.*
+*Two scenes are stored, and the second, "chorus," is loaded.*
 
 ## Basic use
 

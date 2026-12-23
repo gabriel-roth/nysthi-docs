@@ -21,7 +21,7 @@ The channels of a polyphonic cable fill the rows downward from the input it's pa
 
 ## Minimum and maximum
 
-In this mode, each row shows its minimum after "m" and its maximum after "M". Every sample is checked, so it catches audio peaks and spikes that are too short to see otherwise. The outputs still pass the current voltage.
+In this mode, "m" and "M" mark the minimum and maximum of each row. Every sample is checked, so it catches audio peaks and spikes that are too short to see otherwise. The outputs still pass the current voltage.
 
 Nothing is recorded while the mode is off. When you turn it on again, the old values are still there, so press MINMAX RESET to start a new measurement. The values aren't saved with the patch.
 
