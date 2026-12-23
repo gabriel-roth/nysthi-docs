@@ -1,6 +1,5 @@
 [
 {"id": "about", "kind": "about", "name": "About this documentation", "desc": "How it was tested, trigger inputs"},
-{"id": "tags", "kind": "about", "name": "Modules by tag", "desc": "Every VCV Library tag in use"},
 {"id": "tzop", "kind": "module", "slug": "TZOP", "name": "TZOP", "section": "TZ modules", "family": "", "tags": ["Oscillator", "Polyphonic"], "alias": " VCO Voltage controlled oscillator Poly", "desc": "FM Operator dx7 style, Sinusoid VCO", "w": 300, "h": 760, "pack": 0},
 {"id": "tzen", "kind": "module", "slug": "TZEN", "name": "TZEN Envelope", "section": "TZ modules", "family": "", "tags": ["Envelope generator", "Expander", "Polyphonic", "Voltage-controlled amplifier"], "alias": "TZEN Poly Amplifier VCA Voltage controlled amplifier", "desc": "Polyphonic ADSR linear and exponential, to use as expander for TZOP", "w": 240, "h": 760, "pack": 0},
 {"id": "tzmx", "kind": "module", "slug": "TZMX", "name": "TZMX FM Operators mixers", "section": "TZ modules", "family": "", "tags": ["Mixer", "Polyphonic"], "alias": "TZMX (FM Operators mixers) Poly", "desc": "polyphonic FM mixers for DX7 style algorithms composition", "w": 150, "h": 760, "pack": 0},
