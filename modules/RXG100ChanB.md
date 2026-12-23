@@ -38,7 +38,7 @@ The tone figures are relative to the default setting of 0.5.
 
 ## Boost
 
-Distortion of a 220 Hz sine wave, with the knobs at their defaults:
+Distortion of a 220 Hz sine wave, with the knobs at their defaults. This shows distortion only, not loudness. BOOST also adds about 16 dB of gain, so quiet signals are much quieter with it off:
 
 <!-- graph: rxgb -->
 <!-- fold -->

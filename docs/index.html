@@ -127,13 +127,25 @@ else window.graphs=(()=>{
    at.forEach((g,m)=>f.svg.append(sv('path',{d:'M'+P.map(t=>x(t).toFixed(2)+' '+y(g(t)).toFixed(2)).join('L'),class:'line s'+(m+1)})));
    hair(f,x(t));at.forEach((g,m)=>f.svg.append(sv('circle',{cx:x(t),cy:y(g(t)),r:5,class:'dot s'+(m+1)})));
    lines(f,w,2);say(f,[ms(t*1000),'after the step'],...at.map((g,m)=>[vo(g(t)),names[m],'s'+(m+1)]))})};
+ // An envelope drawn as it plays: attack, then decay (or a held level and release). The scale is each stage's set time, so a stage that finishes early is narrower.
+ const shape=(knob,values,start,end,hold)=>(host,D)=>{const f=frame(host,'Shape of the envelope',210),S=slider(f,knob,{min:0,max:values.length-1,step:1,value:start},i=>values[i]),X=D.x.map(v=>v/100);
+  f.go(w=>{S.show();const [A,B]=D.y[S.v],q=A.indexOf(null),a=q<0?1:X[q],b=a+hold,all=2+hold,W=w-f.L-f.R,h=f.H-f.B,x=t=>f.L+W*t/all,y=u=>h-(h-f.T)*u/10;
+   const P=[...X.map((v,i)=>[v,A[i]]).filter(p=>p[1]!=null&&p[0]<a),[a,10],...X.map((v,i)=>[b+v,B[i]]).filter(p=>p[1]!=null)],last=P[P.length-1][0];
+   const at=t=>{const i=P.findIndex(p=>p[0]>=t);if(i<0)return 0;if(!i)return P[0][1];const [t0,u]=P[i-1],[t1,v]=P[i];return t1===t0?v:u+(v-u)*(t-t0)/(t1-t0)};
+   axes(f,w,[],[0,5,10].map(u=>[y(u),u+' V']));
+   for(const t of hold?[a,b]:[a])f.svg.append(sv('line',{x1:x(t),x2:x(t),y1:f.T,y2:h,class:'grid'}));
+   for(const [t,n] of [[a/2,'attack'],...(hold?[[a+hold/2,'held']]:[]),[b+.5,end]])f.svg.append(sv('text',{x:x(t),y:h+18,'text-anchor':'middle'},n));
+   const d=P.map(p=>x(p[0]).toFixed(2)+' '+y(p[1]).toFixed(2)).join('L');
+   f.svg.append(sv('path',{d:`M${x(0)} ${h}L${d}L${x(last)} ${h}Z`,class:'area'}),sv('path',{d:'M'+d,class:'line s1'}));
+   const t=f.cur==null?a/2:Math.min(last,all*f.cur),u=at(t);hair(f,x(t));f.svg.append(sv('circle',{cx:x(t),cy:y(u),r:5,class:'dot s1'}));
+   say(f,[vo(u),''],...(t>a&&t<b?[['held','until the gate ends']]:[[pc(100*(t<=a?t:t-b)),`of the ${t<=a?'attack':end} time`]]))})};
  // One or more measured lines over one control. SPECS says how to draw each: t title, x and y axes (n name, f format, k format on the axis, log, lo, hi, tk ticks),
  // s names of the lines, d the setting to start at, p a second control (v its positions, d the one to start at, menu for a list), none what a missing value means.
+ // In y, fit makes a linear axis from 0 that rescales to the line shown, and map converts the stored values.
  const T=v=>v<9.5e-5?'< 0.1 ms':v<119.5?ms(v*1000):`${+(v/60).toPrecision(2)} min`,TK=v=>v<.9995?`${+(v*1000).toPrecision(3)} ms`:v+' s',D2=v=>v.toFixed(2),V=v=>neg(+v.toFixed(2))+' V',dB=v=>neg(+v.toFixed(Math.abs(v)<9.95?1:0))+' dB',pc=v=>Math.round(v)+'%',p1=v=>(v<9.95?+v.toFixed(1):Math.round(v))+'%',
-  set=(n,o)=>({n,f:D2,k:v=>String(v),lo:0,hi:1,tk:[0,.2,.4,.6,.8,1],...o}),time=(lo,hi)=>({f:T,k:TK,log:1,lo,hi}),volts=(lo,hi,tk)=>({f:V,k:v=>neg(v)+' V',lo,hi,tk}),hzx={f:hz,k:hz,log:1},
+  set=(n,o)=>({n,f:D2,k:v=>String(v),lo:0,hi:1,tk:[0,.2,.4,.6,.8,1],...o}),time=(lo,hi)=>({f:T,k:TK,log:1,lo,hi}),fit={f:T,k:v=>v?ms(v*1000):'0',fit:1},volts=(lo,hi,tk)=>({f:V,k:v=>neg(v)+' V',lo,hi,tk}),hzx={f:hz,k:hz,log:1},
   RG=['1 second','10 second','100 second'],adsr=n=>({t:'Time by knob setting',x:set('Setting'),y:time(.001,1000),s:['for 10 V'],d:.2,p:{n:'Time Range',v:RG,d:1,menu:1,all:1}}),
   drive=(n,d,o)=>({t:'Distortion by input level',x:{n:'Input peak',f:V,k:v=>v+' V',log:1,lo:.01,hi:10,tk:[.01,.1,1,10]},y:{f:p1,k:pc,lo:0,hi:60,tk:[0,20,40,60]},s:['distortion'],d:5,p:{n,v:Array.from({length:11},(_,i)=>(i/10).toFixed(1)),d},none:'silent',...o}),
-  env=n=>({t:'Shape of the envelope',x:{n:'Time elapsed',f:pc,k:pc,lo:0,hi:100,tk:[0,25,50,75,100]},y:volts(0,10,[0,5,10]),s:['attack','decay'],d:50,none:'finished',p:n}),
   SPECS={
   ad:{t:'Time by knob setting',x:set('ATTACK or DECAY'),y:time(.001,10),d:.2},
   ad8:{t:'Time by total setting',x:set('Total',{hi:1.2,tk:[0,.2,.4,.6,.8,1,1.2]}),y:time(.001,10),d:.2},
@@ -141,7 +153,7 @@ else window.graphs=(()=>{
   dahd:{t:'Time by knob setting',x:set('Setting'),y:time(.0001,10),s:['DELAY, HOLD','ATTACK, DECAY'],d:.4},
   bz:{t:'Length of the envelope',x:set('DURATION'),y:time(.001,100),d:.48,p:{n:'Range',v:['0.001 to 0.1 s','0.1 to 1 s','1 to 10 s','10 to 60 s'],d:1,menu:1,all:1}},
   en:adsr(),tzen:adsr(),adsr:adsr(),
-  hands:{t:'Glide time by PORTA',x:set('PORTA'),y:time(.001,1000),s:['normal','old scaling'],d:.5},
+  hands:{t:'Time to glide 90% of the way',x:set('PORTA'),y:time(.001,1000),s:['normal','old scaling'],d:.5},
   follower:{t:'Time to move by 5 V',x:set('ATT or REL'),y:time(.0001,1000),d:.4},
   slopemin:{src:'slope',only:0,t:'Slowest movement detected',x:set('SENSE',{lo:.15,hi:.8,tk:[.2,.3,.4,.5,.6,.7,.8]}),y:{f:v=>`${v<10?+v.toPrecision(2):Math.round(v).toLocaleString('en-US')} V/s`,k:v=>v.toLocaleString('en-US'),log:1,lo:.1,hi:10000},d:.4},
   slopehold:{src:'slope',only:1,t:'How long the gate stays high after a 1 V step',x:set('SENSE',{lo:.15,hi:.8,tk:[.2,.3,.4,.5,.6,.7,.8]}),y:time(.0001,10),d:.4},
@@ -152,16 +164,14 @@ else window.graphs=(()=>{
   needle:{t:'Time from the edge to the center',x:set('SMOOTH NEEDLE',{lo:.3,hi:.75,tk:[.3,.4,.5,.6,.7]}),y:time(.01,1000),d:.6},
   p2v:{t:'Time to reach 90% of a new pitch',x:set('Knob',{hi:.6,tk:[0,.1,.2,.3,.4,.5,.6]}),y:{f:T,k:TK,lo:0,hi:1.5,tk:[0,.5,1,1.5]},d:0},
   platedecay:{t:'Time to fade by 60 dB',x:set('DECAY'),y:{f:T,k:v=>v+' s',lo:0,hi:20,tk:[0,5,10,15,20]},d:.9},
-  clockable:{t:'Delay time with TIME at 0.1 s',x:{n:'CV',f:V,k:v=>neg(v),lo:-5,hi:10,tk:[-5,0,5,10]},y:time(.0001,1000),d:1,p:{n:'Mode',v:['Old style','Exponential','Inverse Exponential','Logaritmic','Linear'],d:0,menu:1,all:1}},
-  xatto:{t:'Delay time set to 100 ms',x:{n:'CV',f:V,k:String,lo:0,hi:10,tk:[0,2,4,6,8,10]},y:time(.0001,100),d:1,p:{n:'Mode',v:['Exponential','Inverse Exponential','Logaritmic','Linear'],d:0,menu:1,all:1}},
-  adshape:env({n:'LIN-EXP',v:Array.from({length:21},(_,i)=>(i/20).toFixed(2)),d:10}),
-  asrshape:{...env({n:'LIN-EXP, channel and GLOBAL',v:Array.from({length:21},(_,i)=>i===0?'both centered':i===10?'one fully right':i===20?'both fully right':i*5+'%'),d:0}),s:['attack','release']},
+  clockable:{t:'Delay time with TIME at 0.1 s',x:{n:'CV',f:V,k:v=>neg(v),lo:-5,hi:10,tk:[-5,0,5,10]},y:fit,d:1,p:{n:'Mode',v:['Old style','Exponential','Inverse Exponential','Logaritmic','Linear'],d:0,menu:1}},
+  xatto:{t:'Delay time set to 100 ms',x:{n:'CV',f:V,k:String,lo:0,hi:10,tk:[0,2,4,6,8,10]},y:fit,d:1,p:{n:'Mode',v:['Exponential','Inverse Exponential','Logaritmic','Linear'],d:0,menu:1}},
   fader:{t:'Level during a fade in',x:{n:'Time elapsed',f:pc,k:pc,lo:0,hi:100,tk:[0,25,50,75,100]},y:{f:p1,k:pc,lo:0,hi:100,tk:[0,50,100]},s:['normal','FADE EXP'],d:50},
   dynamo:{t:'Output with the threshold at 2.5 V',x:{n:'Input',f:V,k:v=>v+' V',lo:0,hi:15,tk:[0,5,10,15]},y:volts(0,15,[0,5,10,15]),s:['output'],d:10,p:{n:'RATIO',v:['0.2','0.5','1','1.5','2','3','4','6','10','20'],d:4}},
   modulo:{t:'Output with STEP SIZE at 1 V and 9 STEPS',x:{n:'Input',f:V,k:v=>v+' V',lo:0,hi:12,tk:[0,2,4,6,8,10,12]},y:volts(-10,30,[-10,0,10,20,30]),s:['+','−'],d:2.5,p:{n:'INITIATION',v:Array.from({length:9},(_,i)=>i/4+' V'),d:4}},
   swing:{t:'Needle swing for a ±5 V sine wave',x:{n:'LFO rate',f:v=>`${+v.toPrecision(2)} Hz`,k:v=>v+' Hz',log:1,lo:.1,hi:50,tk:[.1,1,10,50]},y:{f:v=>'±'+vo(v),k:v=>v+' V',lo:0,hi:5,tk:[0,2.5,5]},d:1,p:{n:'SENS.',v:['4 ms','10 ms','20 ms','50 ms','100 ms','200 ms','500 ms','1 s'],d:4}},
   modindex:{t:'Change in speed by MODINDEX',x:set('MODINDEX'),y:{f:v=>'±'+(v<.005?0:+v.toPrecision(2)),k:v=>v?'±'+v:'0',lo:0,hi:100,tk:[0,50,100]},d:.5},
-  m1:{t:'Level by knob position',x:set('Knob',{hi:2,tk:[0,.5,1,1.5,2]}),y:{f:dB,k:v=>neg(v)+' dB',lo:-60,hi:20,tk:[-60,-40,-20,0,20]},s:['exponential','normal'],d:1,none:'silent'},
+  m1:{t:'Gain by knob position',x:set('Knob',{hi:2,tk:[0,.5,1,1.5,2]}),y:{f:v=>v?`×${+v.toPrecision(2)} (${dB(20*Math.log10(v))})`:'silent',k:v=>'×'+v,lo:0,hi:8,tk:[0,2,4,6,8],map:v=>v==null?0:10**(v/20)},s:['exponential','normal'],d:1},
   tzmx:{t:'Real level and the tooltip',x:{n:'Knob',f:v=>Math.round(v*50)+'% of the way',k:v=>v*50+'%',lo:0,hi:2,tk:[0,.5,1,1.5,2]},y:{f:dB,k:v=>neg(v)+' dB',lo:-40,hi:10,tk:[-40,-30,-20,-10,0,10]},s:['real level','tooltip'],d:1.4,none:'silent'},
   vugain:{t:'Gain by knob position',x:set('Knob',{hi:2,tk:[0,.5,1,1.5,2]}),y:{f:v=>v?`×${+v.toFixed(2)} (${neg(Math.round(20*Math.log10(v)))} dB)`:'silent',k:v=>'×'+v,lo:0,hi:4,tk:[0,1,2,3,4]},d:1},
   bar:{t:'Bar height by voltage',x:{n:'Steady voltage',f:V,k:v=>v+' V',log:1,lo:.1,hi:7,tk:[.1,.5,1,2,5]},y:{f:pc,k:pc,lo:0,hi:100,tk:[0,50,100]},d:1},
@@ -179,14 +189,15 @@ else window.graphs=(()=>{
   rxgb:drive('',0,{s:['BOOST on','BOOST off'],p:undefined})};
  SPECS.magister.p.v[0]='0.01';SPECS.smash.p.v[0]='0.01';SPECS.rxga.p.v.shift();
  const curve=(host,S,data)=>{const D=data[S.src||host.dataset.graph],X=D.x,f=frame(host,S.t,S.H||210),N=X.length,near=v=>X.reduce((a,q,i)=>Math.abs(q-v)<Math.abs(X[a]-v)?i:a,0),lg=(A,v)=>A.log?Math.log(v/A.lo)/Math.log(A.hi/A.lo):(v-A.lo)/(A.hi-A.lo);
-  const tk=S.y.tk||(()=>{const a=Math.round(Math.log10(S.y.lo)),b=Math.round(Math.log10(S.y.hi)),q=b-a>5?2:1;return Array.from({length:Math.floor((b-a)/q)+1},(_,i)=>+(10**(a+i*q)).toPrecision(1))})();f.L=Math.max(30,...tk.map(v=>S.y.k(v).length*7+(S.y.k(v).endsWith('%')?16:10)));
+  let A=S.y,tk=A.fit?[]:A.tk||(()=>{const a=Math.round(Math.log10(S.y.lo)),b=Math.round(Math.log10(S.y.hi)),q=b-a>5?2:1;return Array.from({length:Math.floor((b-a)/q)+1},(_,i)=>+(10**(a+i*q)).toPrecision(1))})();const room=()=>{f.L=Math.max(30,...tk.map(v=>S.y.k(v).length*7+(S.y.k(v).endsWith('%')?16:10)))};room();
   // The slider spans the plot, so its handle sits under the hairline. Unevenly spaced points need a slider that moves by position.
   const pos=X.map(v=>lg(S.x,v)),even=pos.every((p,i)=>Math.abs(p-pos[0]-(pos[N-1]-pos[0])*i/(N-1))<.01);
   const P=slider(f,S.x.n,{min:0,max:N-1,step:1,value:near(S.d)},i=>S.x.f(X[i]),even?null:pos);let M=null;f.ctl.classList.add('fit');
   if(S.p&&S.p.menu){const id='g'+n++,m=el('select',{id});S.p.v.forEach((v,i)=>m.append(el('option',{value:i},v)));m.value=S.p.d;m.onchange=()=>f.draw();f.undo.push(()=>{m.value=S.p.d});f.ctl.append(el('div',{className:'sl'},el('label',{htmlFor:id},S.p.n),m));M={get v(){return +m.value},show(){}}}
   else if(S.p)M=slider(f,S.p.n,{min:0,max:S.p.v.length-1,step:1,value:S.p.d},i=>S.p.v[i]);
-  const rows=i=>{let y=S.p?D.y[i]:D.y;if(!Array.isArray(y[0]))y=[y];return S.only==null?y:[y[S.only]]};
-  f.go(w=>{const W=w-f.L-f.R,h=f.H-f.B,x=v=>f.L+W*lg(S.x,v),y=v=>h-(h-f.T)*lg(S.y,v),id='c'+n++;
+  const rows=i=>{let y=S.p?D.y[i]:D.y;if(!Array.isArray(y[0]))y=[y];if(S.y.map)y=y.map(r=>r.map(S.y.map));return S.only==null?y:[y[S.only]]};
+  f.go(w=>{if(S.y.fit){const m=Math.max(...rows(M?M.v:0).flat()),s=steps(m)[1],c=Math.ceil(m/s-1e-9);A={...S.y,lo:0,hi:c*s};tk=Array.from({length:c+1},(_,i)=>i*s);room()}
+   const W=w-f.L-f.R,h=f.H-f.B,x=v=>f.L+W*lg(S.x,v),y=v=>h-(h-f.T)*lg(A,v),id='c'+n++;
    if(f.cur!=null){const p=f.L+W*f.cur;let b=0;X.forEach((v,i)=>{if(Math.abs(x(v)-p)<Math.abs(x(X[b])-p))b=i});P.v=b;f.cur=null}
    f.ctl.style.setProperty('--l',f.L+W*pos[0]+'px');f.ctl.style.setProperty('--r',f.R+W*(1-pos[N-1])+'px');P.show();M?.show();const i=P.v,k=M?M.v:0;
    axes(f,w,(S.x.tk||[]).map(v=>[x(v),S.x.k(v)]),tk.map(v=>[y(v),S.y.k(v)]));
@@ -194,9 +205,11 @@ else window.graphs=(()=>{
    const line=(r,cls)=>{let d='',on=false;r.forEach((v,j)=>{if(v==null||S.y.log&&v<=0){on=false;return}d+=(on?'L':'M')+x(X[j]).toFixed(1)+' '+Math.min(2*f.H,Math.max(-f.H,y(v))).toFixed(1);on=true});f.svg.append(sv('path',{d,class:cls,'clip-path':`url(#${id})`}))};
    if(S.p?.all)S.p.v.forEach((_,j)=>{if(j!==k)rows(j).forEach(r=>line(r,'line other'))});
    const g=rows(k);g.forEach((r,m)=>line(r,'line s'+(m+1)));hair(f,x(X[i]));
-   g.forEach((r,m)=>{const v=r[i];if(v!=null&&v>=S.y.lo&&v<=S.y.hi*1.0001)f.svg.append(sv('circle',{cx:x(X[i]),cy:y(v),r:5,class:'dot s'+(m+1)}))});
+   g.forEach((r,m)=>{const v=r[i];if(v!=null&&v>=A.lo&&v<=A.hi*1.0001)f.svg.append(sv('circle',{cx:x(X[i]),cy:y(v),r:5,class:'dot s'+(m+1)}))});
    lines(f,w,g.length);say(f,[S.x.f(X[i]),S.x.n],...g.map((r,m)=>[r[i]==null?S.none||'none':S.y.f(r[i]),g.length>1?S.s[m]:S.s?S.s[0]:'',g.length>1?'s'+(m+1):null]))})};
- const kinds={taps,lpg,dx7:env3,sl:slew};let data;
+ const kinds={taps,lpg,dx7:env3,sl:slew,
+  adshape:shape('LIN-EXP',Array.from({length:21},(_,i)=>(i/20).toFixed(2)),10,'decay',0),
+  asrshape:shape('LIN-EXP, channel and GLOBAL',Array.from({length:21},(_,i)=>i===0?'both centered':i===10?'one fully right':i===20?'both fully right':i*5+'%'),0,'release',.4)};let data;
  return (root,get)=>{for(const h of root.querySelectorAll('[data-graph]')){const k=h.dataset.graph;(data??=get('graphs.json')).then(d=>{if(h.isConnected){h.textContent='';kinds[k]?kinds[k](h,d[k]):curve(h,SPECS[k],d)}}).catch(()=>{data=null;h.textContent='The graph didn’t load. The table below has the figures.';for(const t of root.querySelectorAll('details.fold'))t.open=true})}}
 })();
 
