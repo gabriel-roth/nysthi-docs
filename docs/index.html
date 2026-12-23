@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NYSTHI documentation</title>
+<meta name="description" content="Unofficial guide to all 149 modules in the NYSTHI plugin for VCV Rack: controls, behavior, bugs, and gotchas.">
+<meta name="claude:search" content="Unofficial manual for the NYSTHI plugin for VCV Rack. Search or browse 149 modules by family or VCV Library tag and open a tested guide to its controls, behavior, bugs, and gotchas. Looks like a slate-blue synthesizer panel with module pictures. Also: module reference, plugin manual.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151b1e);--ink:light-dark(#14191b,#e8edee);--soft:light-dark(#526066,#a3b1b7);--line:light-dark(#d3dadd,#33403f);--slate:light-dark(#54686f,#3b4b51);--link:light-dark(#0a58a8,#7dbdf5);--tint:light-dark(#edf1f2,#1f282c);--jack:#ff5a34}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.name{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.08;text-wrap:balance}
+h1{overflow-wrap:anywhere;font-size:clamp(34px,8vw,50px);margin:0 0 12px}h2{font-size:27px;margin:38px 0 10px}h3{font-size:21px;margin:26px 0 8px}
+a{color:var(--link)}img{max-width:100%}pre,.scroll{overflow-x:auto}code{font-size:.88em;overflow-wrap:anywhere}pre{background:var(--tint);padding:12px;border-radius:6px;font-size:13px;white-space:pre-wrap}
+header{background:var(--slate);color:#fff;padding:26px max(5vw,16px) 0}header p{margin:0 0 18px;max-width:60ch}
+.row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:20px;margin-right:calc(-1*max(5vw,16px))}
+.row a{flex:none;scroll-snap-align:start}.row img{height:min(46vh,340px);width:auto;max-width:none;display:block;box-shadow:0 5px 12px #0006}
+nav{position:sticky;top:0;z-index:2;background:var(--slate);color:#fff;padding:0 max(5vw,16px);display:flex;gap:18px;align-items:center;min-height:48px;overflow:hidden}
+nav a{color:#fff;font-weight:600;text-decoration:none;padding:12px 0;flex:none}nav span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;opacity:.85}
+main{max-width:1240px;margin:auto;padding:22px max(5vw,16px) 80px}
+article{max-width:760px}article>p img{display:block;height:auto;object-fit:contain;max-height:78vh;width:auto;margin:20px auto;box-shadow:0 3px 14px #0004}
+input{width:100%;font:16px Barlow,sans-serif;min-height:46px;padding:0 14px;border:2px solid var(--slate);border-radius:6px;background:var(--bg);color:var(--ink)}
+:focus-visible{outline:3px solid var(--jack);outline-offset:2px}
+.list{columns:3 300px;column-gap:36px;margin-top:6px}.fam{break-inside:avoid;margin:0 0 24px}.fam h2{margin:18px 0 4px;font-size:23px;border-bottom:3px solid var(--slate);padding-bottom:4px}
+.fam a{display:block;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}.fam .name{font-size:20px;font-weight:700}.fam small{display:block;color:var(--soft);font-size:14px;line-height:1.35}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15.5px}th,td{text-align:start;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}th{font-weight:600;color:var(--soft)}td:last-child{padding-right:0}
+.scroll table{width:max-content;min-width:100%}li{margin:7px 0}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft)}.stack td:empty{display:none}}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.tags button,.tags a{font:500 15px Barlow,sans-serif;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--slate);border-radius:22px;background:var(--bg);color:var(--ink);text-decoration:none;cursor:pointer}.tags button[aria-pressed=true]{background:var(--slate);color:#fff}.tags .clear{border-color:transparent;color:var(--link);text-decoration:underline}
+summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--link)}summary::before{content:"+";width:1em}details[open] summary::before{content:"–"}
+.fam h3{margin:14px 0 0;font-size:17px;color:var(--soft)}.fam h3.end{height:0;border-top:3px solid var(--line);margin-top:14px}
+.graph{--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);margin:16px 0;min-height:300px}
+.graph .gt{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600;margin:0 0 6px}.graph svg{display:block;width:100%;touch-action:pan-y;cursor:crosshair}.graph text{font:13px Barlow,sans-serif;fill:var(--soft)}
+.graph .grid{stroke:var(--line);opacity:.7}.graph .tick{stroke:var(--soft)}.graph .hair{stroke:var(--soft)}.graph .line{fill:none;stroke-width:2;stroke-linejoin:round}.graph .area{fill:var(--s1);opacity:.14}.graph .gate{fill:var(--soft)}
+.graph .stem{stroke:var(--s1);stroke-width:2}.graph .off{opacity:.45}.graph .dot{stroke:var(--bg);stroke-width:2}.graph .line.other{stroke:var(--soft);stroke-width:1.5;opacity:.4}.graph select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 10px;justify-self:end;max-width:100%}.graph .line.s1{stroke:var(--s1)}.graph .line.s2{stroke:var(--s2)}.graph .line.s3{stroke:var(--s3)}.graph .dot.s1{fill:var(--s1)}.graph .dot.s2{fill:var(--s2)}.graph .dot.s3{fill:var(--s3)}
+.read{display:flex;flex-wrap:wrap;gap:2px 18px;min-height:28px;margin:8px 0 6px;color:var(--soft);font-variant-numeric:tabular-nums}.read b{color:var(--ink);font-weight:600}.read i{display:inline-block;width:16px;height:3px;margin-right:7px;vertical-align:middle}.read .s1{background:var(--s1)}.read .s2{background:var(--s2)}.read .s3{background:var(--s3)}
+.ctl.two{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}.ctl.two .sl:last-child{grid-column:1/-1}.sl{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:8px;font-size:15px}.sl label{font-weight:600;align-self:center}.sl output{color:var(--soft);font-variant-numeric:tabular-nums}.sl input{flex:0 0 100%;min-height:40px;height:40px;padding:0;margin:0;border:0;background:none;accent-color:var(--link)}
+.gt button,.ctl button{font:500 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--slate);border-radius:22px;background:var(--bg);color:var(--ink);cursor:pointer}.ctl button[aria-pressed=true]{background:var(--slate);color:#fff}
+</style></head><body>
+<div id="top"><header><h1>NYSTHI documentation</h1><p id="sum">Unofficial guides to the modules in NYSTHI 2.4.23 for VCV Rack.</p><div class="row" id="row"></div></header></div>
+<nav id="bar" hidden><a href="#home">All modules</a><span id="where"></span></nav>
+<main id="main"><p>Loading…</p></main>
+<script>
+// The interactive graphs. build_site.py puts this file inside the page; the curves come from data.json (see measure.py).
+// DX7 ENVELOPE: v = [4 rates, 4 levels], gate in seconds. Returns the moves the envelope makes and its voltage at any time.
+const dx7=(D,v,gate)=>{
+ const at=(a,x)=>{const i=Math.round(x*50);return a[i]},lv=i=>Math.max(-117,at(D.level,v[3+i])),volt=d=>d<=-116.9?0:10*10**(d/20);
+ const move=(t,from,to,r)=>{const up=to>from,k=at(up?D.up:D.down,r),top=to+D.top,len=up?Math.log((top-from)/D.top)/k:(from-to)/k;
+  return {t,from,to,len,db:s=>s>=len?to:up?top-(top-from)*Math.exp(-k*s):from-k*s}};
+ const m=[];let t=0,x=lv(4);
+ for(let i=1;i<4;i++){const q=move(t,x,lv(i),v[i-1]);m.push(q);t+=q.len;x=q.to}
+ const on=s=>{let q=m[0];for(const k of m)if(s>=k.t)q=k;return q.db(s-q.t)},end=on(gate),rel=move(gate,end,lv(4),v[3]);
+ return {moves:m,rel,volt,at:s=>volt(s<gate?on(s):rel.db(s-gate))}};
+if(typeof module!=='undefined')module.exports={dx7};
+else window.graphs=(()=>{
+ const NS='http://www.w3.org/2000/svg',el=(n,a={},...k)=>{const e=document.createElement(n);for(const i in a)i in e&&i!=='list'?e[i]=a[i]:e.setAttribute(i,a[i]);e.append(...k);return e},
+ sv=(n,a,t)=>{const e=document.createElementNS(NS,n);for(const i in a)e.setAttribute(i,a[i]);if(t!=null)e.textContent=t;return e},
+ neg=s=>String(s).replace('-','−'),
+ ms=x=>x<.995?`${+x.toPrecision(2)} ms`:x<999.5?`${+x.toPrecision(x<9.95?2:3)} ms`:`${+(x/1000).toPrecision(3)} s`,
+ hz=f=>f<999.5?`${Math.round(f)} Hz`:`${+(f/1000).toPrecision(f<9950?2:3)} kHz`,
+ vo=x=>x<.005?'0 V':`${+x.toFixed(x<.1?2:x<9.95?1:0)} V`;
+ let n=0;
+ // A frame with a plot, a readout under it, and sliders. draw(g,w,h) returns {x:px→readout text and marks}.
+ const frame=(host,label,H)=>{const svg=sv('svg',{role:'img','aria-label':label,tabindex:0,height:H}),out=el('div',{className:'read'}),ctl=el('div',{className:'ctl'});const rs=el('button',{type:'button',textContent:'Reset'});rs.setAttribute('aria-label','Reset graph: '+label);host.append(el('div',{className:'gt'},el('span',{},label),rs),svg,out,ctl);
+  const f={svg,out,ctl,H,cur:null,L:44,R:8,T:10,B:26,undo:[]};rs.onclick=()=>{f.undo.forEach(u=>u());f.cur=null;f.draw()};
+  const move=e=>{const r=svg.getBoundingClientRect();f.cur=Math.min(1,Math.max(0,(e.clientX-r.left-f.L)/(r.width-f.L-f.R)));f.draw()};
+  svg.onpointerdown=move;svg.onpointermove=e=>{if(e.pointerType==='mouse'||e.buttons)move(e)};svg.onpointerleave=e=>{if(e.pointerType==='mouse'){f.cur=null;f.draw()}};
+  svg.onkeydown=e=>{const d={ArrowLeft:-.02,ArrowRight:.02}[e.key];if(!d)return;e.preventDefault();f.cur=Math.min(1,Math.max(0,(f.cur??.5)+d));f.draw()};
+  f.go=draw=>{let w=0;f.draw=()=>{w=svg.clientWidth||340;svg.setAttribute('viewBox',`0 0 ${w} ${H}`);svg.replaceChildren();draw(w)};new ResizeObserver(()=>{if(svg.clientWidth!==w)f.draw()}).observe(svg);f.draw()};
+  return f};
+ const slider=(f,name,a,fmt)=>{const id='g'+n++,o=el('output',{htmlFor:id}),i=el('input',{type:'range',id,min:a.min,max:a.max,step:a.step});i.value=a.value;
+  const show=()=>{o.textContent=fmt(+i.value);i.setAttribute('aria-valuetext',o.textContent)};i.oninput=()=>f.draw();f.undo.push(()=>{i.value=a.value});
+  f.ctl.append(el('div',{className:'sl'},el('label',{htmlFor:id},name),o,i));return {get v(){return +i.value},set v(q){i.value=q},show}};
+ const axes=(f,w,xs,ys)=>{const b=f.H-f.B;for(const [y,t] of ys){f.svg.append(sv('line',{x1:f.L,x2:w-f.R,y1:y,y2:y,class:'grid'}),sv('text',{x:f.L-7,y:y+4,'text-anchor':'end'},t))}
+  let last=-99;for(const [x,t] of xs){f.svg.append(sv('line',{x1:x,x2:x,y1:b,y2:b+4,class:'tick'}));const half=t.length*3.6;if(x-half>last+6){const e=x+half>w,s=sv('text',{x:e?w-1:x,y:b+18,'text-anchor':e?'end':'middle'},t);f.svg.append(s);last=x+half}}
+  f.svg.append(sv('line',{x1:f.L,x2:w-f.R,y1:b,y2:b,class:'tick'}))};
+ const hair=(f,x)=>f.svg.append(sv('line',{x1:x,x2:x,y1:f.T,y2:f.H-f.B,class:'hair'}));
+ const steps=max=>{const p=10**Math.floor(Math.log10(max/3)),s=[1,2,5,10].map(k=>k*p).find(k=>max/k<=5);return Array.from({length:Math.floor(max/s+1e-9)+1},(_,i)=>i*s)};
+ const say=(f,...parts)=>f.out.replaceChildren(...parts.map(([v,l,c])=>{const s=el('span',{});if(c)s.append(el('i',{className:c}));s.append(el('b',{},v),' '+l);return s}));
+ const lines=(f,w,n)=>{f.out.style.minHeight=w<420&&n>1?'56px':''};
+
+ const taps=(host,D)=>{const f=frame(host,'When each tap plays',190);
+  const N=slider(f,'WORMHOLIZER',{min:1,max:48,step:1,value:24},v=>`${v} tap${v>1?'s':''}`),T=slider(f,'TUNNELIZER',{min:0,max:50,step:1,value:13},v=>v===13?'26% (default)':`${v*2}%`);
+  let log=true;const b=el('button',{type:'button',textContent:'Spread out the early taps'});b.setAttribute('aria-pressed','true');const stretch=v=>{log=v;b.setAttribute('aria-pressed',v)};b.onclick=()=>{stretch(!log);f.draw()};f.undo.push(()=>stretch(true));f.ctl.append(b);
+  f.go(w=>{N.show();T.show();const t=D[T.v].slice(0,N.v),W=w-f.L-f.R,h=f.H-f.B,x=v=>f.L+W*(log?Math.log(v/.1)/Math.log(1e4):v/1000),y=v=>h-(h-f.T)*v,a=1/Math.sqrt(N.v);
+   axes(f,w,(log?[.1,1,10,100,1000]:[0,200,400,600,800,1000]).map(v=>[x(v),v===1000?'1 s':v+(v?' ms':'')]),[[y(0),'0'],[y(.5),'50%'],[y(1),'100%']]);
+   let k=-1;if(f.cur!=null){const p=f.L+W*f.cur;t.forEach((v,i)=>{if(k<0||Math.abs(x(v)-p)<Math.abs(x(t[k])-p))k=i})}
+   t.forEach((v,i)=>f.svg.append(sv('line',{x1:x(v),x2:x(v),y1:h,y2:y(a),class:'stem'+(k<0?'':i===k?' on':' off')})));
+   if(k>=0){f.svg.append(sv('circle',{cx:x(t[k]),cy:y(a),r:5,class:'dot s1'}));say(f,[ms(t[k]),`tap ${k+1} of ${t.length}`],[Math.round(a*100)+'%','level'])}
+   else say(f,[ms(t[0]),'first tap'],...(t.length>1?[[ms(t[t.length-1]),'last tap']]:[]),[Math.round(a*100)+'%','level of each'])})};
+
+ const lpg=(host,D)=>{const f=frame(host,'Gain in each mode',240),names=['both','vcf','vca'],F=D.f,lo=-80,hi=0;
+  const S=slider(f,'level',{min:0,max:40,step:1,value:20},v=>String(v/4));
+  f.go(w=>{S.show();const W=w-f.L-f.R,h=f.H-f.B,x=v=>f.L+W*Math.log(v/20)/Math.log(1000),y=v=>f.T+(h-f.T)*(hi-Math.max(lo-20,v))/(hi-lo),id='c'+n++;
+   axes(f,w,[[20,'20 Hz'],[100,'100'],[1000,'1 kHz'],[10000,'10 kHz']].map(([v,t])=>[x(v),t]),[0,-20,-40,-60,-80].map(v=>[y(v),neg(v)+(v?'':' dB')]));
+   const c=sv('clipPath',{id});c.append(sv('rect',{x:f.L,y:f.T-3,width:W,height:h-f.T+3}));f.svg.append(c);
+   const g=D.g.map(m=>m[S.v]);g.forEach((r,m)=>f.svg.append(sv('path',{d:'M'+r.map((v,i)=>x(F[i]).toFixed(1)+' '+y(v).toFixed(1)).join('L'),class:'line s'+(m+1),'clip-path':`url(#${id})`})));
+   const i=f.cur==null?F.reduce((a,v,j)=>Math.abs(Math.log(v/1000))<Math.abs(Math.log(F[a]/1000))?j:a,0):Math.round(f.cur*(F.length-1));
+   hair(f,x(F[i]));g.forEach((r,m)=>{if(r[i]>=lo)f.svg.append(sv('circle',{cx:x(F[i]),cy:y(r[i]),r:5,class:'dot s'+(m+1)}))});
+   say(f,[hz(F[i]),''],...g.map((r,m)=>[neg(Math.round(r[i])||0)+' dB',names[m],'s'+(m+1)]))})};
+
+ const env3=(host,D)=>{const f=frame(host,'The envelope at any setting',230),st=[1,2,3,4];f.B=40;f.ctl.classList.add('two');let e,G;
+  const mv=i=>i<3?e.moves[i]:e.rel,dur=i=>{const q=mv(i);if(q.len===0)return 'no move';return ms(1000*(q.to<q.from-40?q.len*40/(q.from-q.to):q.len))};
+  const ctl=st.map(i=>[slider(f,'RATE '+i,{min:0,max:1,step:.02,value:[.8,.5,.4,.3][i-1]},v=>`${v.toFixed(2)} · ${dur(i-1)}`),slider(f,'LEVEL '+i,{min:0,max:1,step:.02,value:[1,.8,.3,0][i-1]},v=>`${v.toFixed(2)} · ${vo(e.volt(Math.max(-117,D.level[Math.round(v*50)])))}`)]);
+  const L=[1,2,5,10,20,50,100,200,300,500,1000,2000,3000,5000,10000,20000],gate=slider(f,'Gate length',{min:0,max:L.length-1,step:1,value:8},v=>ms(L[v]));
+  f.go(w=>{G=L[gate.v]/1000;const v=[...ctl.map(c=>c[0].v),...ctl.map(c=>c[1].v)];e=dx7(D,v,G);ctl.flat().forEach(c=>c.show());gate.show();
+   const q=e.rel,tail=q.to>=q.from?q.len:q.from<=-40?0:q.len*(q.from-Math.max(q.to,-40))/(q.from-q.to),all=(G+Math.max(tail,G*.12))*1.03,W=w-f.L-f.R,h=f.H-f.B,x=t=>f.L+W*t/all,y=u=>h-(h-f.T)*u/10;
+   axes(f,w,steps(all).map(t=>[x(t),t?ms(t*1000):'0']),[0,2.5,5,7.5,10].filter(u=>u%5===0).map(u=>[y(u),u+' V']));
+   // sampled at every pixel, plus the corners
+   const P=[...Array.from({length:Math.ceil(W)+1},(_,i)=>all*i/Math.ceil(W)),G,...e.moves.map(q=>q.t+q.len).filter(t=>t<G),G+e.rel.len].filter(t=>t<=all).sort((a,b)=>a-b),d=P.map(t=>x(t).toFixed(2)+' '+y(e.at(t)).toFixed(2)).join('L');
+   f.svg.append(sv('path',{d:`M${f.L} ${h}L${d}L${w-f.R} ${h}Z`,class:'area'}),sv('path',{d:'M'+d,class:'line s1'}));
+   f.svg.append(sv('rect',{x:f.L,y:f.H-10,width:Math.max(2,x(G)-f.L),height:6,rx:2,class:'gate'}),sv('text',{x:f.L-7,y:f.H-3,'text-anchor':'end'},'gate'));
+   if(f.cur!=null){const t=all*f.cur,u=e.at(t);hair(f,x(t));f.svg.append(sv('circle',{cx:x(t),cy:y(u),r:5,class:'dot s1'}));say(f,[vo(u),'at '+ms(t*1000)])}
+   else{const top=Math.max(...P.map(e.at)),last=e.moves[2],done=last.t+last.len<=G;say(f,[vo(top),'peak'],[vo(e.at(G-1e-9)),done?'held until the gate ends':'when the gate ends'])}})};
+ // One or more measured lines over one control. SPECS says how to draw each: t title, x and y axes (n name, f format, k format on the axis, log, lo, hi, tk ticks),
+ // s names of the lines, d the setting to start at, p a second control (v its positions, d the one to start at, menu for a list), none what a missing value means.
+ const T=v=>v<9.5e-5?'< 0.1 ms':v<119.5?ms(v*1000):`${+(v/60).toPrecision(2)} min`,TK=v=>v<.9995?`${+(v*1000).toPrecision(3)} ms`:v+' s',D2=v=>v.toFixed(2),V=v=>neg(+v.toFixed(2))+' V',dB=v=>neg(+v.toFixed(Math.abs(v)<9.95?1:0))+' dB',pc=v=>Math.round(v)+'%',p1=v=>(v<9.95?+v.toFixed(1):Math.round(v))+'%',
+  set=(n,o)=>({n,f:D2,k:v=>String(v),lo:0,hi:1,tk:[0,.2,.4,.6,.8,1],...o}),time=(lo,hi)=>({f:T,k:TK,log:1,lo,hi}),volts=(lo,hi,tk)=>({f:V,k:v=>neg(v)+' V',lo,hi,tk}),hzx={f:hz,k:hz,log:1},
+  RG=['1 second','10 second','100 second'],adsr=n=>({t:'Time by knob setting',x:set('Setting'),y:time(.001,1000),s:['for 10 V'],d:.2,p:{n:'Time Range',v:RG,d:1,menu:1,all:1}}),
+  drive=(n,d,o)=>({t:'Distortion by input level',x:{n:'Input peak',f:V,k:v=>v+' V',log:1,lo:.01,hi:10,tk:[.01,.1,1,10]},y:{f:p1,k:pc,lo:0,hi:60,tk:[0,20,40,60]},s:['distortion'],d:5,p:{n,v:Array.from({length:11},(_,i)=>(i/10).toFixed(1)),d},none:'silent',...o}),
+  env=n=>({t:'Shape of the envelope',x:{n:'Time elapsed',f:pc,k:pc,lo:0,hi:100,tk:[0,25,50,75,100]},y:volts(0,10,[0,5,10]),s:['attack','decay'],d:50,none:'finished',p:n}),
+  SPECS={
+  ad:{t:'Time by knob setting',x:set('ATTACK or DECAY'),y:time(.001,10),d:.2},
+  ad8:{t:'Time by total setting',x:set('Total',{hi:1.2,tk:[0,.2,.4,.6,.8,1,1.2]}),y:time(.001,10),d:.2},
+  asr:{t:'Time by total setting',x:set('Total',{hi:1.2,tk:[0,.2,.4,.6,.8,1,1.2]}),y:time(.001,100),d:.2},
+  dahd:{t:'Time by knob setting',x:set('Setting'),y:time(.0001,10),s:['DELAY, HOLD','ATTACK, DECAY'],d:.4},
+  bz:{t:'Length of the envelope',x:set('DURATION'),y:time(.001,100),d:.48,p:{n:'Range',v:['0.001 to 0.1 s','0.1 to 1 s','1 to 10 s','10 to 60 s'],d:1,menu:1,all:1}},
+  en:adsr(),tzen:adsr(),adsr:adsr(),
+  hands:{t:'Glide time by PORTA',x:set('PORTA'),y:time(.001,1000),s:['normal','old scaling'],d:.5},
+  follower:{t:'Time to move by 5 V',x:set('ATT or REL'),y:time(.0001,1000),d:.4},
+  sl:{t:'Time for a 10 V step',x:set('ATT or REL'),y:time(.0001,1000),s:['linear, to 100%','exponential, to 90%'],d:.5,none:'never'},
+  slopemin:{src:'slope',only:0,t:'Slowest movement detected',x:set('SENSE',{lo:.15,hi:.8,tk:[.2,.3,.4,.5,.6,.7,.8]}),y:{f:v=>`${v<10?+v.toPrecision(2):Math.round(v).toLocaleString('en-US')} V/s`,k:v=>v.toLocaleString('en-US'),log:1,lo:.1,hi:10000},d:.4},
+  slopehold:{src:'slope',only:1,t:'How long the gate stays high after a 1 V step',x:set('SENSE',{lo:.15,hi:.8,tk:[.2,.3,.4,.5,.6,.7,.8]}),y:time(.0001,10),d:.4},
+  sou:{t:'Time between new voltages',x:set('TIME'),y:time(.01,100),d:.5},
+  sousmooth:{t:'Time to cover 90% of a jump',x:set('SMOOTH'),y:time(.1,1000),d:.48},
+  porta:{t:'Time to cover 90% of a jump',x:set('Portamento'),y:time(.01,10),d:.5},
+  pulser:{t:'Period by slider position',x:{n:'Tooltip',f:v=>String(+v.toFixed(2)),k:String,lo:0,hi:10,tk:[0,2,4,6,8,10]},y:time(.001,10),d:4},
+  needle:{t:'Time from the edge to the center',x:set('SMOOTH NEEDLE',{lo:.3,hi:.75,tk:[.3,.4,.5,.6,.7]}),y:time(.01,1000),d:.6},
+  p2v:{t:'Time to reach 90% of a new pitch',x:set('Knob',{hi:.6,tk:[0,.1,.2,.3,.4,.5,.6]}),y:{f:T,k:TK,lo:0,hi:1.5,tk:[0,.5,1,1.5]},d:0},
+  platedecay:{t:'Time to fade by 60 dB',x:set('DECAY'),y:{f:T,k:v=>v+' s',lo:0,hi:20,tk:[0,5,10,15,20]},d:.9},
+  clockable:{t:'Delay time with TIME at 0.1 s',x:{n:'CV',f:V,k:v=>neg(v),lo:-5,hi:10,tk:[-5,0,5,10]},y:time(.0001,1000),d:1,p:{n:'Mode',v:['Old style','Exponential','Inverse Exponential','Logaritmic','Linear'],d:0,menu:1,all:1}},
+  xatto:{t:'Delay time set to 100 ms',x:{n:'CV',f:V,k:String,lo:0,hi:10,tk:[0,2,4,6,8,10]},y:time(.0001,100),d:1,p:{n:'Mode',v:['Exponential','Inverse Exponential','Logaritmic','Linear'],d:0,menu:1,all:1}},
+  adshape:env({n:'LIN-EXP',v:Array.from({length:21},(_,i)=>(i/20).toFixed(2)),d:10}),
+  asrshape:{...env({n:'LIN-EXP, channel and GLOBAL',v:Array.from({length:21},(_,i)=>i===0?'both centered':i===10?'one fully right':i===20?'both fully right':i*5+'%'),d:0}),s:['attack','release']},
+  fader:{t:'Level during a fade in',x:{n:'Time elapsed',f:pc,k:pc,lo:0,hi:100,tk:[0,25,50,75,100]},y:{f:p1,k:pc,lo:0,hi:100,tk:[0,50,100]},s:['normal','FADE EXP'],d:50},
+  dynamo:{t:'Output with the threshold at 2.5 V',x:{n:'Input',f:V,k:v=>v+' V',lo:0,hi:15,tk:[0,5,10,15]},y:volts(0,15,[0,5,10,15]),s:['output'],d:10,p:{n:'RATIO',v:['0.2','0.5','1','1.5','2','3','4','6','10','20'],d:4}},
+  modulo:{t:'Output with STEP SIZE at 1 V and 9 STEPS',x:{n:'Input',f:V,k:v=>v+' V',lo:0,hi:12,tk:[0,2,4,6,8,10,12]},y:volts(-10,30,[-10,0,10,20,30]),s:['+','−'],d:2.5,p:{n:'INITIATION',v:Array.from({length:9},(_,i)=>i/4+' V'),d:4}},
+  swing:{t:'Needle swing for a ±5 V sine wave',x:{n:'LFO rate',f:v=>`${+v.toPrecision(2)} Hz`,k:v=>v+' Hz',log:1,lo:.1,hi:50,tk:[.1,1,10,50]},y:{f:v=>'±'+vo(v),k:v=>v+' V',lo:0,hi:5,tk:[0,2.5,5]},d:1,p:{n:'SENS.',v:['4 ms','10 ms','20 ms','50 ms','100 ms','200 ms','500 ms','1 s'],d:4}},
+  modindex:{t:'Change in speed by MODINDEX',x:set('MODINDEX'),y:{f:v=>'±'+(v<.005?0:+v.toPrecision(2)),k:v=>v?'±'+v:'0',lo:0,hi:100,tk:[0,50,100]},d:.5},
+  m1:{t:'Level by knob position',x:set('Knob',{hi:2,tk:[0,.5,1,1.5,2]}),y:{f:dB,k:v=>neg(v)+' dB',lo:-60,hi:20,tk:[-60,-40,-20,0,20]},s:['exponential','normal'],d:1,none:'silent'},
+  tzmx:{t:'Real level and the tooltip',x:{n:'Knob',f:v=>Math.round(v*50)+'% of the way',k:v=>v*50+'%',lo:0,hi:2,tk:[0,.5,1,1.5,2]},y:{f:dB,k:v=>neg(v)+' dB',lo:-40,hi:10,tk:[-40,-30,-20,-10,0,10]},s:['real level','tooltip'],d:1.4,none:'silent'},
+  vugain:{t:'Gain by knob position',x:set('Knob',{hi:2,tk:[0,.5,1,1.5,2]}),y:{f:v=>v?`×${+v.toFixed(2)} (${neg(Math.round(20*Math.log10(v)))} dB)`:'silent',k:v=>'×'+v,lo:0,hi:4,tk:[0,1,2,3,4]},d:1},
+  bar:{t:'Bar height by voltage',x:{n:'Steady voltage',f:V,k:v=>v+' V',log:1,lo:.1,hi:7,tk:[.1,.5,1,2,5]},y:{f:pc,k:pc,lo:0,hi:100,tk:[0,50,100]},d:1},
+  spectre:{t:'Level that reaches full red',x:set('OUT SCALE',{lo:.35,hi:1,tk:[.4,.6,.8,1]}),y:{f:V,k:v=>v+' V',log:1,lo:.01,hi:100},d:1},
+  distance:{t:'Level by distance',x:{n:'Distance',f:v=>Math.round(v)+' m',k:v=>v+' m',log:1,lo:5,hi:200,tk:[5,10,20,50,100,200]},y:{f:dB,k:v=>neg(v)+' dB',lo:-60,hi:0,tk:[-60,-40,-20,0]},d:20},
+  dopcv:{t:'Speed added by CV',x:{n:'CV',f:V,k:v=>v+' V',lo:0,hi:10,tk:[0,2,4,6,8,10]},y:{f:v=>`${v<9.95?+v.toFixed(1):(+v.toPrecision(3)).toLocaleString('en-US')} km/h`,k:v=>v.toLocaleString('en-US'),log:1,lo:1,hi:10000},s:['knob at 1','knob at 2'],d:5,none:'over 10,000 km/h'},
+  dica:{t:'Cutoff frequency by knob',x:set('CUTOFF',{lo:.1,hi:.85,tk:[.2,.4,.6,.8]}),y:{...hzx,lo:10,hi:100000},d:.5,none:'closed'},
+  dicacv:{t:'Cutoff frequency by CV',x:{n:'CV',f:V,k:v=>v+' V',lo:0,hi:10,tk:[0,2.5,5,7.5,10]},y:{...hzx,lo:10,hi:100000},d:5,none:'closed',p:{n:'CUTOFF knob',v:['0.30','0.40','0.50','0.60','0.70','0.85'],d:2}},
+  dcblock:{t:'Loss at low frequencies',x:{n:'Frequency',...hzx,f:v=>`${+v.toPrecision(v<100?2:3)} Hz`,lo:2,hi:200,tk:[2,5,10,20,50,100,200]},y:{f:dB,k:v=>neg(v)+' dB',lo:-24,hi:0,tk:[-24,-18,-12,-6,0]},d:50,p:{n:'Cutoff',v:['5 Hz','10 Hz','15 Hz','20 Hz','25 Hz','30 Hz'],d:1}},
+  platebw:{t:'Reduction at each frequency',x:{n:'Frequency',...hzx,lo:100,hi:16000,tk:[100,1000,10000]},y:{f:dB,k:v=>neg(v)+' dB',lo:-30,hi:0,tk:[-30,-20,-10,0]},d:4000,p:{n:'BANDWIDTH',v:Array.from({length:21},(_,i)=>(i/20).toFixed(2)),d:6}},
+  phaser1:{t:'Notches with 12 second-order stages',H:240,x:{n:'Frequency',...hzx,lo:10,hi:20000,tk:[10,100,1000,10000]},y:{f:dB,k:v=>neg(v)+' dB',lo:-30,hi:20,tk:[-30,-20,-10,0,10,20]},d:1000,p:{n:'CENTER FREQ',v:Array.from({length:21},(_,i)=>`${(i/20).toFixed(2)} (${i} kHz)`),d:5}},
+  phaser2:{t:'Notches with 4 first-order stages',H:240,x:{n:'Frequency',...hzx,lo:20,hi:20000,tk:[20,100,1000,10000]},y:{f:dB,k:v=>neg(v)+' dB',lo:-30,hi:20,tk:[-30,-20,-10,0,10,20]},d:1000,p:{n:'CENTER FREQ',v:Array.from({length:21},(_,i)=>`${(i/20).toFixed(2)} (${i} kHz)`),d:5}},
+  dissonant:{t:'Shift in semitones',x:set('Knob'),y:{f:v=>v<.05?'none':String(+v.toFixed(1)),k:String,lo:0,hi:60,tk:[0,12,24,36,48,60]},s:['DISSONANCE1','DISSONANCE2'],d:.5},
+  magister:drive('DRIVE',5,{none:'silent'}),rxga:drive('INPUT',4,{}),rodent:drive('GAIN',5),smash:drive('GAIN',5),
+  rxgb:drive('',0,{s:['BOOST on','BOOST off'],p:undefined})};
+ SPECS.magister.p.v[0]='0.01';SPECS.smash.p.v[0]='0.01';SPECS.rxga.p.v.shift();
+ const curve=(host,S,data)=>{const D=data[S.src||host.dataset.graph],X=D.x,f=frame(host,S.t,S.H||210),N=X.length,near=v=>X.reduce((a,q,i)=>Math.abs(q-v)<Math.abs(X[a]-v)?i:a,0),lg=(A,v)=>A.log?Math.log(v/A.lo)/Math.log(A.hi/A.lo):(v-A.lo)/(A.hi-A.lo);
+  const tk=S.y.tk||(()=>{const a=Math.round(Math.log10(S.y.lo)),b=Math.round(Math.log10(S.y.hi)),q=b-a>5?2:1;return Array.from({length:Math.floor((b-a)/q)+1},(_,i)=>+(10**(a+i*q)).toPrecision(1))})();f.L=Math.max(30,...tk.map(v=>S.y.k(v).length*7+(S.y.k(v).endsWith('%')?16:10)));
+  const P=slider(f,S.x.n,{min:0,max:N-1,step:1,value:near(S.d)},i=>S.x.f(X[i]));let M=null;
+  if(S.p&&S.p.menu){const id='g'+n++,m=el('select',{id});S.p.v.forEach((v,i)=>m.append(el('option',{value:i},v)));m.value=S.p.d;m.onchange=()=>f.draw();f.undo.push(()=>{m.value=S.p.d});f.ctl.append(el('div',{className:'sl'},el('label',{htmlFor:id},S.p.n),m));M={get v(){return +m.value},show(){}}}
+  else if(S.p)M=slider(f,S.p.n,{min:0,max:S.p.v.length-1,step:1,value:S.p.d},i=>S.p.v[i]);
+  const rows=i=>{let y=S.p?D.y[i]:D.y;if(!Array.isArray(y[0]))y=[y];return S.only==null?y:[y[S.only]]};
+  f.go(w=>{const W=w-f.L-f.R,h=f.H-f.B,x=v=>f.L+W*lg(S.x,v),y=v=>h-(h-f.T)*lg(S.y,v),id='c'+n++;
+   if(f.cur!=null){const p=f.L+W*f.cur;let b=0;X.forEach((v,i)=>{if(Math.abs(x(v)-p)<Math.abs(x(X[b])-p))b=i});P.v=b;f.cur=null}
+   P.show();M?.show();const i=P.v,k=M?M.v:0;
+   axes(f,w,(S.x.tk||[]).map(v=>[x(v),S.x.k(v)]),tk.map(v=>[y(v),S.y.k(v)]));
+   const c=sv('clipPath',{id});c.append(sv('rect',{x:f.L,y:f.T-3,width:W+3,height:h-f.T+3}));f.svg.append(c);
+   const line=(r,cls)=>{let d='',on=false;r.forEach((v,j)=>{if(v==null||S.y.log&&v<=0){on=false;return}d+=(on?'L':'M')+x(X[j]).toFixed(1)+' '+Math.min(2*f.H,Math.max(-f.H,y(v))).toFixed(1);on=true});f.svg.append(sv('path',{d,class:cls,'clip-path':`url(#${id})`}))};
+   if(S.p?.all)S.p.v.forEach((_,j)=>{if(j!==k)rows(j).forEach(r=>line(r,'line other'))});
+   const g=rows(k);g.forEach((r,m)=>line(r,'line s'+(m+1)));hair(f,x(X[i]));
+   g.forEach((r,m)=>{const v=r[i];if(v!=null&&v>=S.y.lo&&v<=S.y.hi*1.0001)f.svg.append(sv('circle',{cx:x(X[i]),cy:y(v),r:5,class:'dot s'+(m+1)}))});
+   lines(f,w,g.length);say(f,[S.x.f(X[i]),S.x.n],...g.map((r,m)=>[r[i]==null?S.none||'none':S.y.f(r[i]),g.length>1?S.s[m]:S.s?S.s[0]:'',g.length>1?'s'+(m+1):null]))})};
+ const kinds={taps,lpg,dx7:env3};let data;
+ return (root,get)=>{for(const h of root.querySelectorAll('[data-graph]')){const k=h.dataset.graph;(data??=get('graphs.json')).then(d=>{if(h.isConnected){h.textContent='';kinds[k]?kinds[k](h,d[k]):curve(h,SPECS[k],d)}}).catch(()=>{data=null;h.textContent='The graph didn’t load. The table below has the figures.';for(const t of root.querySelectorAll('details.fold'))t.open=true})}}
+})();
+
+</script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let idx=[],docs=null,home=0;
+const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json()};
+let q='',on=[];try{q=sessionStorage.q||'';on=JSON.parse(sessionStorage.on||'[]')}catch{}
+const save=()=>{try{sessionStorage.q=q;sessionStorage.on=JSON.stringify(on)}catch{}};
+const packs={},fill=()=>{for(const m of document.querySelectorAll('img[data-img]')){const x=idx.find(y=>y.id===m.dataset.img);delete m.dataset.img;if(!x)continue;m.width=x.w;m.height=x.h;(packs[x.pack]??=get('pics-'+x.pack+'.json')).then(p=>{m.src=p[x.id]}).catch(()=>{delete packs[x.pack]})}};
+const link=x=>`<a href="#${x.id}"><span class="name">${esc(x.name)}</span><small>${esc(x.desc)}</small></a>`;
+const list=()=>{const w=q.toLowerCase().split(/\s+/).filter(Boolean),all=idx.filter(x=>x.kind==='module'),
+ m=all.filter(x=>on.every(t=>x.tags.includes(t))&&w.every(t=>[x.name,x.slug,x.desc,x.section,x.family,...x.tags,x.alias].join(' ').toLowerCase().includes(t)));
+ const n={};for(const x of m)for(const t of x.tags)n[t]=(n[t]||0)+1;
+ const every=[...new Set(all.flatMap(x=>x.tags))].sort((a,b)=>a.localeCompare(b));
+ $('on').innerHTML=on.map(t=>`<button aria-pressed="true" data-t="${esc(t)}">${esc(t)} ×</button>`).join('')+(on.length>1?'<button class="clear" data-t="">Clear tags</button>':'');$('on').hidden=!on.length;
+ $('all').innerHTML=every.filter(t=>!on.includes(t)&&n[t]).map(t=>`<button aria-pressed="false" data-t="${esc(t)}">${esc(t)} ${n[t]}</button>`).join('');
+ const some=w.length||on.length;$('count').textContent=some?`${m.length} module${m.length===1?'':'s'}`:'';
+ $('list').innerHTML=(some?'':`<section class="fam"><h2>About</h2>${idx.filter(x=>x.kind==='about').map(link).join('')}</section>`)+[...new Set(m.map(x=>x.section))].map(k=>{let f='';return `<section class="fam"><h2>${esc(k)}</h2>${m.filter(x=>x.section===k).map(x=>{const h=x.family!==f?(x.family?`<h3>${esc(x.family)}</h3>`:'<h3 class="end" aria-hidden="true"></h3>'):'';f=x.family;return h+link(x)}).join('')}</section>`}).join('')||'<p>No modules match.</p>'};
+const pick=t=>{on=t?on.includes(t)?on.filter(x=>x!==t):[...on,t]:[];save();list();$('more').open=false};
+const show=async()=>{const h=decodeURIComponent(location.hash.slice(1)),x=idx.find(y=>y.id===h);
+ if(!x){$('top').hidden=false;$('bar').hidden=true;const n=idx.filter(y=>y.kind==='module').length;$('sum').textContent=`Unofficial, tested guides to ${n===149?'all':n+' of the'} 149 modules in NYSTHI 2.4.23 for VCV Rack.${n<149?' The rest are on their way.':''}`;
+  $('row').innerHTML||($('row').innerHTML=idx.filter(y=>y.kind==='module').slice(0,20).map(y=>`<a href="#${y.id}"><img data-img="${y.id}" alt="${esc(y.name)}"></a>`).join(''));
+  $('main').innerHTML='<label for="find">Find a module</label><input id="find" type="search" placeholder="delay, VCA, Jooper…"><div class="tags" id="on" hidden></div><details id="more"><summary>Filter by tag</summary><div class="tags" id="all"></div></details><p id="count" role="status"></p><div class="list" id="list"></div>';
+  $('find').value=q;$('find').oninput=e=>{q=e.target.value;save();list()};list();fill();home<0?$('main').scrollIntoView():scrollTo(0,home);document.title='NYSTHI documentation';return}
+ $('top').hidden=true;$('bar').hidden=false;$('where').textContent=x.name;
+ try{docs??=await get('docs.json');$('main').innerHTML=`<article>${docs.find(y=>y.id===x.id).html}</article>`;if(x.tags){const d=document.createElement('div');d.className='tags';d.innerHTML=x.tags.map(t=>`<a href="#home" data-tag="${esc(t)}">${esc(t)}</a>`).join('');$('main').querySelector('h1').after(d)}fill();graphs($('main'),get)}
+ catch{$('main').innerHTML='<p>This page didn’t load. Check your connection, then reload.</p>'}
+ scrollTo(0,0)};
+addEventListener('scroll',()=>{if(!$('top').hidden)home=scrollY},{passive:true});
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-t]'),g=e.target.closest('a[data-tag]');if(b){pick(b.dataset.t);return}if(g){on=[g.dataset.tag];q='';home=-1;save();return}const a=e.target.closest('a[data-a]');if(!a)return;const go=()=>$('main').querySelector('[data-id="'+a.dataset.a+'"]')?.scrollIntoView();if(a.getAttribute('href')===location.hash||a.getAttribute('href')==='#'){e.preventDefault();go()}else setTimeout(go,400)});
+addEventListener('hashchange',show);
+get('index.json').then(d=>{idx=d;show()}).catch(()=>{$('main').innerHTML='<p>The module list didn’t load. Check your connection, then reload.</p>'});
+}</script></body></html>
