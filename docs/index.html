@@ -118,6 +118,15 @@ else window.graphs=(()=>{
    f.svg.append(sv('rect',{x:f.L,y:f.H-10,width:Math.max(2,x(G)-f.L),height:6,rx:2,class:'gate'}),sv('text',{x:f.L-7,y:f.H-3,'text-anchor':'end'},'gate'));
    if(f.cur!=null){const t=all*f.cur,u=e.at(t);hair(f,x(t));f.svg.append(sv('circle',{cx:x(t),cy:y(u),r:5,class:'dot s1'}));say(f,[vo(u),'at '+ms(t*1000)])}
    else{const top=Math.max(...P.map(e.at)),last=e.moves[2],done=last.t+last.len<=G;say(f,[vo(top),'peak'],[vo(e.at(G-1e-9)),done?'held until the gate ends':'when the gate ends'])}})};
+ // µSLEW: the output after a step from 0 to 10 V, drawn from the measured times. The linear rate is constant and the exponential is a one-pole filter.
+ // The slider stops at 0.74 because slower slews stall before they reach the input voltage.
+ const slew=(host,D)=>{const f=frame(host,'Output after a 10 V step up',210),names=['linear','exponential'],S=slider(f,'ATT',{min:10,max:37,step:1,value:25},i=>D.x[i].toFixed(2));
+  f.go(w=>{S.show();const T=D.y[0][S.v],tau=D.y[1][S.v]/Math.LN10,all=3*T,W=w-f.L-f.R,h=f.H-f.B,x=t=>f.L+W*t/all,y=u=>h-(h-f.T)*u/10,at=[t=>Math.min(10,10*t/T),t=>10*(1-Math.exp(-t/tau))];
+   axes(f,w,steps(all).map(t=>[x(t),t?ms(t*1000):'0']),[0,5,10].map(u=>[y(u),u+' V']));
+   const N=Math.ceil(W),P=[...Array.from({length:N+1},(_,i)=>all*i/N),T].sort((a,b)=>a-b),t=f.cur==null?T:all*f.cur;
+   at.forEach((g,m)=>f.svg.append(sv('path',{d:'M'+P.map(t=>x(t).toFixed(2)+' '+y(g(t)).toFixed(2)).join('L'),class:'line s'+(m+1)})));
+   hair(f,x(t));at.forEach((g,m)=>f.svg.append(sv('circle',{cx:x(t),cy:y(g(t)),r:5,class:'dot s'+(m+1)})));
+   lines(f,w,2);say(f,[ms(t*1000),'after the step'],...at.map((g,m)=>[vo(g(t)),names[m],'s'+(m+1)]))})};
  // One or more measured lines over one control. SPECS says how to draw each: t title, x and y axes (n name, f format, k format on the axis, log, lo, hi, tk ticks),
  // s names of the lines, d the setting to start at, p a second control (v its positions, d the one to start at, menu for a list), none what a missing value means.
  const T=v=>v<9.5e-5?'< 0.1 ms':v<119.5?ms(v*1000):`${+(v/60).toPrecision(2)} min`,TK=v=>v<.9995?`${+(v*1000).toPrecision(3)} ms`:v+' s',D2=v=>v.toFixed(2),V=v=>neg(+v.toFixed(2))+' V',dB=v=>neg(+v.toFixed(Math.abs(v)<9.95?1:0))+' dB',pc=v=>Math.round(v)+'%',p1=v=>(v<9.95?+v.toFixed(1):Math.round(v))+'%',
@@ -134,7 +143,6 @@ else window.graphs=(()=>{
   en:adsr(),tzen:adsr(),adsr:adsr(),
   hands:{t:'Glide time by PORTA',x:set('PORTA'),y:time(.001,1000),s:['normal','old scaling'],d:.5},
   follower:{t:'Time to move by 5 V',x:set('ATT or REL'),y:time(.0001,1000),d:.4},
-  sl:{t:'Time for a 10 V step',x:set('ATT or REL'),y:time(.0001,1000),s:['linear, to 100%','exponential, to 90%'],d:.5,none:'never'},
   slopemin:{src:'slope',only:0,t:'Slowest movement detected',x:set('SENSE',{lo:.15,hi:.8,tk:[.2,.3,.4,.5,.6,.7,.8]}),y:{f:v=>`${v<10?+v.toPrecision(2):Math.round(v).toLocaleString('en-US')} V/s`,k:v=>v.toLocaleString('en-US'),log:1,lo:.1,hi:10000},d:.4},
   slopehold:{src:'slope',only:1,t:'How long the gate stays high after a 1 V step',x:set('SENSE',{lo:.15,hi:.8,tk:[.2,.3,.4,.5,.6,.7,.8]}),y:time(.0001,10),d:.4},
   sou:{t:'Time between new voltages',x:set('TIME'),y:time(.01,100),d:.5},
@@ -188,7 +196,7 @@ else window.graphs=(()=>{
    const g=rows(k);g.forEach((r,m)=>line(r,'line s'+(m+1)));hair(f,x(X[i]));
    g.forEach((r,m)=>{const v=r[i];if(v!=null&&v>=S.y.lo&&v<=S.y.hi*1.0001)f.svg.append(sv('circle',{cx:x(X[i]),cy:y(v),r:5,class:'dot s'+(m+1)}))});
    lines(f,w,g.length);say(f,[S.x.f(X[i]),S.x.n],...g.map((r,m)=>[r[i]==null?S.none||'none':S.y.f(r[i]),g.length>1?S.s[m]:S.s?S.s[0]:'',g.length>1?'s'+(m+1):null]))})};
- const kinds={taps,lpg,dx7:env3};let data;
+ const kinds={taps,lpg,dx7:env3,sl:slew};let data;
  return (root,get)=>{for(const h of root.querySelectorAll('[data-graph]')){const k=h.dataset.graph;(data??=get('graphs.json')).then(d=>{if(h.isConnected){h.textContent='';kinds[k]?kinds[k](h,d[k]):curve(h,SPECS[k],d)}}).catch(()=>{data=null;h.textContent='The graph didn’t load. The table below has the figures.';for(const t of root.querySelectorAll('details.fold'))t.open=true})}}
 })();
 
