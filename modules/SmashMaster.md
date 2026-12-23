@@ -44,7 +44,7 @@ Distortion of a 220 Hz sine wave, with the other knobs at their defaults:
 |---|---|---|---|---|
 | 0.01 V | 0% | 2% | 2% | 15% |
 | 0.05 V | 2% | 11% | 13% | 18% |
-| 0.2 V | 10% | 16% | 17% | 19% |
+| 0.2 V | 12% | 16% | 17% | 19% |
 | 1 V or more | 17% | 17–19% | 17–19% | 19% |
 
 At normal Rack levels, GAIN has almost no effect, and the output stays at about 1 V whatever the input level. For a cleaner sound, **attenuate the input to about 0.05 V**. To keep a volume envelope intact, put its VCA after SmashMaster.

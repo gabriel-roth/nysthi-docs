@@ -30,14 +30,9 @@ A `.vcv` patch is a compressed folder, which holds the patch as text along with 
 
 **Packing deletes the folder** and overwrites any `.vcv` file with the same name, both without asking. Unpacking replaces the `.vcvx` file, so work on a copy.
 
-<!-- bugs
-## Bugs
-
-- **If a folder with the name of the new `.vcv` file already exists, packing fails with an error that can crash Rack.** Move or rename that folder first.
--->
-
 ## Gotchas
 
+- **If a folder with the name of the new `.vcv` file already exists, packing fails with an error that can crash Rack.** Move or rename that folder first.
 - **Drag one file or folder at a time.** If you drag several, nothing happens.
 - **Dropping a file that still ends in `.vcv` opens it in Rack instead of unpacking it.**
 

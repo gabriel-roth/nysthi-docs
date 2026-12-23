@@ -45,7 +45,7 @@ Distortion of a 220 Hz sine wave with the knobs at their defaults:
 
 | Switches | 0.05 V in | 0.5 V in | 5 V in |
 |---|---|---|---|
-| All on (default) | 0% | 5% | 28% |
+| All on (default) | 0% | 6% | 29% |
 | All off | 34% | 40% | 40% |
 | Only RUETZ on | 29% | 40% | 40% |
 | Only TURBO on | 29% | 40% | 40% |
@@ -64,9 +64,9 @@ Distortion of the same sine wave with all four switches on:
 | Input peak | GAIN 0.1 | GAIN 0.5 | GAIN 1 |
 |---|---|---|---|
 | 0.05 V | 0% | 0% | 1% |
-| 0.5 V | 0% | 5% | 34% |
-| 1 V | 0% | 21% | 36% |
-| 5 V | 7% | 28% | 30% |
+| 0.5 V | 0% | 6% | 35% |
+| 1 V | 0% | 21% | 37% |
+| 5 V | 7% | 29% | 30% |
 
 For mild distortion at normal Rack levels, keep GAIN below 0.25. The output of a distorted sound stays at about 1 V. Set VOLUME to about 1.5 for a 5 V output.
 

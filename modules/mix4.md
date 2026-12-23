@@ -81,7 +81,7 @@ Strip 1's post outputs are polyphonic. They carry every strip in the mixer, one 
 | **SHOW POST OUTPUTS** | See above. Off by default. |
 | **POST OUT won't SOLO** | Post outputs keep playing when another strip is soloed. Off by default. |
 | **Polyphony channels POST OUT Channel 1** | See above. The default is the number of strips. |
-| **INPUT ATTENUATION** | Turns all the strips down: **0 dB** (default), **-6 dB**, **-12 dB**, or **-24 dB**. |
+| **INPUT ATTENUATION** | Turns all the strips down: **0 dB** (default), **-6 dB**, **-12 dB**, or **-24 dB**. The last setting is actually −18 dB. |
 | **LIMITER** | Limits the main outputs, including the chain inputs. See the next table. |
 
 | Limiter | Highest output |

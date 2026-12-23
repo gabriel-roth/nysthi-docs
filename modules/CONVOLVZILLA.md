@@ -51,7 +51,7 @@ Start with −24dB and lower **OUT** until the level is right.
 | **OUT** fader | Level of the reverb, from silent to double. Drag to set it, or right-click to reset it. |
 | **DRY-WET** slider | Crossfades from dry to reverb. Drag to set it, or right-click to return it to the middle. |
 | **D-W CV** | Sets DRY-WET, from 0 V (dry) to 10 V (wet). It **replaces** the slider's setting, and when you unplug the cable, the slider stays where the CV left it. |
-| **LEVEL** buttons | Level of the reverb: **0dB**, **−6dB**, or **−24dB**. |
+| **LEVEL** buttons | Level of the reverb: **0dB**, **−6dB**, or **−24dB**. The last setting is actually −18 dB. |
 | **in L**, **in R** | Audio inputs. The channels of a polyphonic cable are added together. |
 | **out L**, **out R** | Outputs. |
 

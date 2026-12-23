@@ -12,8 +12,8 @@ PolySevenSeas is a polyphonic wavetable oscillator with 64 banks of 64 waves. It
 
 - The grid is fixed at 64 banks of 64 waves, with 256 samples per wave.
 - A bank file shorter than 16,384 samples is ignored.
-- Initialize doesn't silence it, because the waves stay loaded.
-- Pulse width 0 works properly.
+- Initialize doesn't silence it, because the waves stay loaded. In PolySevenSeas2, it empties the grid.
+- Pulse width 0 works properly. In PolySevenSeas2, it sounds the same as 0.5.
 
 ## Controls
 

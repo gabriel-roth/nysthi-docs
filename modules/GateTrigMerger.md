@@ -6,6 +6,8 @@ GateTrigMerger has four groups, each of which merges up to four gates or trigger
 
 ![GateTrigMerger panel](images/GateTrigMerger.png)
 
+*Four groups, each with four inputs and one output.*
+
 ## Controls
 
 | Control | Function |

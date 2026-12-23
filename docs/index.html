@@ -176,7 +176,7 @@ else window.graphs=(()=>{
   vugain:{t:'Gain by knob position',x:set('Knob',{hi:2,tk:[0,.5,1,1.5,2]}),y:{f:v=>v?`×${+v.toFixed(2)} (${neg(Math.round(20*Math.log10(v)))} dB)`:'silent',k:v=>'×'+v,lo:0,hi:4,tk:[0,1,2,3,4]},d:1},
   bar:{t:'Bar height by voltage',x:{n:'Steady voltage',f:V,k:v=>v+' V',log:1,lo:.1,hi:7,tk:[.1,.5,1,2,5]},y:{f:pc,k:pc,lo:0,hi:100,tk:[0,50,100]},d:1},
   spectre:{t:'Level that reaches full red',x:set('OUT SCALE',{lo:.35,hi:1,tk:[.4,.6,.8,1]}),y:{f:V,k:v=>v+' V',log:1,lo:.01,hi:100},d:1},
-  distance:{t:'Level by distance',x:{n:'Distance',f:v=>Math.round(v)+' m',k:v=>v+' m',log:1,lo:5,hi:200,tk:[5,10,20,50,100,200]},y:{f:dB,k:v=>neg(v)+' dB',lo:-60,hi:0,tk:[-60,-40,-20,0]},d:20},
+  distance:{t:'Level by distance',x:{n:'Distance',f:v=>Math.round(v)+' m',k:v=>v>99&&v<200?String(v):v+' m',log:1,lo:5,hi:200,tk:[5,10,20,50,100,200]},y:{f:dB,k:v=>neg(v)+' dB',lo:-60,hi:0,tk:[-60,-40,-20,0]},d:20},
   dopcv:{t:'Speed added by CV',x:{n:'CV',f:V,k:v=>v+' V',lo:0,hi:10,tk:[0,2,4,6,8,10]},y:{f:v=>`${v<9.95?+v.toFixed(1):(+v.toPrecision(3)).toLocaleString('en-US')} km/h`,k:v=>v.toLocaleString('en-US'),log:1,lo:1,hi:10000},s:['knob at 1','knob at 2'],d:5,none:'over 10,000 km/h'},
   dica:{t:'Cutoff frequency by knob',x:set('CUTOFF',{lo:.1,hi:.85,tk:[.2,.4,.6,.8]}),y:{...hzx,lo:10,hi:100000},d:.5,none:'closed'},
   dicacv:{t:'Cutoff frequency by CV',x:{n:'CV',f:V,k:v=>v+' V',lo:0,hi:10,tk:[0,2.5,5,7.5,10]},y:{...hzx,lo:10,hi:100000},d:5,none:'closed',p:{n:'CUTOFF knob',v:['0.30','0.40','0.50','0.60','0.70','0.85'],d:2}},

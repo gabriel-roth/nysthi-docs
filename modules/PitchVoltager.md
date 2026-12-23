@@ -31,7 +31,7 @@ Smoothing has little effect in the lower half of the knob. The delays here are f
 | 0 | 0.05 s |
 | 0.4 | 0.12 s |
 | 0.5 | 0.3 s |
-| 0.6 (maximum) | 1.3 s |
+| 0.6 (maximum) | 1.4 s |
 
 ## Menu
 

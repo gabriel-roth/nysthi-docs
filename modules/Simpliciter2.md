@@ -6,7 +6,7 @@ Simpliciter Multi is [Simpliciter](Simpliciter.md) with a single polyphonic inpu
 
 ![Simpliciter Multi panel](images/Simpliciter2.png)
 
-*A four-channel sample is loaded and divided into four grid parts. The last part is playing.*
+*A four-channel sample is loaded and looping, with the grid off.*
 
 ## Differences from Simpliciter
 
@@ -14,7 +14,7 @@ Simpliciter Multi is [Simpliciter](Simpliciter.md) with a single polyphonic inpu
 - It has a CV recorder and a button to turn off interpolation.
 - With **click** at 0, loops and retriggers have no fade at all.
 - With peak detection on, the first part runs from the start of the sample to the first peak. In Simpliciter, the parts begin at the first peak.
-- Its yummer is a different effect, and it's much louder. <!-- bugs: See *Bugs*. -->
+- Its yummer is a different effect, and it's much louder: see *Gotchas*.
 
 ## Controls
 
@@ -49,11 +49,14 @@ The menus are Simpliciter's, without **Declick on start** and the choice of chan
 <!-- bugs
 ## Bugs
 
-- **REC to PLAY crossfade time crashes Rack.** With any setting above 0, Rack crashes when you stop a recording. Leave it at 0, the default.
-- **The peak button without the grid can crash Rack.** If **peak** is lit and **on** isn't, moving the grid's **sel** knob or CV selects a region past the end of the sample, which usually plays silence. Turn the grid on first.
-- **yummer gets dangerously loud.** The level grows with every echo. With 5 echoes and the knob at maximum, where it starts, peaks reach about 45 V, and with 20 they pass 400 V. Turn the knob down to about 0.1 before you switch it on.
 - **An appended file with a different sample rate changes the pitch of the sample already loaded.** Convert the files first.
 - The bugs in Simpliciter's LFO waveform, clock, overdubs, and saving of appended files are also here. See [Simpliciter](Simpliciter.md#bugs).
 -->
+
+## Gotchas
+
+- **REC to PLAY crossfade time crashes Rack.** With any setting above 0, Rack crashes when you stop a recording. Leave it at 0, the default.
+- **The peak button without the grid can crash Rack.** If **peak** is lit and **on** isn't, moving the grid's **sel** knob or CV selects a region past the end of the sample, which usually plays silence. Turn the grid on first.
+- **yummer gets dangerously loud.** The level grows with every echo. With 5 echoes and the knob at maximum, where it starts, peaks reach about 45 V, and with 20 they pass 400 V. Turn the knob down to about 0.1 before you switch it on.
 
 [Simpliciter Multi in the VCV Library](https://library.vcvrack.com/NYSTHI/Simpliciter2)

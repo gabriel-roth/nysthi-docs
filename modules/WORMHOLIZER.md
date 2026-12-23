@@ -42,7 +42,7 @@ With TUNNELIZER low, the early taps are only a fraction of a millisecond apart. 
 |---|---|---|---|---|
 | Minimum | 0.1 ms | under 1 ms | 1 ms | 870 ms |
 | Default | 1 ms | 3 ms | 6 ms | 870 ms |
-| About ¾ | 78 ms | 100 ms | 140 ms | 870 ms |
+| About ¾ | 57 ms | 76 ms | 110 ms | 870 ms |
 | Maximum | 350 ms | 390 ms | 440 ms | 870 ms |
 
 These are at 48 kHz. **The times depend on Rack's sample rate**: at 96 kHz they're half as long.

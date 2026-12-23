@@ -48,7 +48,7 @@ The notches spread upward from well below the CENTER FREQ setting. These are the
 | 0.1 (2 kHz) | 13, 41, and 74 Hz |
 | 0.25 (5 kHz) | 70, 230, and 420 Hz |
 | 0.5 (10 kHz) | 250, 770, and 1400 Hz |
-| 1 (20 kHz) | 760, 2300, and 4000 Hz |
+| 1 (20 kHz) | 760, 2300, and 3900 Hz |
 
 They're lower at higher sample rates. At 96 kHz, the first notch at a CENTER FREQ of 0.5 is at about 140 Hz.
 

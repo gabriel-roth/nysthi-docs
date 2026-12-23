@@ -66,12 +66,12 @@ Even at maximum the output stays around 5.5 V.
 <!-- bugs
 ## Bugs
 
-- **Too much negative speed CV crashes Rack.** With the CV amount at maximum, anything below −10 V does it. With the amount at the middle, it takes −20 V. Keep the CV amount below maximum, or make sure the voltage can't go below −10 V.
 - **The times are 20% too long after Initialize**, until you move SPEED.
 -->
 
 ## Gotchas
 
+- **Too much negative speed CV crashes Rack.** With the CV amount at maximum, anything below −10 V does it. With the amount at the middle, it takes −20 V. Keep the CV amount below maximum, or make sure the voltage can't go below −10 V.
 - **Signals above 5 V distort**, even with DRY-WET at minimum. Turn INPUT down for hot signals.
 - **Only the first channel of a polyphonic cable is used.**
 

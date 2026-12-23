@@ -46,7 +46,7 @@ Distortion of a 220 Hz sine wave, with the knobs at their defaults. This shows d
 |---|---|---|
 | 0.05 V | 13% | 16%, and much quieter |
 | 0.5 V | 34% | 27% |
-| 5 V | 34% | 31% |
+| 5 V | 35% | 32% |
 
 At normal Rack levels, the sound is heavily distorted either way. Turn down INPUT for a cleaner sound.
 

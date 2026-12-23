@@ -14,7 +14,7 @@ SevenSeas is a mono wavetable oscillator with 64 banks of 64 waves. It's the ori
 - The grid is fixed at 64 banks of 64 waves, with 256 samples per wave. A bank file shorter than 16,384 samples is ignored.
 - It has a **DC BLOCK** button.
 - Each SWARM setting has one knob instead of two.
-- Initialize doesn't silence it, because the waves stay loaded.
+- Initialize doesn't silence it, because the waves stay loaded. In PolySevenSeas2, it empties the grid.
 
 ## Controls
 

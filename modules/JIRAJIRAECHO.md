@@ -121,13 +121,13 @@ Runaway echoes clip at ±20 V, or ±40 V with OUT at maximum, so turn your speak
 <!-- bugs
 ## Bugs
 
-- **Too much negative speed CV crashes Rack.** With the CV amount at maximum, anything below −10 V does it. With the amount at the middle, it takes −20 V. Keep the CV amount below maximum, or make sure the voltage can't go below −10 V.
 - **Repeat buttons distort.** As soon as a head's repeat is lit, the negative half of its waveform doubles in level, even with SWELL at zero. The echo gets louder and slightly gritty. For clean repeats, leave repeat off and patch the head's tap out back to the input through a mixer.
 - **The echoes are wrong after Initialize.** Heads that were on fall silent until you switch them off and on, and the times are 20% too long until you move SPEED.
 -->
 
 ## Gotchas
 
+- **Too much negative speed CV crashes Rack.** With the CV amount at maximum, anything below −10 V does it. With the amount at the middle, it takes −20 V. Keep the CV amount below maximum, or make sure the voltage can't go below −10 V.
 - **It uses a lot of memory**, nearly 900 MB for each copy, to make room for the longest times. [NYECHOEcoeco](NYECHOEcoeco.md) uses less than a tenth of that.
 - **BYPASS isn't saved with the patch.** It also doesn't copy the left input to the right, as normal operation does.
 - **Only the first channel of a polyphonic cable is used.**

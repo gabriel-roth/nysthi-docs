@@ -30,7 +30,6 @@ The delays are about 8 ms on the left and 11 ms on the right. [Stereo Chorus and
 <!-- bugs
 ## Bugs
 
-- **It sometimes starts with a dangerously loud burst.** About one new copy in ten puts out an enormous voltage, usually for up to a second, whether you add it to a patch or open a patch that contains it. Others start with a loud click. Mute your speakers before you do either.
 - **The right input is ignored when both are patched.** Both outputs then process only the left input. For a stereo source, use Stereo Chorus and Tremolo.
 - **The MOD FREQ input works only on the left side.** 5 V there is the same as setting the knob to 1, and 10 V is the same as setting it to 2. On the right, patching a cable makes the LFO run slower than the knob setting, and the CV doesn't affect it. Set the speed with the knob if you need both sides to follow.
 - **MIX, FEEDBACK, MOD DEPTH, and MOVEMENT settings of exactly 0 are ignored when a patch opens.** For example, a MIX setting of 0 plays fully wet until you move the knob. Set the knob slightly above 0 instead.
@@ -38,6 +37,7 @@ The delays are about 8 ms on the left and 11 ms on the right. [Stereo Chorus and
 
 ## Gotchas
 
+- **It sometimes starts with a dangerously loud burst.** About one new copy in ten puts out an enormous voltage, usually for up to a second, whether you add it to a patch or open a patch that contains it. Others start with a loud click. Mute your speakers before you do either.
 - **The output isn't limited.** With FEEDBACK CV and high BOOST settings, it can reach 40 to 90 V.
 - **MIX CV can overshoot.** If the knob setting times the CV comes to more than 1, the wet signal is boosted and the dry signal is inverted.
 - **The delays are half as long at a sample rate of 96 kHz**, so the chorus sounds thinner.
