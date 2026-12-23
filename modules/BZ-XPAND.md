@@ -21,9 +21,11 @@ The voltage is the position itself, on the same scale as BZ-MAPPER's display. In
 
 The input replaces the position you set by dragging, rather than adding to it. A point with only X or only Y patched keeps its other position.
 
+<!-- bugs
 ## Bugs
 
 - **CTRL-P 1 X has no effect on the output when BZ-MAPPER has 2, 3, or 4 nodes.** The point moves on the display only. CTRL-P 1 Y works.
+-->
 
 ## Gotchas
 

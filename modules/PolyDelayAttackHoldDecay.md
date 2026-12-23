@@ -13,7 +13,7 @@ The panel is the same, and the DelayAttackHoldDecay page covers the times, loopi
 ## Differences from DelayAttackHoldDecay
 
 - **HOLD goes up to 1 second, not 10**, and its scale is linear: 0.1 is 0.1 seconds, and 0.5 is half a second. 1 V of CV adds 0.1 seconds.
-- **The LOOPED jack doesn't work.** See *Bugs*.
+<!-- bugs: - **The LOOPED jack doesn't work.** See *Bugs*. -->
 - **TRIG responds to any voltage above 0**, instead of needing 1 V.
 - **Every signal is polyphonic.**
 
@@ -48,11 +48,13 @@ Each VCA has as many channels as the cable in its input, and no more than there 
 
 A mono cable in ENVELOPE CHAIN IN is added only to the first envelope.
 
+<!-- bugs
 ## Bugs
 
 - **The LOOPED jack does nothing.** Use the button.
 - **A SCALE of exactly −1 is ignored when you open a patch.** The envelope isn't inverted, as if SCALE were 1. Use −0.99, or move the knob and return it.
 - **Turning SCALE from negative to exactly 0 can leave the output stuck.** If the knob jumps there, for example when you type 0, the output keeps its old resting voltage. Set SCALE slightly above 0 to clear it.
+-->
 
 ## Gotchas
 

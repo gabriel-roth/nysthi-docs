@@ -36,7 +36,7 @@ To record, patch a signal to **in L** and **in R**, turn SOS **ON** off, press *
 | **FM IN** (knob and jack) | Linear FM. With the knob fully up, 5 V adds 1 to the speed. The knob is an attenuverter. |
 | **INVERT**, **UNI** | Invert the LFO, or make it unipolar. |
 | **TIME** | Clock input for the LFO, one cycle per pulse. It takes about five pulses to settle. |
-| **SYNC** | Meant to restart the LFO. See *Bugs*. |
+| **SYNC** | Meant to restart the LFO. <!-- bugs: See *Bugs*. --> |
 | **LFO WAVEFORMS** | Click a shape: sine, triangle, falling saw, square, or sample and hold. |
 | **FREQ** | LFO frequency, 0.001 to 15 Hz. Default 1 Hz. |
 | **DEPTH** and **CV** | How much the LFO changes the speed, up to ±2. 10 V at the jack adds a full turn of the knob. |
@@ -104,6 +104,7 @@ While recording, the menu also has commands to abort, to stop and save, and to s
 
 Right-click the display for BUSY mode, which ignores START while the sample is playing, **Autoplay on LOAD**, **Declick on start**, and the commands for the selection, editing, and slices. They work as they do in [Simpliciter](Simpliciter.md#menu), but there's no undo.
 
+<!-- bugs
 ## Bugs
 
 - **SYNC stops the LFO.** After one pulse, the LFO has no effect until you move FREQ, even if you unplug the cable. Leave SYNC unpatched.
@@ -112,6 +113,7 @@ Right-click the display for BUSY mode, which ignores START while the sample is p
 - **Appended files with a different sample rate play at the wrong pitch.** Convert the files first.
 - **An appended file isn't saved with the patch.** Only the first file loads again. Use **Save WAV File...** and open the saved file.
 - **TIME runs about 1% slow** at some tempos.
+-->
 
 ## Gotchas
 

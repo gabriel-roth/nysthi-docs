@@ -43,11 +43,13 @@ With SHAPE at linear, the rate is constant, so a 1 V step takes a tenth of the t
 
 With SHAPE fully right and ATT and REL equal, each half is a 6 dB/octave low-pass filter. The cutoff is about 2.5 kHz with the knobs at 0.1, 400 Hz at 0.2, 63 Hz at 0.3, and 10 Hz at 0.4.
 
+<!-- bugs
 ## Bugs
 
 - **ATT or REL at exactly 0 blocks the signal when you open a patch.** The output can't rise if ATT is 0, or can't fall if REL is 0, until you move the knob. Use 0.01 instead, which is still practically instant. The same happens if CV holds the total at 0 from the start.
 - **SHAPE fully right acts like the middle setting when you open a patch**, until you move it. Set it just short of the end.
 - **Very slow slews stop before they reach the input voltage.** At 48 kHz, a 10 V step with ATT at 1 stops at about 4 V. An exponential rise already stops at 9.4 V with ATT at 0.8, and a linear one stops at 8 V from about 0.96. Higher sample rates make it worse. Keep ATT and REL below about 0.75.
+-->
 
 ## Gotchas
 

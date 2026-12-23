@@ -36,9 +36,11 @@ SevenSeas is a mono wavetable oscillator with 64 banks of 64 waves. It's the ori
 
 The menu has the same items as PolySevenSeas2, without the grid sizes, the number of swarm copies, and STOP GRAPHIC ANIMATIONS.
 
+<!-- bugs
 ## Bugs
 
 - **With MORPH off, a whole number can play the wave below it.** For example, 5 can play wave 4. Set 5.5 to be sure of wave 5.
+-->
 
 ## Gotchas
 

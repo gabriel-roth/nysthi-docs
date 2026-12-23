@@ -30,10 +30,12 @@ A mono cable fills all 16 channels of its jack, except at the last patched jack,
 
 A 64-channel recording at 16 bits and 48 kHz takes about 6 MB per second. During the recording, the temporary file takes twice that.
 
+<!-- bugs
 ## Bugs
 
 - **The AUTO ENUMERATE SAVES setting isn't saved with the patch.** It's on again when you reopen it, so turn it off again if you don't want numbered files.
 - **Choosing Initialize while recording turns off the recording light, but the `.pcm` file keeps growing and is never converted.** Press STOP before initializing.
 - **If every channel was silent, Consolidate leaves a WAV file with no audio in it.**
+-->
 
 [PolyRecorder64 64 tracks in the VCV Library](https://library.vcvrack.com/NYSTHI/PolyRecorder64)

@@ -67,7 +67,7 @@ This section makes a fixed set of random notes and picks one from the set on eac
 |---|---|
 | **PULSE** | Picks a new note for both outputs. |
 | Knob marked **1** to **6** | N, the size of the sets. Default 4. Changing it makes new sets. |
-| **CV** | Adds to N. See *Bugs*. |
+| **CV** | Adds to N. <!-- bugs: See *Bugs*. --> |
 | **2ᴺ** | Picks from a set of 2 to 64 different notes: 2, 4, 8, 16, 32, or 64. The notes are semitones between 0 and 8 V. |
 | **N+1** | Picks from a set of 2 to 7 different whole voltages, from 0 to 9 V. Values in the middle of the range turn up in the set more often than those at the ends. |
 | **DATA SET REPEATABLE** | When lit, a set can contain the same note more than once, so it may have fewer different notes. Takes effect the next time N changes. |
@@ -87,9 +87,11 @@ Each trigger at **PULSE** picks two voltages from 0 to 10 V, in 256 steps.
 
 Each trigger switches the yellow output between 0 and 10 V.
 
+<!-- bugs
 ## Bugs
 
 - **The CV input of the quantized section is too weak.** 10 V raises N by only 1. Use the knob, or map it to a controller.
+-->
 
 ## Gotchas
 

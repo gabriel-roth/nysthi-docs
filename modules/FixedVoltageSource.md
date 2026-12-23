@@ -44,9 +44,11 @@ In a new module, the first output has 16 channels, with row 1 on channel 1, row 
 | **Doubling VOLTAGES from 1v** | 1, 2, 4 … 32768 V |
 | **Constants π, 2π, e, √2, 1/√2, φ** | These six numbers in rows 1 to 6. The other rows don't change. |
 
+<!-- bugs
 ## Bugs
 
 - **Erasing a number doesn't set it to 0.** The row keeps outputting the last voltage while the field is empty, and drops to 0 V when you reopen the patch. Type 0 instead.
+-->
 
 ## Gotchas
 

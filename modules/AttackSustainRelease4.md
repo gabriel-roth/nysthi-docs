@@ -2,7 +2,7 @@
 
 **Tags:** [Envelope generator](../TAGS.md#envelope-generator), [Function generator](../TAGS.md#function-generator), [Mixer](../TAGS.md#mixer), [Polyphonic](../TAGS.md#polyphonic), [Quad](../TAGS.md#quad), [Voltage-controlled amplifier](../TAGS.md#voltage-controlled-amplifier)
 
-AttackSustainRelease4 is the four-channel version of [AttackSustainRelease16](AttackSustainRelease16.md). Every channel can run as a triggered AR, a looping AR, or a gated ASR, and has its own VCA. The controls work the same way in both modules, and the AttackSustainRelease16 page covers the times, curves, mix, bugs, and gotchas in full. There's also a version with [8 channels](AttackSustainRelease8.md).
+AttackSustainRelease4 is the four-channel version of [AttackSustainRelease16](AttackSustainRelease16.md). Every channel can run as a triggered AR, a looping AR, or a gated ASR, and has its own VCA. The controls work the same way in both modules, and the AttackSustainRelease16 page covers the times, curves, mix, and gotchas <!-- bugs: mix, bugs, and gotchas --> in full. There's also a version with [8 channels](AttackSustainRelease8.md).
 
 ![AttackSustainRelease4 panel](images/AttackSustainRelease4.png)
 
@@ -44,10 +44,12 @@ The default release lasts 0.8 seconds, and the longest is 20 seconds. See the [t
 
 **Channel one is poly**: lets one polyphonic cable in the first TRIGATE trigger all four envelopes, one per channel. The first ENV OUT, E O A, and E O R then carry all of them, and the first VCA becomes polyphonic. Off by default.
 
+<!-- bugs
 ## Bugs
 
 - **SCALE at 0 is ignored when you open a patch**, until you move the knob. Use a setting slightly above 0.
 - **The UNITY MIX jack holds its last voltage when you take the last channel out of the mix**, until you add a channel again.
+-->
 
 ## Gotchas
 

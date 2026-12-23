@@ -74,11 +74,13 @@ With nothing patched to a VCA input, its output carries a copy of the envelope a
 - **EXPONENTIAL MODE**: applies a steep exponential curve to the whole output, which pushes lower levels far down and makes fades drop away much faster at first. It also changes S: 0.9 gives 3.3 V, 0.75 gives 0.6 V, and 0.5 is practically silent. Turn S up to compensate.
 - **Time Range**: 1, 10, or 100 second. See *Times*.
 
+<!-- bugs
 ## Bugs
 
 - **Turning S down can make the decay very slow or stop it short.** Once you've turned D, lowering S stretches the decay. With LIN-EXP at 0.5, a decay to 2 V took 1.7 seconds instead of 0.7. With LIN-EXP at 0.8 or more, the envelope may never reach the new level, and holds near the old one instead. After you lower S, move D or LIN-EXP slightly. CV for S causes the same stretching.
 - **It doesn't work directly to the right of [TZOP](TZOP.md) or [µOPERATOR](OP.md).** The output stays at 0 V while they touch. Leave a gap, put another module between them, or place PolyAttackDecaySustainRelease on the left.
 - **A patch saved with D or R fully up opens with that stage instant.** This happens in the default 10 second range. Move the knob slightly to correct it.
+-->
 
 ## Gotchas
 

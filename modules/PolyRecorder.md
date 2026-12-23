@@ -69,9 +69,11 @@ While recording, the audio goes to a temporary `.pcm` file in the same folder. I
 | **ENCODING wav** | Bit depth. |
 | **INPUT ATTENUATION** | 0, −6, −12, or −24 dB. The last setting is actually −18 dB. |
 
+<!-- bugs
 ## Bugs
 
 - **Choosing Initialize while recording turns off the recording light, but the `.pcm` file keeps growing and is never converted.** Press STOP before initializing.
 - **If every channel was silent, Consolidate leaves a WAV file with no audio in it.**
+-->
 
 [Polyphonic Recorder in the VCV Library](https://library.vcvrack.com/NYSTHI/PolyRecorder)

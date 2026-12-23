@@ -81,9 +81,11 @@ To remove a note, turn off its Active button.
 
 **Preset scales** fills in the voltage fields with a scale. Scales with fewer than 12 notes repeat some of them. The notes are listed under [Programmer](Programmer.md#scales).
 
+<!-- bugs
 ## Bugs
 
 - **NATURAL MINOR, NEAPOLITAN MINOR, and LYDIAN have wrong notes.** See [Programmer](Programmer.md#bugs). Here you can correct the fields yourself.
+-->
 
 ## Gotchas
 

@@ -42,10 +42,12 @@ In this mode, 0 V plays the lowest note of the scale, at −4 V, and lower volta
 - **Add New SCL File To The Library...** copies a Scala file into the plugin's folder and selects it.
 - **SELECTED SCALE** shows the current scale. Choose another from the list below it.
 
+<!-- bugs
 ## Bugs
 
 - **In pure quantize mode, changing ROOT transposes the output.** With the root at D4, a D at the input comes out as C: the result is lowered by the interval from C4 to the root. To correct it, add the same interval with **TUNING**, such as 0.167 V for D4. Midinote map mode transposes correctly.
 - **With nothing patched to INPUT, the output is −4 V** (before OCTAVE and TUNING), not the root note.
+-->
 
 ## Gotchas
 

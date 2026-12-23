@@ -24,10 +24,12 @@ With a cable in a gate jack, that output carries its voltage only while the gate
 
 **Polyphony channels** sets the upper output to **Monophonic** or **2** channels (default).
 
+<!-- bugs
 ## Bugs
 
 - **Initialize gives the upper output 16 channels**, 14 of them at 0 V. Choose **2** or **Monophonic** in the menu afterward. Reopening the patch also brings it back to 2.
 - **Erasing a number doesn't set it to 0.** The display shows a dim 0.0, but the output keeps the last voltage until you type a new one or reopen the patch. Type 0 instead.
+-->
 
 ## Gotchas
 

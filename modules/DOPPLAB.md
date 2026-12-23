@@ -84,9 +84,11 @@ The CV is exponential and adds to the speed on the display. With the knob at 1:
 
 At 2, the knob doubles the voltage. Negative voltages have the same effect as positive ones. For a source that's controlled entirely by CV, set the display to 0.1.
 
+<!-- bugs
 ## Bugs
 
 - **START doesn't work in reverse with LOOP off.** The source starts at the beginning of the path, is already at the limit, and stops. Turn LOOP on, or start forward and reverse on the way.
+-->
 
 ## Gotchas
 

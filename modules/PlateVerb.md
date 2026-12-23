@@ -14,7 +14,7 @@ PlateVerb is a stereo plate reverb based on Jon Dattorro's design, with a smooth
 
 1. Patch a sound to **in L**, or a stereo pair to both inputs. A single input feeds both sides.
 2. Set the length with **DECAY**.
-3. Set the amount of reverb with **DRY-WET**. The dry sound gets louder as you turn it up: see *Bugs*.
+3. Set the amount of reverb with **DRY-WET**. The dry sound gets louder as you turn it up. <!-- bugs: as you turn it up: see *Bugs*. -->
 4. Turn down **BOOST** to compensate.
 
 ## Controls
@@ -28,7 +28,7 @@ PlateVerb is a stereo plate reverb based on Jon Dattorro's design, with a smooth
 | **BANDWIDTH** | Low-pass filter on the reverb's input. Default 0.9, which is nearly flat. |
 | **DECAY** | Length of the tail. See *Decay time*. |
 | **DAMPING** | Darkens the tail slightly. At maximum, it cuts the tail to about half a second. |
-| **DRY-WET** | Amount of reverb. See *Bugs*. |
+| **DRY-WET** | Amount of reverb. <!-- bugs: See *Bugs*. --> |
 | **BOOST** | Output gain, from silent at 0 to unity at 0.5 (the default) and double at 1. |
 | **FREEZE** button and trigger input | Sustains the tail. See *Freeze*. |
 | **out L**, **out R** | Limited to ±12 V. |
@@ -65,10 +65,12 @@ New sound still enters the reverb while it's frozen, and is sustained too. To ho
 
 While FREEZE is on, only BANDWIDTH, DAMPING, and BOOST respond. The other knobs take effect when you turn it off.
 
+<!-- bugs
 ## Bugs
 
 - **DRY-WET never removes the dry sound.** Turning it up adds reverb and also makes the dry sound louder, up to twice the level (+6 dB) at fully wet. At the default settings the reverb is about 11 dB quieter than the dry sound; at fully wet it's about 5 dB quieter. Turn down BOOST to compensate. To get only the reverb, set DRY-WET to 1, EARLY REFLECTIONS to 0, and BOOST to 0.5, then cancel the dry sound by mixing in an inverted copy of the input at twice its level.
 - **A knob saved at exactly 0 is ignored when the patch opens.** The module behaves as if the knob were at 0.5 until you move it. This affects EARLY REFLECTIONS, PREDELAY, PREDELAY MIX, DECAY, DRY-WET, and BOOST. Leave the knob slightly above 0 instead.
+-->
 
 ## Gotchas
 

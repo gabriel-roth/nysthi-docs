@@ -56,10 +56,12 @@ These limits are for 44.1 and 48 kHz. At 96 kHz, the lowest pitch is about twice
 
 The steps in the output also get coarser with the higher settings. The pitch is accurate to 1 or 2 cents at 60Hz, but it can be off by about 20 cents at 720Hz.
 
+<!-- bugs
 ## Bugs
 
 - **Notes above about 1,400 Hz (F6) give a wrong voltage**, usually much too low. Transpose the source down, then add the octaves back with **octave offset**.
 - **Saw waves aren't detected at certain pitches**, such as 640, 905, and 1,016 Hz at a 48 kHz sample rate. The output stays at the previous note or jumps to a wrong one. Use a sine or square wave, or filter the source.
+-->
 
 ## Gotchas
 

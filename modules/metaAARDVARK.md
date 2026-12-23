@@ -52,10 +52,12 @@ DEV % simulates resistors that aren't quite the right value, which shifts each v
 
 These times are for a 48 kHz sample rate. At 96 kHz they're half as long.
 
+<!-- bugs
 ## Bugs
 
 - **The PORTAMENTO CV is inverted.** Positive voltages shorten the portamento and negative ones lengthen it. With the CV knob at maximum, −2.5 V moves the setting from 0.5 to 1. Invert the CV first if you want it the other way around.
 - **The RESET output's trigger is only one sample long**, and some modules miss it. Send the original reset signal to the other modules instead of chaining them.
+-->
 
 ## Gotchas
 

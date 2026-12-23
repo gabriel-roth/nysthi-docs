@@ -23,9 +23,11 @@ There is a row for each node (**NO-1** to **NO-6**) and each control point (**CP
 
 The incoming voltage is multiplied by the scale, and then the offset is added. For example, with a ±5 V LFO, a Y scale of 20%, and a Y offset of 2 V, a control point moves between 1 and 3 V.
 
+<!-- bugs
 ## Bugs
 
 - **CP-1's X knobs have no effect on the output when BZ-MAPPER has 2, 3, or 4 nodes.** The cause is a bug that also affects the matching input on [BZ-XPAND](BZ-XPAND.md#bugs).
+-->
 
 ## Gotchas
 

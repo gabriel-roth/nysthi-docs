@@ -34,10 +34,12 @@ With a cable in CV, the voltage multiplies the TIME setting. 5 V gives the time 
 
 Negative voltages act like positive ones, so a bipolar LFO sweeps the time down and up twice per cycle. To modulate around the knob setting, offset the LFO by 5 V.
 
+<!-- bugs
 ## Bugs
 
 - **TIME at its default position, the middle, gives 500 ms instead of 1000 ms.** This lasts until you move the knob, and it happens again whenever you open a patch saved with TIME exactly at the middle. Set the knob slightly off the middle.
 - **Unplugging IN freezes the output.** The output stays at its last voltage, and anything still in the delay is lost. To let it play out, silence the source instead of pulling the cable.
+-->
 
 ## Gotchas
 

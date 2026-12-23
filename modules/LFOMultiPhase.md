@@ -19,7 +19,7 @@ LFOMultiPhase is an LFO with eight outputs spaced 45° apart, plus a ninth with 
 | **DISCRETE / MORPH** | DISCRETE switches from one wave to the next. MORPH blends between neighbors, and the last quarter of the wave knob blends the square back into a sine. |
 | **UNI / BI** | UNI: 0 to 10 V. BI: −5 to 5 V. Starts at BI. |
 | **TAP SYNC** (button and jack) | Restarts the cycle. |
-| **TAP TRIG** (button and jack) | Sets the frequency from the time between taps or triggers. See *Bugs*. |
+| **TAP TRIG** (button and jack) | Sets the frequency from the time between taps or triggers. <!-- bugs: See *Bugs*. --> |
 | Yellow-green field | Type a frequency. See below. |
 | **FREQ** | 0 to 50 Hz. Default 0.5 Hz. |
 | **FINE** | Changes the frequency by up to 1% either way. |
@@ -60,9 +60,11 @@ Put [BZ-MAPPER](BZ-MAPPER.md) directly to the right to draw your own LFO shape. 
 | **USE -10v to 10V BIPOLAR mode** | Doubles the BI range to −10 to 10 V. Doesn't affect UNI. Off by default. |
 | **Set Output 1 to Poly 8** | The 0° output carries all eight phases on one polyphonic cable. The other outputs still work. Off by default. |
 
+<!-- bugs
 ## Bugs
 
 - **TAP TRIG gets the tempo wrong at first.** It counts the time before your first tap as if it were a beat, so tapping four or five times can give a frequency far too low, or too high in a newly added module. It's right after about eleven steady taps. It's easier to type the tempo, or to patch in a clock and let it run.
+-->
 
 ## Gotchas
 

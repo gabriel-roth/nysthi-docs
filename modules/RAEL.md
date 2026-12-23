@@ -23,7 +23,7 @@ Each of the twelve rows has:
 | **ACTIVATE** (button and jack) | Turns the row on or off. When off, it ignores triggers; a gate already in progress finishes. All on by default. |
 | **DELAY secs** | Time from the trigger to the gate, 0 to 999.999 seconds. Default 0. |
 | **PROB %** (first) | How steady the delay is. See *Random variation*. |
-| **COMPUTED** | The delay (top) and duration (bottom) used this time, but at an eighth of the real value. See *Bugs*. |
+| **COMPUTED** | The delay (top) and duration (bottom) used this time, but at an eighth of the real value. <!-- bugs: See *Bugs*. --> |
 | **DURATION secs** | Length of the gate, 0.001 to 999.999 seconds. Default 0.001. |
 | **PROB %** (second) | How steady the duration is. |
 | **GATE** | 10 V while the gate is open. |
@@ -79,6 +79,7 @@ A loop with random variation drifts further and further from the beat. With **WO
 
 Rack's Randomize command gives every row new times, between zero and twice the current ones, and new PROB % values anywhere from 0 to 1.
 
+<!-- bugs
 ## Bugs
 
 - **COMPUTED shows an eighth of the real time.** A delay of 1 second appears as 0.125. The gates themselves are timed correctly. Multiply by 8 to get seconds.
@@ -86,6 +87,7 @@ Rack's Randomize command gives every row new times, between zero and twice the c
 - **EOG is too short while a row loops.** The trigger lasts only a fraction of a millisecond, and some modules miss it. Use SOG instead.
 - **Long times are inaccurate.** Beyond about two minutes, delays and durations can be off by up to 10%. See [ELSKER](MultiTriggerDelayer.md#bugs).
 - **Times are wrong for the first few clock pulses** after a clock starts or restarts. Let it run for a few beats first.
+-->
 
 ## Gotchas
 

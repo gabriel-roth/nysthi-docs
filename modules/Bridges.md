@@ -30,9 +30,11 @@ PROBABILITY, ONE SHOT, and RESET have no effect on a bridge in gate mode.
 - **Invert bridge mode**: a bridge passes the signal when it would normally block it, and the other way around. The lights show the actual state.
 - **Return last value**: a closed bridge holds the last voltage that passed through it instead of going to 0 V. With this on, it works as a track and hold.
 
+<!-- bugs
 ## Bugs
 
 - **Bridge 2 doesn't close until bridge 1 has been used.** After you open a patch, bridge 2 opens normally but then keeps passing the signal, though its light goes off. Once bridge 1 has opened, bridge 2 works. If you need only one bridge, use bridge 1. If you need both, tap bridge 1 open once after you load the patch.
+-->
 
 ## Gotchas
 

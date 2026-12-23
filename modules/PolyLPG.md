@@ -43,11 +43,13 @@ These are typical times in the default mode. They vary slightly from one copy of
 | **!!** (default) | 2 ms | 0.45 s |
 | **!!!** | 5 ms | 0.75 s |
 
+<!-- bugs
 ## Bugs
 
 - **A new module runs at the wrong speed.** It shows **!!** but responds at the faster **!** speed until you press SPEED or non-linearities, or reopen the patch. A patch can therefore sound different the next time you open it. When you add the module, press SPEED three times to return to !! at the correct speed.
 - **High res settings are dangerously loud.** In vcf mode with res above about 80%, a normal 5 V sawtooth comes out at 10 to 30 V, and a tone at the resonant frequency can build up to several hundred volts. It also keeps ringing after the input stops. Turn on **non-linearities** before you turn up res. It keeps the same sawtooth under 5 V and stops the ringing.
 - **Large negative CVs open the gate again.** A negative CV closes the gate until LEVEL and the CV cancel out. Beyond that point the gate reopens. With LEVEL at the middle and full CV depth, −5 V closes it and −10 V opens it as far as 0 V does. With LEVEL at 0, any negative CV opens it. Use a unipolar CV, or clip the negative part.
+-->
 
 ## Gotchas
 

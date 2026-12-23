@@ -46,7 +46,7 @@ On the right side, every head sits slightly later than on the left, by about 1 t
 |---|---|
 | **SPEED** knob | Speed of the disc, 1 to 100 cm/s. |
 | **TAP-TRIG TEMPO** button and jack | Set the speed from taps or a clock. |
-| **CV** knob and jack | Speed CV and its amount. At full amount, 10 V doubles the speed and −5 V halves it. The default amount is a tenth of that. **See the warning under *Bugs*.** |
+| **CV** knob and jack | Speed CV and its amount. At full amount, 10 V doubles the speed and −5 V halves it. The default amount is a tenth of that. <!-- bugs: **See the warning under *Bugs*.** --> |
 | **TIME x 0.1** | Slows the disc to a tenth, making the times ten times longer. |
 | **FINGER GATE** | A high gate slows the disc to a stop, like a finger on its edge, bending the pitch down into silence. The disc spins up again when the gate ends. |
 | **PANIC** | Erases the whole disc at once. |
@@ -118,11 +118,13 @@ Runaway echoes clip at ±20 V, or ±40 V with OUT at maximum, so turn your speak
 
 **Multiply delay time by 10x** makes all the times ten times longer, on top of TIME x 0.1.
 
+<!-- bugs
 ## Bugs
 
 - **Too much negative speed CV crashes Rack.** With the CV amount at maximum, anything below −10 V does it. With the amount at the middle, it takes −20 V. Keep the CV amount below maximum, or make sure the voltage can't go below −10 V.
 - **Repeat buttons distort.** As soon as a head's repeat is lit, the negative half of its waveform doubles in level, even with SWELL at zero. The echo gets louder and slightly gritty. For clean repeats, leave repeat off and patch the head's tap out back to the input through a mixer.
 - **The echoes are wrong after Initialize.** Heads that were on fall silent until you switch them off and on, and the times are 20% too long until you move SPEED.
+-->
 
 ## Gotchas
 

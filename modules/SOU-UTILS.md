@@ -36,10 +36,12 @@ If nothing is patched to the **pulse** input of ASR 2, the two registers work as
 
 Each output has as many channels as its signal input. Mono CV applies to every channel. If polyphonic CV has fewer channels than the signal, the missing channels count as 0 V.
 
+<!-- bugs
 ## Bugs
 
 - **Audio is badly distorted.** The module updates only once every 16 samples (3,000 times a second at 48 kHz), so audio picks up loud aliasing. Use [Dual Processor](DualProcessor.md) for audio.
 - **An infinite voltage at an octave folder freezes the module, and Rack with it.** This can happen only if another module in the patch is faulty.
+-->
 
 ## Gotchas
 

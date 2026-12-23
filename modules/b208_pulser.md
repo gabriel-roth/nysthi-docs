@@ -41,9 +41,11 @@ The panel's numbers are approximate. The slider's tooltip runs from 0 at the bot
 
 At full mod depth, 1 V moves the period by one row of this table. At half depth (the default), it takes 2 V.
 
+<!-- bugs
 ## Bugs
 
 - **A self-running pulser doesn't start by itself.** After you turn self on, it needs one trigger to start. The same is true each time you reopen a patch, even though self is still lit. Press the button, or patch a trigger that fires when the patch starts.
+-->
 
 ## Gotchas
 

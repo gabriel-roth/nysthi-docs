@@ -46,9 +46,11 @@ A voltage at the blue jack sets the distance, one stage per semitone (1/12 V). I
 
 The voltage at the top group's blue jack is also added to those of the four groups below it.
 
+<!-- bugs
 ## Bugs
 
 - **Some exact semitones move one stage too few:** 5, 7, 10, and 14 semitones. Add about 0.03 V, for example with [Scale and Offset](ScaleOffset.md).
+-->
 
 ## Gotchas
 

@@ -74,7 +74,7 @@ All 149 of its modules have a page here. They're also listed [by tag](TAGS.md), 
 
 Behavior was measured by running the real plugin outside Rack, one sample at a time. Where measuring wasn't practical, it was read from the compiled code. Nearly all of the tests were then repeated inside Rack 2.6.6 and gave the same results.
 
-Every module was also opened, saved, reopened, and initialized in Rack. Displays, text fields, menus, file drops, keyboard shortcuts, and the documented crashes were tried there too.
+Every module was also opened, saved, reopened, and initialized in Rack. Displays, text fields, menus, file drops, and keyboard shortcuts were tried there too.
 
 Not yet tried in Rack itself:
 

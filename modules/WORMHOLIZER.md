@@ -30,7 +30,7 @@ A new module has only one tap, about 1 ms long, so its effect is subtle until yo
 | **DRYWETIZER** | Crossfades from dry at 0 to delayed sound only at 1. |
 | **out L**, **out R** | Outputs. |
 
-WORMHOLIZER, SPATIALIZER, and TUNNELIZER each have a CV input and an amount knob from 0 to 2, set to 1 by default. At 1, 5 V sweeps WORMHOLIZER or TUNNELIZER through its full range. SPATIALIZER's CV works differently: see *Bugs*.
+WORMHOLIZER, SPATIALIZER, and TUNNELIZER each have a CV input and an amount knob from 0 to 2, set to 1 by default. At 1, 5 V sweeps WORMHOLIZER or TUNNELIZER through its full range. SPATIALIZER's CV works differently. <!-- bugs: SPATIALIZER's CV works differently: see *Bugs*. -->
 
 ## Tap times
 
@@ -47,10 +47,12 @@ With TUNNELIZER low, the early taps are only a fraction of a millisecond apart. 
 
 These are at 48 kHz. **The times depend on Rack's sample rate**: at 96 kHz they're half as long.
 
+<!-- bugs
 ## Bugs
 
 - **SPATIALIZER's CV amount knob does nothing.** Use an attenuator before the input instead.
 - **SPATIALIZER's CV multiplies the knob instead of adding to it.** 5 V doubles the setting, and −5 V takes it to 0. The CV has no effect with the knob at 0, so turn the knob up first.
+-->
 
 ## Gotchas
 

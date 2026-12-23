@@ -29,7 +29,7 @@ The four slots are identical.
 | **TRIG** (button and jack) | Plays from the start. |
 | **STOP** | Stops the sample. |
 | **START** | Start point. |
-| **FM - CV** (knob and jack) | Pitch CV. At the default of 1, it's 1 V/octave for positive voltages. The knob goes from −2 to 2, but the sign has no effect. See *Bugs*. |
+| **FM - CV** (knob and jack) | Pitch CV. At the default of 1, it's 1 V/octave for positive voltages. The knob goes from −2 to 2, but the sign has no effect. <!-- bugs: See *Bugs*. --> |
 | **SPEED** | Playback speed, −2 to 2. Default 1. Negative values play backward. |
 | **PAN** | Position in the mix. A centered sample is 6 dB lower in each channel. |
 | **VOL** | Level, 0 to 4. Default 1, which plays a full-scale file at ±5 V. It affects both OUT and the mix. |
@@ -40,7 +40,7 @@ At the bottom:
 | Control | Function |
 |---|---|
 | **CHAIN MIXER** (jacks) | Left and right inputs added to the mix. |
-| **CHAIN MIXER** (knob) | Level of the chain inputs, 0 to 2. Default 1, which is four times too loud. See *Bugs*. |
+| **CHAIN MIXER** (knob) | Level of the chain inputs, 0 to 2. Default 1. <!-- bugs: Default 1, which is four times too loud. See *Bugs*. --> |
 | **out L**, **out R** | The mix. |
 
 All inputs and outputs are mono. A stereo file plays only its left channel.
@@ -56,11 +56,13 @@ All inputs and outputs are mono. A stereo file plays only its left channel.
 | **Autoplay on LOAD** | Starts playing when a sample or patch loads, unless the slot is in GATE mode. On by default. |
 | **Open WAV or AIFF File SLOT 1...** to **SLOT 4...** | Loads a file. |
 
+<!-- bugs
 ## Bugs
 
 - **Negative pitch CV raises the pitch.** −1 V plays an octave up, the same as 1 V. To play below a sample's original pitch, offset the CV so that it stays positive and turn SPEED down to match. For example, add 2 V and set SPEED to 0.25.
 - **An inverted FM - CV knob doesn't invert.** −1 gives the same result as 1.
 - **The chain inputs are four times too loud.** At the default setting, 1 V in gives 4 V out. Set the CHAIN MIXER knob to 0.25 for unity gain.
+-->
 
 ## Gotchas
 

@@ -35,9 +35,11 @@ Right-click the gray strip at the top or bottom of the panel. The big buttons do
 
 - **BUTTON 1 AS GATE**, **BUTTON 2 AS GATE:** puts the upper or lower button in gate mode.
 
+<!-- bugs
 ## Bugs
 
 - **Initialize can leave a gate stuck on.** If a button is on when you choose Initialize, its gate output stays at 10 V. Click the button once to clear it.
+-->
 
 ## Gotchas
 

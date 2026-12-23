@@ -43,10 +43,12 @@ Mono CV affects every channel. If a polyphonic CV cable has fewer channels than 
 - **Polyphony channels**: 1 to 16. Default 1.
 - **Paraphonic mode**: one envelope for all channels. Every channel set in the menu carries a copy of the first envelope, so a mono trigger can open a whole chord. Only the first channel of the trigger cable counts.
 
+<!-- bugs
 ## Bugs
 
 - **A SCALE of exactly −1 is ignored when you open a patch.** The envelope isn't inverted, as if SCALE were 1. Use −0.99, or move the knob and return it.
 - **Turning SCALE from negative to exactly 0 can leave the output stuck.** If the knob jumps there, for example when you type 0, the output keeps its old resting voltage. Set SCALE slightly above 0 to clear it.
+-->
 
 ## Gotchas
 

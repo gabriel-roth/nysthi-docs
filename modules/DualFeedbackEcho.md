@@ -15,7 +15,7 @@ Each echo can take its time from a clock, or from an audio-rate oscillator, whic
 | Control | ECHO1 | ECHO2 |
 |---|---|---|
 | **IN** | Audio input. | The same. |
-| **TIME** | 0 to 2 s. Default 1 s. | 0 to 200 ms, all in the bottom fifth of the knob. Default 200 ms. See *Bugs*. |
+| **TIME** | 0 to 2 s. Default 1 s. | 0 to 200 ms, all in the bottom fifth of the knob. Default 200 ms. <!-- bugs: See *Bugs*. --> |
 | **CV** | Adds 100 ms per volt to TIME. | Adds 10 ms per volt to TIME. |
 | **TRIGTIME** | Sets the time from a clock or an oscillator. | The same. |
 | **FB** | Feedback: 0 for a single echo, middle for repeats at half the level, maximum for almost endless repeats. | The same. |
@@ -33,10 +33,12 @@ The first few pulses give wrong times, so allow about five for the time to settl
 
 Patch an oscillator to TRIGTIME, turn FB up high, and send short noise bursts or clicks to IN. The echo rings at the oscillator's pitch, like a plucked string. Tuning is accurate at low pitches but drifts higher up: 440 Hz is right to within half a hertz, while 1760 Hz gives about 1778 Hz.
 
+<!-- bugs
 ## Bugs
 
 - **Most of ECHO2's TIME knob does nothing.** Everything above the bottom fifth gives 200 ms. For finer control, leave the knob at zero and use CV, at 10 ms per volt.
 - **Unplugging IN freezes the output.** The output stays at its last voltage and the echoes stop. To let them fade, silence the source instead of pulling the cable.
+-->
 
 ## Gotchas
 

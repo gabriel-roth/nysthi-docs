@@ -31,9 +31,11 @@ The bars show the voltage at the moment the screen is drawn, with no averaging o
 | **UNIPOLAR MODE** | Puts 0 V at the left edge. Negative voltages show nothing. |
 | **USE ABSOLUTE VALUES** | Shows negative voltages as positive, in green. With UNIPOLAR MODE, every voltage then uses the full width. |
 
+<!-- bugs
 ## Bugs
 
 - **The scale returns to 10 V when you reopen the patch.** Choose it again from the menu. The other two settings are restored.
+-->
 
 ## Gotchas
 

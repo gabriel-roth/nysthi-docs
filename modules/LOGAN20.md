@@ -53,10 +53,12 @@ If you delete or initialize the module during a log, the file is closed properly
 
 At 48 kHz, logging every 100 samples gives 480 rows per second. Logging one input on every sample writes about 0.75 MB per second.
 
+<!-- bugs
 ## Bugs
 
 - **The `.` separator makes the file unreadable, because the numbers contain decimal points.** Use any other separator.
 - **Commas are removed from titles, but the other separators aren't.** If you use `;` as the separator, for example, don't type it in a title.
+-->
 
 ## Gotchas
 

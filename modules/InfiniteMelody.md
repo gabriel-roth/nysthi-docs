@@ -53,9 +53,11 @@ The gate jacks beside the buttons override them. When you unplug a gate, the but
 
 With MODE off, ADVANCE copies all the bits at once. With MODE lit, the lowest bit is copied on every ADVANCE and higher bits progressively less often, so the melody moves mostly in small steps. With white noise at the input, the average interval in the chromatic outputs drops from 16 semitones to 3.
 
+<!-- bugs
 ## Bugs
 
 - **Bit 2 is dead in 1/f mode.** It never changes, so the **BIT 2** knob has no effect on the melody and DIATONIC uses only four of its eight scale degrees. The only way to get them all is to turn MODE off.
+-->
 
 ## Gotchas
 

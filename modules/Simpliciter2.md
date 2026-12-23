@@ -14,7 +14,7 @@ Simpliciter Multi is [Simpliciter](Simpliciter.md) with a single polyphonic inpu
 - It has a CV recorder and a button to turn off interpolation.
 - With **click** at 0, loops and retriggers have no fade at all.
 - With peak detection on, the first part runs from the start of the sample to the first peak. In Simpliciter, the parts begin at the first peak.
-- Its yummer is a different effect, and it's much louder. See *Bugs*.
+- Its yummer is a different effect, and it's much louder. <!-- bugs: See *Bugs*. -->
 
 ## Controls
 
@@ -46,6 +46,7 @@ While it records, it also writes to a temporary file in the `cache` folder insid
 
 The menus are Simpliciter's, without **Declick on start** and the choice of channels to display. The display's menu adds **Use AC wave draw style**, which changes how the waveform is drawn.
 
+<!-- bugs
 ## Bugs
 
 - **REC to PLAY crossfade time crashes Rack.** With any setting above 0, Rack crashes when you stop a recording. Leave it at 0, the default.
@@ -53,5 +54,6 @@ The menus are Simpliciter's, without **Declick on start** and the choice of chan
 - **yummer gets dangerously loud.** The level grows with every echo. With 5 echoes and the knob at maximum, where it starts, peaks reach about 45 V, and with 20 they pass 400 V. Turn the knob down to about 0.1 before you switch it on.
 - **An appended file with a different sample rate changes the pitch of the sample already loaded.** Convert the files first.
 - The bugs in Simpliciter's LFO waveform, clock, overdubs, and saving of appended files are also here. See [Simpliciter](Simpliciter.md#bugs).
+-->
 
 [Simpliciter Multi in the VCV Library](https://library.vcvrack.com/NYSTHI/Simpliciter2)

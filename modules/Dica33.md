@@ -13,7 +13,7 @@ Dica33 is a resonant low-pass filter with built-in distortion, in the style of a
 | Control | Function |
 |---|---|
 | **RISORSTORE** knob | Resonance. |
-| **RISORSTORE** jack | Changes the cutoff, not the resonance. See *Bugs*. |
+| **RISORSTORE** jack | Changes the cutoff, not the resonance. <!-- bugs: See *Bugs*. --> |
 | **CUTOFF** knob | Cutoff frequency. |
 | **CUTOFF** jack | Multiplies the CUTOFF knob setting. See below. |
 | **in**, **out** | Audio. |
@@ -58,9 +58,11 @@ Resonance starts to be audible at about the middle of the knob. The peak is abou
 
 Quiet signals are amplified by 13 dB, and louder ones saturate toward ±5 V. A 5 V input is heavily distorted. For a cleaner sound, attenuate the input to 0.5 V or less, which comes out at about 1.7 V.
 
+<!-- bugs
 ## Bugs
 
 - **The RISORSTORE jack changes the cutoff.** The CV multiplies the cutoff frequency and leaves the resonance as it is. With 0 V at the jack the filter is silent, and about 6 V gives the normal cutoff. Leave it unpatched and set the resonance with the knob. The filter has no working CV control of resonance.
+-->
 
 ## Gotchas
 

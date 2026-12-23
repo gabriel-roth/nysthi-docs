@@ -21,10 +21,12 @@ Dual Processor is a pair of identical, independent mixers for CV or audio. Each 
 
 The output has as many channels as the input with the most. The offset is added to every channel.
 
+<!-- bugs
 ## Bugs
 
 - **Voltage mode in the menu is only a heading.** There is nothing under it to choose.
 - **The tooltips are misleading.** Every knob is called "Attenuverter" and shown in volts. The input knobs are really multipliers, and the −5 to +5 knob is an offset.
+-->
 
 ## Gotchas
 

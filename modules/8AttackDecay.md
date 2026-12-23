@@ -69,12 +69,14 @@ The GLOBAL VCA follows this mix. If you patch a bass line to it and include the 
 
 **Channel one is poly**: lets a single polyphonic cable run all eight envelopes. Channels 1 to 8 of the cable in the first TRIG IN start envelopes 1 to 8. The first ENV OUT, END RISE, and END CYCLE then carry all eight, and the first VCA becomes polyphonic. Each envelope still uses its own knobs, and the other jacks keep working. Off by default.
 
+<!-- bugs
 ## Bugs
 
 - **The default decay shape is unpredictable.** When a channel's LIN - EXP and the GLOBAL one add up to exactly 1, as they do on a new module, the decay may be straight or sharply curved, and can change each time you open the patch. The curved version sounds about half as long. Set the GLOBAL LIN - EXP to 0.49 for straight, or above 0.5 for curved.
 - **Some zero settings are ignored when you open a patch.** If a channel's DECAY and the GLOBAL DECAY are both 0, the decay lasts more than a second instead of being instant. If SCALE is 0, the envelope plays at full height. Use a setting slightly above 0, or move the knob and return it.
 - **Turning SCALE from negative to exactly 0 can leave the output stuck.** If the knob jumps there, for example when you type 0, the output keeps its old resting voltage. Set SCALE slightly above 0 to clear it.
 - **The UNITY MIX jack holds its last voltage** after you take the last channel out of the mix. Take the channel out while its envelope is at rest.
+-->
 
 ## Gotchas
 

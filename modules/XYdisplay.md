@@ -62,8 +62,10 @@ The trail holds at most 88,200 samples, and a fade time of 1 uses all of them. T
 
 Show Vectors and Show Points are in the menu only while Faster And Less Resolution is on, and they change the drawing only when the fade time is above 0.2.
 
+<!-- bugs
 ## Bugs
 
 - **Steady and slow signals disappear.** The beam is drawn only while it's moving fast enough. A constant voltage shows nothing, and at the default settings on a standard display, so does anything slower than about 12 V per second. To see slow CV, leave Faster And Less Resolution on and set the fade time to 1 or more, which shows movement from about 2 V per second. High-resolution displays also show slower movement.
+-->
 
 [ETCHASKETCHOSCOPE in the VCV Library](https://library.vcvrack.com/NYSTHI/XYdisplay)

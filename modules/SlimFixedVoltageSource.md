@@ -16,9 +16,11 @@ SlimFixedVoltageSource outputs one steady voltage that you type in. It's a singl
 | Yellow jack | Gate. With a cable in it, the module outputs its voltage only while the gate is at 10 V or more, and 0 V otherwise. With nothing patched, it's always on. |
 | Number | Click it and type a voltage. It takes effect as you type. Default 0. |
 
+<!-- bugs
 ## Bugs
 
 - **Erasing the number doesn't set it to 0.** The display shows a dim 0.0, but the output keeps the last voltage until you type a new one or reopen the patch. Type 0 instead.
+-->
 
 ## Gotchas
 

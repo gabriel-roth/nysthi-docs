@@ -30,7 +30,7 @@ The output now rises from 0 to 1 V and drops back to 0 each time the input passe
 | **VC** (jacks above the buttons) | Set INITIATION and OFFSET by voltage. They replace the knob and the + − button. |
 | **STEP SIZE** | The distance between thresholds, −10 to +10 V. Default 0 V, which turns folding off. |
 | **STEPS** | How many times the output can drop, 1 to 9. Default 1. |
-| **VC SUB**, **VC ADD** (jacks and knobs) | Change STEP SIZE by voltage. The knobs set the amount, 0 to 1. Default 0. See Bugs. |
+| **VC SUB**, **VC ADD** (jacks and knobs) | Change STEP SIZE by voltage. The knobs set the amount, 0 to 1. Default 0. <!-- bugs: See Bugs. --> |
 
 Beyond the last step, the output follows the input again.
 
@@ -47,9 +47,11 @@ This table is for a STEP SIZE of 1 V and 9 STEPS.
 
 A positive STEP SIZE folds only input voltages above the offset. A negative one folds only voltages below it. To fold both halves of a bipolar signal, set STEP SIZE to a positive value, set OFFSET to −, and turn it up to the signal's peak (5 V for a ±5 V LFO). The folded output then starts from −5 V.
 
+<!-- bugs
 ## Bugs
 
 - **VC SUB and VC ADD are swapped.** A positive voltage at VC SUB increases the step size, and at VC ADD it decreases it.
+-->
 
 ## Gotchas
 

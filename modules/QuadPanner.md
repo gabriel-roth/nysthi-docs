@@ -62,10 +62,12 @@ With INFINITE DISTANCE CENTER on, the center is silent. The level is unchanged a
 - **History Fades exponentially** changes how the trail fades.
 - **If No input use 10V as input** makes the outputs carry 0 to 10 V when nothing is patched to input, so the module works as a controller. Off by default.
 
+<!-- bugs
 ## Bugs
 
 - **The dot's position isn't saved.** When you reopen a patch, it's back in the center. If the position matters, set it with a steady voltage at X POSITION and Y POSITION.
 - **INFINITE DISTANCE CENTER doesn't silence the center in a new or reopened patch.** The signal stays at a quarter of its normal level until you drag the dot or patch a CV.
+-->
 
 ## Gotchas
 

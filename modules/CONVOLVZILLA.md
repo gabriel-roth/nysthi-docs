@@ -79,10 +79,12 @@ The dry sound and the reverb are both late by an amount set by the block size. A
 
 Bypassed sound isn't late.
 
+<!-- bugs
 ## Bugs
 
 - **The −24dB button lowers the level by 18 dB, not 24 dB.** Lower the OUT fader to make up the difference.
 - **Bypass changes the level.** The bypassed sound still goes through IN, OUT, and the LEVEL buttons, so it's 6 dB quieter than the input at the default settings. For a bypass at the original level, use a switch outside the module, or turn DRY-WET to dry.
+-->
 
 ## Gotchas
 

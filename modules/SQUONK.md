@@ -79,12 +79,14 @@ The menu decides what changes and by how much. At first only columns A and B cha
 | **RANDOMIZE FULL**, **20%**, **10%**, **5%** | The most a knob can move. |
 | **RANDOMIZE CV LINE A** to **E**, **REP(etitions)**, **DIRECTION**, **x5 multiplier**, **MODE** | Which controls are included. |
 
+<!-- bugs
 ## Bugs
 
 - **TRIG IN responds to any voltage other than 0**, however small, including negative voltages. It then ignores everything until the voltage is exactly 0 again. An LFO won't work, and noise or a small offset can trigger it. Pass the signal through a comparator or a trigger generator first.
 - **A gate held at RND ALL keeps randomizing**, about 190 times a second. Use a short trigger.
 - **BRIDGE makes audio rough.** It updates only 3,000 times a second at a 48 kHz sample rate. Use it for CV and gates, or use [TheCage](TheCage.md), which passes audio cleanly.
 - **Some scales have wrong notes.** See [Programmer](Programmer.md#bugs).
+-->
 
 ## Gotchas
 

@@ -13,7 +13,7 @@ RXG100ChanB is a stereo distortion that emulates channel B of the Randall RG100 
 1. Patch a sound to **in L**, **in R**, or both. A single input feeds both outputs.
 2. Set the distortion with **INPUT** and **GAIN**. If either is at 0, there's no sound.
 3. For a milder sound, turn off **BOOST**.
-4. Raise **VOLUME**, and amplify the output with another module if you need more. **Don't raise VOLUME with CV**: see *Bugs*.
+4. Raise **VOLUME**, and amplify the output with another module if you need more. <!-- bugs: **Don't raise VOLUME with CV**: see *Bugs*. -->
 
 ## Controls
 
@@ -50,9 +50,11 @@ Distortion of a 220 Hz sine wave, with the knobs at their defaults:
 
 At normal Rack levels, the sound is heavily distorted either way. Turn down INPUT for a cleaner sound.
 
+<!-- bugs
 ## Bugs
 
 - **CV that pushes VOLUME past 1 silences the module permanently.** At the default settings, any CV above 2.5 V does this. Removing the CV, turning down the knob, and choosing Initialize don't bring the sound back. To recover, duplicate the module or reopen the patch. Use a VCA after the module instead of the VOLUME CV input.
+-->
 
 ## Gotchas
 

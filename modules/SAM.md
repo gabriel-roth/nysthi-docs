@@ -53,10 +53,12 @@ A number after a vowel adds stress: `/HEH4LOW`. If the ERROR light comes on, SAM
 
 **Random Sentence Mode** is on by default: RANDOM picks any sentence. Turn it off and RANDOM steps through the list in order.
 
+<!-- bugs
 ## Bugs
 
 - **Typing nonsense words can crash or freeze Rack for good.** Repeating XXXX or QQQQ does it within 20 to 70 characters. SAM works out the pronunciation at every keystroke, so it happens while you type and unsaved work is lost. Ordinary text, unusual names, and long strings of digits are safe.
 - **The voice changes with Rack's sample rate.** At 48 kHz, it's 9% faster and higher than at 44.1 kHz. At 96 kHz, it's more than twice as fast and high. For the intended voice, set Rack to 44.1 kHz. Otherwise, turn SPEED and PITCH down to compensate.
+-->
 
 ## Gotchas
 
