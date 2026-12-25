@@ -41,7 +41,6 @@ A cable in the STRUM TIME jack overrides the display. With the knob all the way 
 <!-- bugs
 ## Bugs
 
-- **A long gate at STRUM GLOBAL holds the strum back.** The first string sounds at once, but the others wait until the gate *ends*, and the first string's output stays high all that time. Use a short trigger here, not a gate or a square LFO. The six string inputs don't have this problem.
 - **The strum time is wrong after you change Rack's sample rate.** Doubling the rate halves the time. Save and reopen the patch.
 -->
 
@@ -51,5 +50,6 @@ A cable in the STRUM TIME jack overrides the display. With the knob all the way 
 - **The knob starts almost at zero**, at 1%, so CV seems to have no effect until you turn it up.
 - **STRUM GLOBAL, UP, and DOWN respond to any voltage other than 0**, even a small or negative one. An LFO or a noisy signal keeps them on all the time.
 - **While a gate holds UP or DOWN, ALTERNATE and the direction buttons have no effect.** If both are held, UP wins.
+- **A long gate at STRUM GLOBAL holds the strum back.** The first string sounds at once, but the others wait until the gate *ends*, and the first string's output stays high all that time. Use a short trigger here, not a gate or a square LFO. The six string inputs don't have this problem.
 
 [Strummer in the VCV Library](https://library.vcvrack.com/NYSTHI/Strummer)

@@ -62,12 +62,12 @@ The patch saves the location of the file, not its contents. When you reopen the 
 ## Bugs
 
 - **CV ADDR ignores a move to the next row up.** A slowly rising voltage skips every second row, and stepping up one row at a time doesn't always change the output. Falling voltages and larger jumps work. To step through every row, use TRIG TO NEXT.
-- **Files with very short times between rows play too slowly.** A log made on every sample takes roughly 40% longer than the original, and one made every 10 samples takes about 3% longer. Log every 100 samples or more, or raise TIME RATE to compensate.
 -->
 
 ## Gotchas
 
 - **START and STOP-CONTINUE respond to any voltage above 0 V and must return to 0 V before they respond again.** TRIG TO NEXT also needs to return to 0 V. A signal with a small offset can trigger them by accident or block them.
 - **RELOAD replaces any titles you've typed with the ones in the file.**
+- **Files with very short times between rows play too slowly.** A log made on every sample takes roughly 40% longer than the original, and one made every 10 samples takes about 3% longer. Log every 100 samples or more, or raise TIME RATE to compensate.
 
 [02NAGOL UN-logger in the VCV Library](https://library.vcvrack.com/NYSTHI/02NAGOL)

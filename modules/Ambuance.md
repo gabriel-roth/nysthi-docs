@@ -81,6 +81,7 @@ The presets are in an editable text file, `res/verb/ambuance.presets`, in the pl
 - **DAMPING, INPUT BW, and their CV inputs do nothing.** At 48 kHz, the reverb is always about 6 dB down at 1.5 kHz and 18 dB down at 4 kHz. It's brighter at higher sample rates. To brighten it, boost the treble with an EQ after the module.
 - **FREEZE doesn't sustain the sound.** It mutes the input and the dry sound, and the tail fades at its normal rate. For a long hold, turn REVERB TIME near maximum first.
 - **FREEZE adds a DC offset** of up to 0.1 V to the output. Use a high-pass filter after the module if it causes trouble.
+- **OUTPUT LEVEL is misspelled on the panel** as OUPUT LEVEL.
 -->
 
 ## Gotchas

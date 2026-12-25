@@ -101,7 +101,6 @@ A recording exists only in memory: when you reopen the patch, it's gone. To keep
 
 - **A 2-channel polyphonic cable in L records silence.** Split it and patch the channels to L and R.
 - **ANTI-CLICK does nothing.** The fades have a fixed length.
-- **A saved recording isn't linked to the patch.** After **Save WAV File...**, reopening the patch brings back the previously loaded file, or nothing. Open the saved file from the menu before you save the patch.
 -->
 
 ## Gotchas
@@ -109,5 +108,6 @@ A recording exists only in memory: when you reopen the patch, it's gone. To keep
 - **A stopped sample holds its last voltage.** This happens after TRIG STOP-CONT, when a gate ends, or when a one-shot ends on a nonzero sample, and it can leave a DC offset at the output. Follow the module with a VCA or a DC blocker.
 - **An END point before START gives no sound.** The two aren't swapped.
 - **TRIG START and TRIG STOP-CONT respond to any voltage above 0 V**, and must return to 0 V before they respond again. An LFO or a clock with a small offset can misfire or trigger only once.
+- **A saved recording isn't linked to the patch.** After **Save WAV File...**, reopening the patch brings back the previously loaded file, or nothing. Open the saved file from the menu before you save the patch.
 
 [complexSimpler Sampler in the VCV Library](https://library.vcvrack.com/NYSTHI/complexSimpler)

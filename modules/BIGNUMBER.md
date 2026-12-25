@@ -41,14 +41,9 @@ To count past 9, patch O-F to PULSE IN on a second BIGNUMBER to its left. The tw
 | **BEAT COUNT MODE** | Starts at 1 instead of 0. The display shows the tenth beat as 0. |
 | **Overflow on 0** to **9** | The highest number. In beat count mode, 0 means 10. |
 
-<!-- bugs
-## Bugs
-
-- **Any voltage other than 0 V triggers the inputs, and they don't recover until the voltage is exactly 0 V.** A negative or tiny voltage counts as a pulse, and a gate that rests slightly above 0 V counts only once. Clean up such signals with a comparator or Schmitt trigger first.
--->
-
 ## Gotchas
 
 - **If you lower the overflow number below the current count, the next pulse wraps to the first number.**
+- **Any voltage other than 0 V triggers the inputs, and they don't recover until the voltage is exactly 0 V.** A negative or tiny voltage counts as a pulse, and a gate that rests slightly above 0 V counts only once. Clean up such signals with a comparator or Schmitt trigger first.
 
 [BIGNUMBER in the VCV Library](https://library.vcvrack.com/NYSTHI/BIGNUMBER)

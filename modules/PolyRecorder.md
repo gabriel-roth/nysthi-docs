@@ -73,7 +73,11 @@ While recording, the audio goes to a temporary `.pcm` file in the same folder. I
 ## Bugs
 
 - **Choosing Initialize while recording turns off the recording light, but the `.pcm` file keeps growing and is never converted.** Press STOP before initializing.
-- **If every channel was silent, Consolidate leaves a WAV file with no audio in it.**
+- **The -24 dB INPUT ATTENUATION setting is really −18 dB.**
 -->
+
+## Gotchas
+
+- **If every channel was silent, Consolidate leaves a WAV file with no audio in it.**
 
 [Polyphonic Recorder in the VCV Library](https://library.vcvrack.com/NYSTHI/PolyRecorder)

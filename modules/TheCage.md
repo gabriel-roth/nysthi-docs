@@ -85,6 +85,8 @@ To remove a note, turn off its Active button.
 ## Bugs
 
 - **NATURAL MINOR, NEAPOLITAN MINOR, and LYDIAN have wrong notes.** See [Programmer](Programmer.md#bugs). Here you can correct the fields yourself.
+- **Randomize does nothing.**
+- **Negative voltages at by CV can land one stage too low** when they are exact semitones. Add 1 V to bring them above 0.
 -->
 
 ## Gotchas

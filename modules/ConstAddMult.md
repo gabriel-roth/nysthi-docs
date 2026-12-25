@@ -42,7 +42,6 @@ The number of channels follows A. A number set on the display applies to every c
 <!-- bugs
 ## Bugs
 
-- **A mono cable in B IN affects only the first channel of a polyphonic A.** The other channels are added to 0 and multiplied by 0. Set B on the display instead, or give B as many channels as A.
 - **The outputs stay polyphonic when A stops being polyphonic.** If you replace a polyphonic cable in A with a mono one, or remove it, channels 2 and up keep repeating their last values. Unplug the output cables and plug them in again.
 -->
 
@@ -52,5 +51,6 @@ The number of channels follows A. A number set on the display applies to every c
 - **Dividing by 0** makes A/B keep its last result. With a polyphonic A, it gives 0 V.
 - **Only the first channel of B is used when A is mono.** To add a number to polyphonic voltages in B, patch them to A instead.
 - **Outputs are not limited.** 10 V times 10 V gives 100 V.
+- **A mono cable in B IN affects only the first channel of a polyphonic A.** The other channels are added to 0 and multiplied by 0. Set B on the display instead, or give B as many channels as A.
 
 [ConstAddMult in the VCV Library](https://library.vcvrack.com/NYSTHI/ConstAddMult)

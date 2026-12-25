@@ -46,7 +46,6 @@ In this mode, 0 V plays the lowest note of the scale, at −4 V, and lower volta
 ## Bugs
 
 - **In pure quantize mode, changing ROOT transposes the output.** With the root at D4, a D at the input comes out as C: the result is lowered by the interval from C4 to the root. To correct it, add the same interval with **TUNING**, such as 0.167 V for D4. Midinote map mode transposes correctly.
-- **With nothing patched to INPUT, the output is −4 V** (before OCTAVE and TUNING), not the root note.
 -->
 
 ## Gotchas
@@ -54,5 +53,6 @@ In this mode, 0 V plays the lowest note of the scale, at −4 V, and lower volta
 - **Scales that don't repeat at the octave don't include C4.** They're built up from −4 V, so their notes fall in different places in each octave. The Bulgarian bagpipe scale has notes at −0.02 and 0.97 V, for example, but none at 0 or 1 V.
 - **A new mode or voltage offset takes effect when the input voltage next changes.** Changes to ROOT do too. OCTAVE and TUNING act immediately.
 - **If a patch uses a scale file you've removed**, the first scale in the library is loaded instead.
+- **With nothing patched to INPUT, the output is −4 V** (before OCTAVE and TUNING), not the root note.
 
 [ScalaQuantizer in the VCV Library](https://library.vcvrack.com/NYSTHI/ScalaQuantizer)

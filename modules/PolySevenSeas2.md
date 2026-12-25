@@ -103,6 +103,7 @@ Recorded waves are **not** saved with the patch. Use SAVE ALL BANKS, then LOAD G
 - **Initialize silences the module.** It empties the grid without reloading the waves. Save and reopen the patch, or load a global bank.
 - **With MORPH off, a whole number usually plays the wave below it.** For example, 5 plays wave 4. Set 5.5 to be sure of wave 5.
 - **Pulse width 0 sounds the same as 0.5.** Use 0.05 for the narrowest setting.
+- **The octave display goes from −8 to 8, but nothing changes beyond −5 and 5.**
 -->
 
 ## Gotchas

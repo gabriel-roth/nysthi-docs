@@ -58,17 +58,12 @@ You can use this to loop a pattern. Set BITSHIFT to 1, let the register fill wit
 - **Clean All Bits** and **Set All Bits** fill the register with 0s or 1s.
 - **Poly channels from output 1** turns output 1 into a polyphonic output that carries outputs 1 to 16, or as many of them as you choose. The other jacks keep working.
 
-<!-- bugs
-## Bugs
-
-- **EXT IN wraps around outside ±5 V.** 6 V is read as −4 V, and at BITSHIFT 1 a 10 V gate is read as 0. Attenuate the signal to ±5 V.
--->
-
 ## Gotchas
 
 - **BITSHIFT settings above 10 can crash Rack.** The module reads memory that doesn't belong to it. It's most likely at 16, and it isn't predictable. Stay at 10 or below, or save your patch before you try a higher setting.
 - **The register isn't saved.** The settings are, but the outputs start from an empty register when you open a patch.
 - **The jacks beside USE RND and XOR respond to any voltage above 0**, and must return to 0 V or below before they respond again. CLK IN must also return to 0.
 - **The trigger output stays high at clock speeds above 1 kHz.** Its triggers are 1 ms long and run together. Use the square output.
+- **EXT IN wraps around outside ±5 V.** 6 V is read as −4 V, and at BITSHIFT 1 a 10 V gate is read as 0. Attenuate the signal to ±5 V.
 
 [Bitshifter BOH!NGLER in the VCV Library](https://library.vcvrack.com/NYSTHI/Bitshifter)

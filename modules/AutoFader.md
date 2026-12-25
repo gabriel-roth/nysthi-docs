@@ -77,7 +77,6 @@ Voltages at or below 0 V give the shortest time, 0.004 seconds. When you unplug 
 ## Bugs
 
 - **With FADE EXP on, changing direction partway makes the level jump.** Pressing FADE OUT when the level is at 25% drops it at once to 6%, which clicks. Pressing FADE IN again during a fade in does the same. Let fades finish, or turn FADE EXP off.
-- **The level isn't saved.** A reopened patch is silent until something triggers FADE IN, or back to its starting positions if XFADING is on. Patch a trigger that fires when the patch starts.
 -->
 
 ## Gotchas
@@ -86,5 +85,6 @@ Voltages at or below 0 V give the shortest time, 0.004 seconds. When you unplug 
 - **A change of time takes effect at the next fade**, not during the current one.
 - **Trigger inputs must return to 0 V before they respond again.** A gate that rests slightly above 0 V works only once.
 - **Only the first channel of a polyphonic cable is used.**
+- **The level isn't saved.** A reopened patch is silent until something triggers FADE IN, or back to its starting positions if XFADING is on. Patch a trigger that fires when the patch starts.
 
 [AutoFader in the VCV Library](https://library.vcvrack.com/NYSTHI/AutoFader)

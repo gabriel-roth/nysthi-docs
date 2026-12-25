@@ -78,7 +78,6 @@ The VCAs have unity gain when the envelope is at 10 V. OFFSET opens them too: at
 ## Bugs
 
 - **Initialize breaks the envelope.** After you choose Initialize, the knobs look right but the envelope ignores them, and typically stays at 10 V after each note. Move all eight RATE and LEVEL knobs a little, or delete the module and add a new one.
-- **The speed depends on Rack's sample rate.** At 96 kHz everything runs twice as fast as at 48 kHz, and at 44.1 kHz about 9% slower. If you change the sample rate, set the rates again.
 -->
 
 ## Gotchas
@@ -87,5 +86,6 @@ The VCAs have unity gain when the envelope is at 10 V. OFFSET opens them too: at
 - **LEVEL 3 can't be changed while a note is held.** The new setting applies from the next note.
 - **Negative SCALE gives negative voltage**, 0 to −10 V, unlike [AttackDecay](AttackDecay.md) and [PolyAttackDecaySustainRelease](PolyAttackDecaySustainRelease.md), whose inverted envelopes stay positive. For the same result here, set SCALE to −1 and OFFSET to 1.
 - **GATE IN responds to any voltage above 0.**
+- **The speed depends on Rack's sample rate.** At 96 kHz everything runs twice as fast as at 48 kHz, and at 44.1 kHz about 9% slower. If you change the sample rate, set the rates again.
 
 [DX7Envelope in the VCV Library](https://library.vcvrack.com/NYSTHI/DX7Envelope)

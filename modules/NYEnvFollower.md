@@ -76,16 +76,11 @@ To make a filter or VCA open before a sound arrives, turn up **DELAY SIGNAL** an
 
 The scope draws the incoming audio in gray and the envelope in green. At the default settings, the full height is ±10 V and the width is about a quarter of a second. Each whole step on the lower SCALE knobs doubles or halves the range.
 
-<!-- bugs
-## Bugs
-
-- **Unplugging SIGNAL IN freezes both outputs.** The envelope stays at its last level instead of falling. Turn the source down before you unplug it.
-- **The scope setting isn't saved.** The scope is off whenever you open a patch. Press OSZI ON-OFF again.
--->
-
 ## Gotchas
 
 - **OFFSET does nothing until something is patched to SIGNAL IN.** The output stays at 0 V.
 - **The output isn't limited.** With SCALE and OFFSET at 5, a 10 V input gives 55 V.
+- **Unplugging SIGNAL IN freezes both outputs.** The envelope stays at its last level instead of falling. Turn the source down before you unplug it.
+- **The scope setting isn't saved.** The scope is off whenever you open a patch. Press OSZI ON-OFF again.
 
 [EnvelopeFollower Envelope Follower in the VCV Library](https://library.vcvrack.com/NYSTHI/NYEnvFollower)

@@ -86,7 +86,6 @@ Rack's Randomize command gives every row new times, between zero and twice the c
 - **SEQUENCE runs slow.** Each step takes about 0.008 seconds longer than it should, which adds up to about a tenth of a second per round of twelve. If it has to stay in time, leave SEQUENCE off and patch each row's EOG to the next row's TRIG, which adds no delay.
 - **EOG is too short while a row loops.** The trigger lasts only a fraction of a millisecond, and some modules miss it. Use SOG instead.
 - **Long times are inaccurate.** Beyond about two minutes, delays and durations can be off by up to 10%. See [ELSKER](MultiTriggerDelayer.md#bugs).
-- **Times are wrong for the first few clock pulses** after a clock starts or restarts. Let it run for a few beats first.
 -->
 
 ## Gotchas
@@ -95,5 +94,6 @@ Rack's Randomize command gives every row new times, between zero and twice the c
 - **WONKINESS Recover can't fix very low PROB % values.** Near 0, the first loops of a group sometimes take longer than the whole group should.
 - **Nothing happens if CLOCK-IN has a cable but no clock has arrived yet.**
 - **The trigger inputs need more than 1 V.**
+- **Times are wrong for the first few clock pulses** after a clock starts or restarts. Let it run for a few beats first.
 
 [RAEL in the VCV Library](https://library.vcvrack.com/NYSTHI/RAEL)

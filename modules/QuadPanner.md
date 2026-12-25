@@ -65,7 +65,6 @@ With INFINITE DISTANCE CENTER on, the center is silent. The level is unchanged a
 <!-- bugs
 ## Bugs
 
-- **The dot's position isn't saved.** When you reopen a patch, it's back in the center. If the position matters, set it with a steady voltage at X POSITION and Y POSITION.
 - **INFINITE DISTANCE CENTER doesn't silence the center in a new or reopened patch.** The signal stays at a quarter of its normal level until you drag the dot or patch a CV.
 -->
 
@@ -76,5 +75,6 @@ With INFINITE DISTANCE CENTER on, the center is silent. The level is unchanged a
 - **Circles never reach the corners.** A swirl or an azimuth sweep touches the middle of each edge at most, so the signal never goes to one output alone.
 - **Fast swirls shrink.** At 5 turns per second, the smoothing makes the circle about 15% smaller.
 - **Only the first channel of a polyphonic cable is used.**
+- **The dot's position isn't saved.** When you reopen a patch, it's back in the center. If the position matters, set it with a steady voltage at X POSITION and Y POSITION.
 
 [QuadPanner in the VCV Library](https://library.vcvrack.com/NYSTHI/QuadPanner)

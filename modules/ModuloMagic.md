@@ -51,6 +51,7 @@ A positive STEP SIZE folds only input voltages above the offset. A negative one 
 ## Bugs
 
 - **VC SUB and VC ADD are swapped.** A positive voltage at VC SUB increases the step size, and at VC ADD it decreases it.
+- **Voltage mode in the menu is only a heading.** There is nothing under it to choose.
 -->
 
 ## Gotchas

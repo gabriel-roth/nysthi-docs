@@ -41,15 +41,10 @@ A trigger that arrives during a burst starts a new one.
 
 A voltage at the MIN or MAX jack replaces the number in the display, and the number stays when you unplug it. If MIN is above MAX, both use MIN.
 
-<!-- bugs
-## Bugs
-
-- **The first bursts have the wrong speed.** For about four beats after the clock starts, or starts again after a pause, the triggers can be twice as fast as they should be, much too slow, or missing. After a tempo change it takes up to three beats to catch up. Let the clock run for a few beats before you need the ratchets.
--->
-
 ## Gotchas
 
 - **A new Ratchet is random even with RND off.** RND affects only the skipping. The number of repeats is always picked at random between MIN and MAX.
 - **Nothing comes out without a clock.** If the clock stops after it has been measured, bursts continue at the last tempo.
+- **The first bursts have the wrong speed.** For about four beats after the clock starts, or starts again after a pause, the triggers can be twice as fast as they should be, much too slow, or missing. After a tempo change it takes up to three beats to catch up. Let the clock run for a few beats before you need the ratchets.
 
 [Ratchet in the VCV Library](https://library.vcvrack.com/NYSTHI/Ratchet)

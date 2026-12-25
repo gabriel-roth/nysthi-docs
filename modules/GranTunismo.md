@@ -37,14 +37,9 @@ The needle's speed depends steeply on SMOOTH NEEDLE, and also on Rack's frame ra
 
 The default is too slow for tuning by the needle, so turn it down to 0.5 or lower. Above 0.7 the needle hardly moves. The note name, frequency, and cents don't wait for the needle.
 
-<!-- bugs
-## Bugs
-
-- **LOW FREQUENCIES MODE can fail on saw waves at certain pitches.** Tune with a sine or square wave, or use normal mode.
--->
-
 ## Gotchas
 
 - **Only the first channel of a polyphonic cable is used.**
+- **LOW FREQUENCIES MODE can fail on saw waves at certain pitches.** Tune with a sine or square wave, or use normal mode.
 
 [GranTunismo in the VCV Library](https://library.vcvrack.com/NYSTHI/GranTunismo)

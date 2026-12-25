@@ -62,7 +62,6 @@ With the internal clock, GATE LEN is a percentage of a *beat*, which is four ste
 - **REVERSE plays from step 16 down to NUM STEPS.** With NUM STEPS at 16 it stays on step 16. Set it to 1 to play all 16 steps backward, or to 9 to play 16 down to 9.
 - **CLK OUT stops if you patch CLK IN after the internal clock has been running.** Press RESET to restart it.
 - **PENDULUM 1 with NUM STEPS at 1 plays a wrong voltage.** Use NORMAL for a one-step sequence.
-- **Stopping with GATE LEN at 100% leaves the gate on.** Set it lower than 100%.
 -->
 
 ## Gotchas
@@ -72,5 +71,6 @@ With the internal clock, GATE LEN is a percentage of a *beat*, which is four ste
 - **START doesn't reset.** It continues from where the sequence stopped.
 - **The current step isn't saved.** A patch opens on step 1, running if it was running.
 - **Trigger inputs must return to 0 V** before they respond again, and all the inputs are mono.
+- **Stopping with GATE LEN at 100% leaves the gate on.** Set it lower than 100%.
 
 [µSEQUENCER1 in the VCV Library](https://library.vcvrack.com/NYSTHI/SQ1)

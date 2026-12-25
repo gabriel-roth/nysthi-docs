@@ -41,17 +41,12 @@ The panel's numbers are approximate. The slider's tooltip runs from 0 at the bot
 
 At full mod depth, 1 V moves the period by one row of this table. At half depth (the default), it takes 2 V.
 
-<!-- bugs
-## Bugs
-
-- **A self-running pulser doesn't start by itself.** After you turn self on, it needs one trigger to start. The same is true each time you reopen a patch, even though self is still lit. Press the button, or patch a trigger that fires when the patch starts.
--->
-
 ## Gotchas
 
 - **Positive voltage makes the period longer.** To shorten it, use a negative voltage. [208 random + inverter](b208_random.md) has an inverter.
 - **Triggers that arrive while the timer is running are ignored.**
 - **Turning self off doesn't cancel the current period.** One more pulse follows when it ends.
 - **TRIG responds to any voltage above 0**, and must return to 0 V or below before it responds again.
+- **A self-running pulser doesn't start by itself.** After you turn self on, it needs one trigger to start. The same is true each time you reopen a patch, even though self is still lit. Press the button, or patch a trigger that fires when the patch starts.
 
 [208 pulser in the VCV Library](https://library.vcvrack.com/NYSTHI/b208_pulser)

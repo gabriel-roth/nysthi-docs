@@ -98,8 +98,8 @@ Option-**P** deletes every stage.
 
 - **EOP never fires.** If you don't need CV2 for anything else, you can use it as a marker: set it to 9.99 on a pattern's first stage and to 0 on the others.
 - **CLK OUT runs at the wrong speed** unless Rack's sample rate is 44.1 kHz. At 48 kHz, it is about 9% too fast, and at 96 kHz, it runs at more than twice the correct speed. The sequence itself keeps time. Clock other modules from the same source as µSEQUENCER2 instead.
-- **RESET doesn't return to the first pattern.** With PATTERN SEQ on, it restarts the pattern that is playing.
 - **Initialize doesn't erase anything.** The counters show 0, but the stages and patterns are still there and still play. Use DELETE SEQUENCE and DELETE ALL PATTERNS with Option held.
+- **The START/STOP output listed in the menu's legend doesn't exist.**
 -->
 
 ## Gotchas
@@ -111,5 +111,6 @@ Option-**P** deletes every stage.
 - **Notes at the end of the range stay put when you transpose**, which changes the melody.
 - **Copied sequences are lost when you quit Rack.**
 - **The START/STOP output listed in the menu's legend doesn't exist.**
+- **RESET doesn't return to the first pattern.** With PATTERN SEQ on, it restarts the pattern that is playing.
 
 [µSEQUENCER2 in the VCV Library](https://library.vcvrack.com/NYSTHI/SQ2)

@@ -100,6 +100,7 @@ With the small knob fully up, 5 V at the CV input moves the setting from center 
 - **The START TRIG output never sends a trigger.** To start something along with the recording, send the same trigger to START TRIG and to the other module.
 - **With only one input patched, the compressor applies the wrong gain, and signals just above the threshold can get louder.** Patch a mono signal to both inputs.
 - **Choosing Initialize while recording turns off the recording light, but the `.pcm` file keeps growing and is never converted.** Press STOP before initializing.
+- **The -24 dB INPUT ATTENUATION setting is really −18 dB.**
 -->
 
 [Stereo Recorder vers 2 in the VCV Library](https://library.vcvrack.com/NYSTHI/MasterRecorder2)

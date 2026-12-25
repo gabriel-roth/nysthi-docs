@@ -83,11 +83,11 @@ Bypassed sound isn't late.
 ## Bugs
 
 - **The −24dB button lowers the level by 18 dB, not 24 dB.** Lower the OUT fader to make up the difference.
-- **Bypass changes the level.** The bypassed sound still goes through IN, OUT, and the LEVEL buttons, so it's 6 dB quieter than the input at the default settings. For a bypass at the original level, use a switch outside the module, or turn DRY-WET to dry.
 -->
 
 ## Gotchas
 
 - **The BYPASS trigger input must fall to 0 V before it works again.** A gate or LFO that rests above 0 V switches bypass only once.
+- **Bypass changes the level.** The bypassed sound still goes through IN, OUT, and the LEVEL buttons, so it's 6 dB quieter than the input at the default settings. For a bypass at the original level, use a switch outside the module, or turn DRY-WET to dry.
 
 [CONVOLVZILLA reverb in the VCV Library](https://library.vcvrack.com/NYSTHI/CONVOLVZILLA)

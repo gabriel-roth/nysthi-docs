@@ -58,7 +58,6 @@ CV can take the time past what the display allows, up to 40 seconds at a 48 kHz 
 <!-- bugs
 ## Bugs
 
-- **The display doesn't show the effect of CV.** It keeps showing the starting time.
 - **Unplugging CV leaves the delay at the last CV value**, while the display shows something else. Change MSEC DELAY to correct it, or bring the CV to 0 V before unplugging.
 - **Right-clicking MSEC DELAY changes the number but not the delay.** Drag the number to make the two agree.
 -->
@@ -68,5 +67,6 @@ CV can take the time past what the display allows, up to 40 seconds at a 48 kHz 
 - **High feedback can get very loud.** There's no limiter. With FB at maximum, a steady 5 V tone that matches the delay time can reach 240 V in a second.
 - **The clock must return fully to 0 V between pulses**, or CLK never responds.
 - **Only the first channel of a polyphonic cable is used.**
+- **The display doesn't show the effect of CV.** It keeps showing the starting time.
 
 [XattoDelayer in the VCV Library](https://library.vcvrack.com/NYSTHI/XattoTime)

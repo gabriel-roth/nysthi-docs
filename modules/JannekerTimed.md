@@ -66,12 +66,12 @@ Recording sets scene lengths by timing you as you play. ACTIVE must also be on.
 - **The first recorded scene is too long.** Recording starts from whatever SECONDS already shows. On a new module that is 1 second, so a 5-second scene is stored as 6. Either correct the first scene afterward, or press ADD at the moment you begin, which restarts the count from 0, and delete that extra scene later.
 - **DELETE leaves the old length running.** The scene that takes the deleted one's place first plays with the deleted scene's length. Press LOAD after DELETE.
 - **Initialize doesn't erase scenes.** They seem to be gone, but come back when you press ADD or reopen the patch. Use DELETE ALL.
-- **The position within a scene is lost when you reopen a patch.** Playback starts at the beginning of the current scene.
 -->
 
 ## Gotchas
 
 - **With LOOP off, it doesn't stop at the end.** It repeats the last scene, triggering E-O-SCENE each time but not E-O-LOOP. Unlike Janneker, it has no option to stop.
 - **DELETE ALL doesn't stop the triggers.** With no scenes, the module becomes a clock with a period of 1 second. Turn ACTIVE off to stop it.
+- **The position within a scene is lost when you reopen a patch.** Playback starts at the beginning of the current scene.
 
 [JannekerTimed in the VCV Library](https://library.vcvrack.com/NYSTHI/JannekerTimed)

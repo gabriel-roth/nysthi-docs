@@ -108,7 +108,6 @@ Right-click the display for BUSY mode, which ignores START while the sample is p
 ## Bugs
 
 - **SYNC stops the LFO.** After one pulse, the LFO has no effect until you move FREQ, even if you unplug the cable. Leave SYNC unpatched.
-- **The selection isn't restored with the patch.** START and END return to 0 and 1, and the sample plays in full. Store the selection as a slice and trigger LOAD after opening the patch.
 - **Overdubs with PRE-ON lit come out too quiet.** The old sample goes through CV-MIX twice: at the default setting it's recorded at a quarter of its level instead of half. Turn PRE-ON off while you overdub.
 - **Appended files with a different sample rate play at the wrong pitch.** Convert the files first.
 - **An appended file isn't saved with the patch.** Only the first file loads again. Use **Save WAV File...** and open the saved file.
@@ -122,5 +121,6 @@ Right-click the display for BUSY mode, which ignores START while the sample is p
 - **Unplugging the START or END CV leaves the selection where it was.** Move the knob to take over.
 - **START can't pass END.** The selection becomes empty and silent.
 - **START, STOP-CONT, and REC re-arm only at 0 V.** A clock or LFO with an offset triggers them only once.
+- **The selection isn't restored with the patch.** START and END return to 0 and 1, and the sample plays in full. Store the selection as a slice and trigger LOAD after opening the patch.
 
 [confusingSimpler in the VCV Library](https://library.vcvrack.com/NYSTHI/confusingSimpler)

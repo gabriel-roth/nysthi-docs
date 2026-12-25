@@ -82,9 +82,6 @@ The menu decides what changes and by how much. At first only columns A and B cha
 <!-- bugs
 ## Bugs
 
-- **TRIG IN responds to any voltage other than 0**, however small, including negative voltages. It then ignores everything until the voltage is exactly 0 again. An LFO won't work, and noise or a small offset can trigger it. Pass the signal through a comparator or a trigger generator first.
-- **A gate held at RND ALL keeps randomizing**, about 190 times a second. Use a short trigger.
-- **BRIDGE makes audio rough.** It updates only 3,000 times a second at a 48 kHz sample rate. Use it for CV and gates, or use [TheCage](TheCage.md), which passes audio cleanly.
 - **Some scales have wrong notes.** See [Programmer](Programmer.md#bugs).
 -->
 
@@ -95,5 +92,8 @@ The menu decides what changes and by how much. At first only columns A and B cha
 - **A cable at the SEL jack holds the sequence on one stage.** The clock still sends triggers, but the sequence doesn't advance.
 - **A patch opens on stage 1**, whatever stage was playing when you saved it.
 - **The BRIDGE and OVER A jacks are mono.**
+- **TRIG IN responds to any voltage other than 0**, however small, including negative voltages. It then ignores everything until the voltage is exactly 0 again. An LFO won't work, and noise or a small offset can trigger it. Pass the signal through a comparator or a trigger generator first.
+- **A gate held at RND ALL keeps randomizing**, about 190 times a second. Use a short trigger.
+- **BRIDGE makes audio rough.** It updates only 3,000 times a second at a 48 kHz sample rate. Use it for CV and gates, or use [TheCage](TheCage.md), which passes audio cleanly.
 
 [SQUONK sequencer in the VCV Library](https://library.vcvrack.com/NYSTHI/SQUONK)

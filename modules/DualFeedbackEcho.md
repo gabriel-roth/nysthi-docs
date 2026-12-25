@@ -37,7 +37,6 @@ Patch an oscillator to TRIGTIME, turn FB up high, and send short noise bursts or
 ## Bugs
 
 - **Most of ECHO2's TIME knob does nothing.** Everything above the bottom fifth gives 200 ms. For finer control, leave the knob at zero and use CV, at 10 ms per volt.
-- **Unplugging IN freezes the output.** The output stays at its last voltage and the echoes stop. To let them fade, silence the source instead of pulling the cable.
 -->
 
 ## Gotchas
@@ -46,5 +45,6 @@ Patch an oscillator to TRIGTIME, turn FB up high, and send short noise bursts or
 - **It can't delay CV.** The input blocks DC and thins the lowest bass. For CV, use [XattoDelayer](XattoTime.md) or [DualSignalDelayer](DualSignalDelayer.md).
 - **The clock must return fully to 0 V between pulses**, or TRIGTIME stops responding.
 - **Only the first channel of a polyphonic cable is used.**
+- **Unplugging IN freezes the output.** The output stays at its last voltage and the echoes stop. To let them fade, silence the source instead of pulling the cable.
 
 [DualFeedbackEcho in the VCV Library](https://library.vcvrack.com/NYSTHI/DualFeedbackEcho)

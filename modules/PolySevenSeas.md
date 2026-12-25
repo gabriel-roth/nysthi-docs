@@ -38,6 +38,7 @@ The menu has the same items as PolySevenSeas2, without the grid sizes.
 ## Bugs
 
 - **With MORPH off, a whole number can play the wave below it.** For example, 5 can play wave 4. Set 5.5 to be sure of wave 5.
+- **The octave display goes from −8 to 8, but nothing changes beyond −5 and 5.**
 -->
 
 ## Gotchas

@@ -46,15 +46,10 @@ In normal mode the reading is accurate to a cent or two up to 2 kHz, and then dr
 
 The voltage output follows a change of pitch in about 0.1 seconds. For a faster response, use [Pitch2Voltage](PitchVoltager.md).
 
-<!-- bugs
-## Bugs
-
-- **LOW FREQUENCIES MODE fails on saw waves at certain pitches.** A 440 Hz saw gives no reading at 48 kHz, for example, although neighboring pitches do. Tune with a sine or square wave, or use normal mode.
--->
-
 ## Gotchas
 
 - **The voltage output holds its last value** when the signal stops or is unplugged.
 - **Polyphonic signals are mixed together** before detection. The voltage input uses only the first channel.
+- **LOW FREQUENCIES MODE fails on saw waves at certain pitches.** A 440 Hz saw gives no reading at 48 kHz, for example, although neighboring pitches do. Tune with a sine or square wave, or use normal mode.
 
 [HotTuna TUNER in the VCV Library](https://library.vcvrack.com/NYSTHI/HotTuna)

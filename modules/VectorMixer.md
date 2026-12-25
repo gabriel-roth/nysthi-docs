@@ -106,9 +106,6 @@ The mix has as many channels as the input with the most. Mono inputs reach only 
 ## Bugs
 
 - **AZIMUTH and MAGNITUDE work only while the square is visible on screen.** They're read when the square is drawn, so the dot freezes when you scroll the module out of view, and it moves in steps at the screen's frame rate. For dependable movement, use X and Y with two sine LFOs 90° apart.
-- **AZIMUTH doesn't match [QuadPanner](QuadPanner.md)**, where 0 V is the top and the dot turns clockwise. Here it starts at the bottom and turns counterclockwise.
-- **The dot's position isn't saved.** It's back in the center when you reopen a patch. Keyframes are saved, and a running animation starts again from the first one.
-- **In MIX mode, the dot can leave the square.** Some sources are then too loud, and others are inverted. Use the SCALE knobs to keep the CV small.
 -->
 
 ## Gotchas
@@ -119,5 +116,8 @@ The mix has as many channels as the input with the most. Mono inputs reach only 
 - **Wait a moment after moving the dot before you press SNAP KF !** It stores the smoothed position, which lags slightly.
 - **Trigger inputs must return to 0 V before they respond again.**
 - **Initialize keeps the keyframes, and an animation that's running continues.** Use DELETE ALL KF to delete them.
+- **AZIMUTH doesn't match [QuadPanner](QuadPanner.md)**, where 0 V is the top and the dot turns clockwise. Here it starts at the bottom and turns counterclockwise.
+- **The dot's position isn't saved.** It's back in the center when you reopen a patch. Keyframes are saved, and a running animation starts again from the first one.
+- **In MIX mode, the dot can leave the square.** Some sources are then too loud, and others are inverted. Use the SCALE knobs to keep the CV small.
 
 [VectorMixer in the VCV Library](https://library.vcvrack.com/NYSTHI/VectorMixer)
