@@ -4,7 +4,7 @@
 
 Stereo Chorus and Tremolo is a stereo chorus with a built-in tremolo. Each side has three modulated delay lines. Besides the main LFO, whose waveform you can choose, a second set of sine LFOs makes the movement less regular. The **MOVEMENT** knob sets how much they contribute.
 
-It has the same chorus controls as [StereoChorus](NYStereoChorus.md). <!-- bugs: , without that module's most serious bugs. -->
+It has the same chorus controls as [StereoChorus](NYStereoChorus.md), without that module's most serious bugs.
 
 ![Stereo Chorus and Tremolo panel](images/StereoChorus2.png)
 
@@ -16,7 +16,7 @@ It has the same chorus controls as [StereoChorus](NYStereoChorus.md). <!-- bugs:
 |---|---|
 | **IN**, **OUT** | Stereo input and output. A single input feeds both sides. |
 | Waveform knob | LFO waveform: sine, triangle, falling sawtooth, or square. The lights show which is selected. |
-| **MOD FREQ** knob and jack | LFO speed, from about 0.5 Hz to 10 Hz. It never stops. <!-- bugs: See *Bugs* for the CV. --> |
+| **MOD FREQ** knob and jack | LFO speed, from about 0.5 Hz to 10 Hz. It never stops. See *Bugs* for the CV. |
 | **MOD DEPTH** knob and jack | Depth of the pitch movement. |
 | **MOVEMENT** knob and jack | Contribution of the second set of LFOs. **At 0 the chorus doesn't move at all.** |
 | **FEEDBACK** knob and jack | Feeds the delays back into themselves. |
@@ -42,12 +42,10 @@ The tremolo affects only the wet signal, so it's strongest with MIX at maximum a
 
 At the TREM EXT MOD inputs, 0 V leaves the level unchanged and 5 V lowers it, almost to silence when TREMOLO is at maximum. Negative voltages do nothing.
 
-<!-- bugs
 ## Bugs
 
 - **The MOD FREQ input works only on the left side.** 5 V there is the same as setting the knob to 1, and 10 V is the same as setting it to 2. On the right, patching a cable makes the LFO run slower than the knob setting, and the CV doesn't affect it. If you need both sides to follow, set the speed with the knob.
 - **FEEDBACK, MOD DEPTH, and MOVEMENT settings of exactly 0 are ignored when a patch opens.** The module uses a higher value until you move the knob. Set the knob slightly above 0 instead.
--->
 
 ## Gotchas
 

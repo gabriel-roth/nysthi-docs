@@ -4,7 +4,7 @@
 
 TUNATHOR corrects the tracking of an oscillator that doesn't follow 1 V/octave accurately, such as a hardware VCO connected through a DC-coupled audio interface. It plays the oscillator through a range of notes, measures the result, and records the voltage each note needs. This recording is called a *map*. Afterward, you play the oscillator through TUNATHOR, which replaces each pitch voltage with the one in the map.
 
-<!-- bugs: In the current version the calibration itself is often inaccurate, and some of the ranges don't play back correctly. See Bugs before relying on it. -->
+In the current version, the calibration itself is often inaccurate, and some of the ranges don't play back correctly. See *Bugs* before relying on it.
 
 ![TUNATHOR panel](images/TUNATHOR.png)
 
@@ -52,14 +52,12 @@ The map is saved with the patch and in presets.
 
 The heading LOGGING FREQUENCY above the mapping modes has nothing to do with logging.
 
-<!-- bugs
 ## Bugs
 
 - **Calibration often stores the wrong voltage.** With an oscillator that tracks perfectly, some points in octave mode are typically 20 to 70 cents off. With a saw or square wave, a point can be 2 semitones off. Semitone mapping is better: most points are within 10 cents, but some are 20 or more off. Check several octaves with a tuner such as [HotTuna](HotTuna.md), and calibrate again if they're wrong.
 - **The ranges starting at C1 or C2 play back too high.** Maps made with C1 -> C7, C1 -> C6, and C1 -> C5 play an octave too high, and C2 -> C6 plays two octaves too high. The top of the range isn't corrected at all. Use only the ranges starting at C0.
 - **With a saw or square wave, C0 -> C8 may never finish.** It gets stuck on the highest note. Use a sine or triangle wave, or a smaller range.
 - **The ranges named C0 actually start at C1** (32.7 Hz), which is −3 V.
--->
 
 ## Gotchas
 

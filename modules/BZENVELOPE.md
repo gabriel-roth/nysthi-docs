@@ -68,13 +68,11 @@ There is no CV input for the duration. In the shortest range, a loop runs at 10 
 
 **ENVELOPE TIME RANGES** sets what DURATION covers. See *Duration*.
 
-<!-- bugs
 ## Bugs
 
 - **Polyphonic triggers don't work properly.** If neighboring voices are triggered together, as in a chord, only the first of them starts. A voice can also stay stuck at the start of the curve until its gate ends. Use a mono trigger, or one BZ-ENVELOPE per voice.
 - **In the ±5 V range, voices after the first are 5 V too high.** They run from 0 to 10 V. Use the 0–10 V range for polyphony.
 - **With 2, 3, or 4 nodes, moving the first control point sideways changes the picture but not the sound.** Its height works. The output can differ from the drawing by several volts. Keep that point midway between its nodes, where the two agree, or use 5 or 6 nodes, where every point works.
--->
 
 ## Gotchas
 

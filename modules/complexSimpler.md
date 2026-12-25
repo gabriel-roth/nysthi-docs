@@ -40,7 +40,7 @@ To record, patch a signal to **L in**, press **REC**, and press it again to stop
 | **CV-START** | Sets the start point. 0 to 10 V covers the whole sample. It replaces the START knob while patched, and negative voltages act like positive ones. |
 | **START**, **END** | Start and end points. |
 | **ZOOM** | Height of the waveform in the display. It doesn't zoom in time or change the sound. |
-| **ANTI-CLICK** | Has no effect. <!-- bugs: See *Bugs*. --> |
+| **ANTI-CLICK** | Has no effect. See *Bugs*. |
 
 The time display shows the length of the sample, or the elapsed time while recording. In the waveform display, the green line is the start, the red line is the end, and the magenta line is the playback position.
 
@@ -96,12 +96,10 @@ A recording exists only in memory: when you reopen the patch, it's gone. To keep
 | **Autoplay on LOAD** | Starts playing when a patch opens or the first file loads, if CYCLE is on. On by default. |
 | **Reset Playhead When Changing Sample** | On: a newly chosen file starts from its beginning. Off: it continues from the same position. On by default. In both cases a stopped sampler stays stopped. |
 
-<!-- bugs
 ## Bugs
 
 - **A 2-channel polyphonic cable in L records silence.** Split it and patch the channels to L and R.
 - **ANTI-CLICK does nothing.** The fades have a fixed length.
--->
 
 ## Gotchas
 

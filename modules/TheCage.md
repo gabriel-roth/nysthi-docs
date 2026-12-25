@@ -81,13 +81,11 @@ To remove a note, turn off its Active button.
 
 **Preset scales** fills in the voltage fields with a scale. Scales with fewer than 12 notes repeat some of them. The notes are listed under [Programmer](Programmer.md#scales).
 
-<!-- bugs
 ## Bugs
 
 - **NATURAL MINOR, NEAPOLITAN MINOR, and LYDIAN have wrong notes.** See [Programmer](Programmer.md#bugs). Here you can correct the fields yourself.
 - **Randomize does nothing.**
 - **Negative voltages at by CV can land one stage too low** when they are exact semitones. Add 1 V to bring them above 0.
--->
 
 ## Gotchas
 
@@ -96,8 +94,6 @@ To remove a note, turn off its Active button.
 - **by CV blocks the clock.** While it is patched, the voltage alone decides the stage.
 - **by CV can select nothing.** If it lands on a stage that isn't active, it uses the next active one below. If there is none, all the gates go to 0 V. Keep stage 1 active to avoid this.
 - **After you change Last, by CV spreads its octave over the shorter sequence.** With Last on stage 4, each stage takes a quarter of a volt.
-- **Negative voltages at by CV can land one stage too low** when they are exact semitones. Add 1 V to bring them above 0.
 - **Only the quantizer is polyphonic.** The bridges pass one channel.
-- **Randomize does nothing.**
 
 [TheCage in the VCV Library](https://library.vcvrack.com/NYSTHI/TheCage)

@@ -34,18 +34,15 @@ PolySevenSeas is a polyphonic wavetable oscillator with 64 banks of 64 waves. It
 
 The menu has the same items as PolySevenSeas2, without the grid sizes.
 
-<!-- bugs
 ## Bugs
 
 - **With MORPH off, a whole number can play the wave below it.** For example, 5 can play wave 4. Set 5.5 to be sure of wave 5.
 - **The octave display goes from −8 to 8, but nothing changes beyond −5 and 5.**
--->
 
 ## Gotchas
 
 - **Recorded waves aren't saved with the patch.** Use **SAVE ALL BANKS** in the menu, then load the saved file with **LOAD GLOBAL BANK**.
 - **The patch stores the location of your wave files, not the waves.**
-- **The octave display goes from −8 to 8, but nothing changes beyond −5 and 5.**
 - **With PULSE WIDTH away from 0.5, the output has a DC offset of up to about 3 V.**
 - **With SWARM on and SWARM FREQ at 0, the output can be quiet.**
 

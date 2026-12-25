@@ -62,7 +62,7 @@ To record, patch a signal to **L in** and **R in**, turn **sos** off, press **re
 | **slice**, **total** | The current stored slice and the number of slices. |
 | **slice**, **grid** | The current grid part and the number of parts. Drag the second number to set it, from 1 to 999. |
 | **on** (button and jack) | Turns the grid on or off. |
-| **peak** | Uses detected peaks instead of equal parts. Turn on the grid as well: see *Gotchas*. |
+| **peak** | Uses detected peaks instead of equal parts. Turn on the grid as well: see *Bugs*. |
 | **rnd** | Picks a random part each time the current one ends. |
 | **sel** (knob and jack) | Selects a part. 0 to 10 V covers all of them. The jack replaces the knob. |
 
@@ -128,7 +128,7 @@ Lower the level to catch quieter hits. The envelope output reaches about 5 V for
 | On, input patched | The input and the sample, balanced by **mix** |
 | Either, nothing patched | Simpliciter's own output |
 
-The old sample keeps playing until you stop recording. The new one then starts at once, with the whole recording selected. Levels above 5 V are recorded without clipping. For a correct overdub, turn **line** off. <!-- bugs: See *Bugs*. -->
+The old sample keeps playing until you stop recording. The new one then starts at once, with the whole recording selected. Levels above 5 V are recorded without clipping. For a correct overdub, turn **line** off. See *Bugs*.
 
 **A recording exists only in memory.** It isn't saved with the patch. When you reopen the patch, the module is empty, and the file you had loaded before is also forgotten. Choose **Save WAV File...** to keep a recording. That links it to the patch, so it loads the next time. The suggested file name includes the date and time, and nothing on disk is overwritten unless you choose an existing file. Simpliciter saves 32-bit float stereo WAV files. The start of each slice is stored as a cue point. When a WAV file with cue points is loaded, each slice runs from one cue to the next.
 
@@ -173,19 +173,17 @@ Right-click the display for more:
 
 Edits change the sample in memory and not the file. Save it to keep them.
 
-<!-- bugs
 ## Bugs
 
+- **The peak button without the grid can crash Rack.** If **peak** is lit and **on** isn't, moving the grid's **sel** knob or CV selects a region past the end of the sample. Turn the grid on first.
 - **The LFO waveform isn't restored.** It returns to sine when you reopen a patch. Press **wave** again.
 - **Overdubs with line on come out too quiet.** The old sample goes through **mix** twice: at the default setting it's recorded at a quarter of its level instead of half. Turn **line** off while you overdub.
 - **Appended files with a different sample rate play at the wrong pitch.** A 44.1 kHz file added to a 48 kHz sample plays about 9% fast. Convert the files first.
 - **An appended file isn't saved with the patch.** Only the first file loads again. Use **Save WAV File...** and open the saved file.
 - **clock runs about 1% slow** at some tempos, so the LFO drifts against it. Send the clock to **sync** as well.
--->
 
 ## Gotchas
 
-- **The peak button without the grid can crash Rack.** If **peak** is lit and **on** isn't, moving the grid's **sel** knob or CV selects a region past the end of the sample. Turn the grid on first.
 - **Every start fades in over 21 ms.** This is part of **Output 0V when stopped** and softens drums and other sharp attacks. Turn it off in the menu for percussion. A stopped sample then holds its last voltage, so follow the module with a VCA or a DC blocker.
 - **Turning loop off doesn't stop a sample from playing when it loads.** It plays once. Turn off **Autoplay on LOAD** to prevent that.
 - **Unplugging the start or end CV leaves the selection where it was.** Move the knob to take over.

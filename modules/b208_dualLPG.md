@@ -16,7 +16,7 @@
 | **vcf / vca** button | Selects the mode. See below. |
 | **level** (right slider) | How far the gate is open with nothing patched to mod. |
 | **mod** (left slider) | Depth of the mod input. |
-| **mod** (jack) | Adds to level. With the mod slider all the way up, 10 V opens the gate fully. <!-- bugs: For negative voltages, see *Bugs*. --> |
+| **mod** (jack) | Adds to level. With the mod slider all the way up, 10 V opens the gate fully. For negative voltages, see *Bugs*. |
 | **res** | Resonance. Works only in vcf mode. |
 
 ## Modes
@@ -53,17 +53,15 @@ The menu has the same settings for each gate. LPG A to D are gates 1 to 4.
 | NORMAL | 2 ms | 0.5 s |
 | SLOW | 5 ms | 0.7 s |
 
-**Non linear mode** makes the resonance saturate, as in an analog circuit. It makes a difference only in vcf mode with res turned up. <!-- bugs: See *Bugs*. -->
+**Non linear mode** makes the resonance saturate, as in an analog circuit. It makes a difference only in vcf mode with res turned up. See *Bugs*.
 
-<!-- bugs
 ## Bugs
 
+- **High res settings are dangerously loud.** In vcf mode with res above about 80%, a normal 5 V sawtooth comes out at 15 to 40 V, and a tone at the resonant frequency can build up to several hundred volts. It also keeps ringing for seconds after the input stops. Turn on **Non linear mode** before you turn up res. It keeps the same sawtooth under 5 V and stops the ringing.
 - **Large negative voltages at mod open the gate again.** A negative voltage closes the gate until it cancels out the level slider. Beyond that, the gate reopens. With level at the middle and the mod slider all the way up, −5 V closes it, and −10 V opens it as far as 0 V does. With level at 0, any negative voltage opens it. Use a unipolar signal.
--->
 
 ## Gotchas
 
-- **High res settings are dangerously loud.** In vcf mode with res above about 80%, a normal 5 V sawtooth comes out at 15 to 40 V, and a tone at the resonant frequency can build up to several hundred volts. It also keeps ringing for seconds after the input stops. Turn on **Non linear mode** before you turn up res. It keeps the same sawtooth under 5 V and stops the ringing.
 - **It never opens completely.** At full level in the default mode, 3 kHz is already 9 dB down and 10 kHz is 21 dB down. The vca mode is the brightest.
 - **It never closes completely.** At level 0 in the default mode, deep bass still leaks through: 30 Hz is only 28 dB down. The other two modes close further.
 - **The bottom tenth of the level slider does nothing.**

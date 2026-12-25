@@ -47,11 +47,9 @@ With TUNNELIZER low, the early taps are only a fraction of a millisecond apart. 
 
 These are at 48 kHz. **The times depend on Rack's sample rate**: at 96 kHz they're half as long.
 
-<!-- bugs
 ## Bugs
 
 - **SPATIALIZER's CV amount knob does nothing.** Use an attenuator before the input instead.
--->
 
 ## Gotchas
 

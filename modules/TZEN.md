@@ -72,12 +72,10 @@ With nothing patched to a VCA input, its output carries a copy of the envelope, 
 - **EXPONENTIAL MODE**: applies a steep exponential curve to the output. It also changes the sustain level: 0.9 gives 3.3 V, 0.75 gives 0.6 V, and 0.5 is practically silent.
 - **Time Range**: 1, 10, or 100 second. See *Times*.
 
-<!-- bugs
 ## Bugs
 
 - **Turning SUSTAIN down can make the decay very slow or stop it early.** This happens once you've moved DECAY. With CURVNESS fully up, the envelope may never reach the new level, and holds near the old one instead. After you lower SUSTAIN, move DECAY slightly to correct it.
 - **A patch saved with DECAY or RELEASE fully up opens with that stage instant.** This happens in the default 10 second range. Move the knob slightly to correct it.
--->
 
 ## Gotchas
 

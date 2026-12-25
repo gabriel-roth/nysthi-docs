@@ -27,7 +27,7 @@ To change a stage, stop the sequence and drag **CURR STAGE** to its number. µSE
 | **RESET** (button) | Goes back to stage 1. If the sequence is running, stage 1 plays at once. |
 | **RESET** (jack) | An *output*: sends a trigger at each reset. |
 | **CLK** | Speed, 0.25 to 8 quarter notes per second (15 to 480 BPM). The default, 2, is 120 BPM. |
-| **CLK OUT** | A trigger on each quarter note. <!-- bugs: See Bugs. --> |
+| **CLK OUT** | A trigger on each quarter note. See *Bugs*. |
 | **CLK IN** | Sets the tempo from an external clock, one trigger per quarter note. |
 | **SYNC** | A trigger here does the same as the RESET button. |
 | **NUM STAGES** | How many stages the sequence has. Display only. |
@@ -43,7 +43,7 @@ To change a stage, stop the sequence and drag **CURR STAGE** to its number. µSE
 | **GATE** (jack) | Gate at each stage, except rests. |
 | **CV1** | The note, at 1 V/octave. |
 | **CV2** (jack) | The stage's CV2. |
-| **EOP** | Meant to fire at the end of each pattern. <!-- bugs: See Bugs. --> |
+| **EOP** | Meant to fire at the end of each pattern. See *Bugs*. |
 
 Where you grab a field sets how fast it changes: large jumps from the left third, normal steps from the middle, and fine steps from the right third. Right-click a field to return it to its starting value.
 
@@ -64,7 +64,7 @@ To edit a stored pattern, turn PATTERN SEQ off, choose it with **CURR PATTERN**,
 | **SHOW RUNNING STAGE** | On by default. The display follows the sequence as it plays. |
 | **CONTINUOUS EDIT** | On by default. While µSEQUENCER2 is stopped, changes are stored in the current stage right away. Off: they are stored only when you choose **UPDATE CURR STAGE FROM SCREEN**. |
 | **TRANSPOSE +12**, **+1**, **−1**, **−12** | Moves every note in the sequence by that many semitones. |
-| **TRANSPOSE PATTERN** | Transposes the sequence on screen, not the stored pattern. Don't use it: see *Gotchas*. |
+| **TRANSPOSE PATTERN** | Transposes the sequence on screen, not the stored pattern. Don't use it: see *Bugs*. |
 | **COPY**, **PASTE SEQUENCE** | Copies the sequence, also from one µSEQUENCER2 to another. |
 | **CUT SEQUENCE**, **DELETE SEQUENCE**, **DELETE ALL PATTERNS** | Hold Option while choosing these to erase. |
 | **COPY**, **CUT**, **PASTE**, **DELETE CURR PATTERN** | Work on the pattern shown in CURR PATTERN. |
@@ -93,17 +93,15 @@ With the mouse over the module and the sequence stopped:
 
 Option-**P** deletes every stage.
 
-<!-- bugs
 ## Bugs
 
+- **TRANSPOSE PATTERN can crash Rack.** It changes the sequence on screen, not the stored pattern, and it crashes when the pattern has more stages than the sequence. Load the pattern, use the ordinary TRANSPOSE, then update the pattern.
 - **EOP never fires.** If you don't need CV2 for anything else, you can use it as a marker: set it to 9.99 on a pattern's first stage and to 0 on the others.
 - **CLK OUT runs at the wrong speed** unless Rack's sample rate is 44.1 kHz. At 48 kHz, it is about 9% too fast, and at 96 kHz, it runs at more than twice the correct speed. The sequence itself keeps time. Clock other modules from the same source as µSEQUENCER2 instead.
 - **Initialize doesn't erase anything.** The counters show 0, but the stages and patterns are still there and still play. Use DELETE SEQUENCE and DELETE ALL PATTERNS with Option held.
--->
 
 ## Gotchas
 
-- **TRANSPOSE PATTERN can crash Rack.** It changes the sequence on screen, not the stored pattern, and it crashes when the pattern has more stages than the sequence. Load the pattern, use the ordinary TRANSPOSE, then update the pattern.
 - **An external clock sets the tempo but not the position.** µSEQUENCER2 measures the clock and then plays on its own timer, so it keeps going when the clock stops and slowly drifts out of sync. Send a trigger to SYNC every bar or so to realign it. It needs about three clocks to find the tempo.
 - **Rests send 0 V.** CV1 and CV2 both drop to 0 during a rest, so a note with a long release jumps to C4.
 - **Changes made while the sequence is playing aren't stored.** Stop it first.

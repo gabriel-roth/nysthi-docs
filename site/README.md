@@ -30,7 +30,6 @@ They're overwritten by the build: `docs/docs.json`, `docs/index.json`, `docs/pic
 
 - `<!-- graph: name -->` shows a graph. The name must be in both `docs/index.html` and `docs/graphs.json`.
 - `<!-- fold -->` on the line before a table hides it behind "Show as a table."
-- `<!-- bugs ... -->` is a private note. It's left out of the site, but anyone can read it in the repository.
 
 ## Adding a module
 

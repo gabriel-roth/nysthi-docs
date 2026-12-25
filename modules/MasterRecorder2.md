@@ -37,7 +37,7 @@ Stereo Recorder vers 2 records a stereo signal to a WAV, MP3, or raw file. The s
 | **L monitor R** | The processed signal, whether or not you're recording. |
 | **START TRIG** in | Same as the START button. |
 | **STOP TRIG** in | Same as the STOP button. |
-| **START TRIG** out | Not active in this version. <!-- bugs: Doesn't work. --> <!-- bugs: See *Bugs*. --> |
+| **START TRIG** out | Doesn't work. See *Bugs*. |
 | **STOP TRIG** out | Sends a trigger when recording stops. |
 | Blue jack | CV for STEREO MASSAGING. |
 
@@ -58,7 +58,7 @@ While recording, the audio goes to a temporary `.pcm` file with the same name in
 |---|---|
 | WAV | Stereo, 16-bit (default), 24-bit, or 32-bit float |
 | Raw PCM | `.pcm` file with no header: 32-bit float, stereo interleaved |
-| MP3 | Stereo, 128–320 kbps. <!-- bugs: See *Bugs*. --> |
+| MP3 | Stereo, 128–320 kbps. See *Bugs*. |
 
 WAV and raw files use Rack's sample rate. 5 V is full scale. Louder signals clip in 16-bit and 24-bit files but not in 32-bit float or raw files.
 
@@ -93,7 +93,6 @@ With the small knob fully up, 5 V at the CV input moves the setting from center 
 | **VU Meters disabled** | Turns off the meters beside the sliders. |
 | **RMS timing**, **PEAK HOLD timing** | Response of the meters. |
 
-<!-- bugs
 ## Bugs
 
 - **MP3 bitrates above 128 kbps, including the default of 192, produce a low-quality variable-bitrate file of about 50 kbps or less.** Choose 128 kbps, or record a WAV and convert it.
@@ -101,6 +100,5 @@ With the small knob fully up, 5 V at the CV input moves the setting from center 
 - **With only one input patched, the compressor applies the wrong gain, and signals just above the threshold can get louder.** Patch a mono signal to both inputs.
 - **Choosing Initialize while recording turns off the recording light, but the `.pcm` file keeps growing and is never converted.** Press STOP before initializing.
 - **The -24 dB INPUT ATTENUATION setting is really −18 dB.**
--->
 
 [Stereo Recorder vers 2 in the VCV Library](https://library.vcvrack.com/NYSTHI/MasterRecorder2)

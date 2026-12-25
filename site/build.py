@@ -79,9 +79,6 @@ def load_modules():
 # Pages
 
 def render(text):
-    """Markdown to HTML, without the hidden notes about bugs."""
-    text = re.sub(r'^<!-- bugs.*?-->\n', '', text, flags=re.S | re.M)   # on lines of their own
-    text = re.sub(r'[ \t]*<!-- bugs.*?-->', '', text, flags=re.S)       # inside a line
     return MARKDOWN.render(text)
 
 

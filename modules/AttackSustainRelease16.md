@@ -84,12 +84,10 @@ The GLOBAL VCA follows this mix, so it's silent if no channel's UNITY MIX is on.
 
 **Channel one is poly**: lets one polyphonic cable run all the envelopes. Channels 1 to 16 of the cable in the first TRIGATE trigger envelopes 1 to 16. The first ENV OUT, E O A, and E O R then carry all of them, and the first VCA becomes polyphonic. Each envelope still uses its own knobs, and the other jacks keep working. Off by default.
 
-<!-- bugs
 ## Bugs
 
 - **SCALE at 0 is ignored when you open a patch.** This applies to both the channel and GLOBAL knobs. The envelope plays at full height until you move the knob. Use a setting slightly above 0.
 - **The UNITY MIX jack holds its last voltage when you take the last channel out of the mix**, until you add a channel again. Take the channel out while its envelope is at rest.
--->
 
 ## Gotchas
 

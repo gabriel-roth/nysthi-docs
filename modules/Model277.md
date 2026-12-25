@@ -55,16 +55,13 @@ Nothing limits the level. This is what happens with **t**, **t/2**, and **t/3** 
 
 Keep the total of the feedback knobs below 1, or put a limiter in the feedback path.
 
-<!-- bugs
 ## Bugs
 
 - **The input knobs' tooltips say "Dry-Wet."** They're level controls.
--->
 
 ## Gotchas
 
 - **Time changes aren't smoothed.** The delay jumps straight to the new time.
 - **Polyphonic cables are mixed to mono.**
-- **The input knobs' tooltips say "Dry-Wet."** They're level controls.
 
 [Model277 Buchla 277 imitation in the VCV Library](https://library.vcvrack.com/NYSTHI/Model277)

@@ -31,11 +31,9 @@ From top to bottom:
 
 The menu is the same as [complexSimpler's](complexSimpler.md#menu), without the speed CV reducer.
 
-<!-- bugs
 ## Bugs
 
 - **START-SA doesn't restore the point it isn't controlling.** If it jumps from −0.5 to 0, the end point stays at the middle of the sample. This happens when you double-click the knob to reset it, when bipolar CV jumps between positive and negative, and when you unplug the jack. Turn the knob slowly through 0 from the negative side to restore the end point, and from the positive side to restore the start.
--->
 
 ## Gotchas
 

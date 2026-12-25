@@ -65,12 +65,10 @@ With nothing patched to a VCA in, its out carries a copy of the envelope, but on
 
 To add two envelopes together, patch the first module's **CHAIN TRIG OUT** to the second's TRIG, and the first's **OUT** to the second's **ENVELOPE CHAIN IN**. The second module's OUT then carries both. With different delays, the sum can have two peaks. The chained voltage reaches OUT but doesn't affect the VCAs.
 
-<!-- bugs
 ## Bugs
 
 - **A SCALE of exactly −1 is ignored when you open a patch.** The envelope isn't inverted, as if SCALE were 1. Use −0.99, or move the knob and return it.
 - **Turning SCALE from negative to exactly 0 can leave the output stuck.** If the knob jumps there, for example when you type 0, the output keeps its old resting voltage. Set SCALE slightly above 0 to clear it.
--->
 
 ## Gotchas
 

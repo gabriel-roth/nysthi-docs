@@ -76,11 +76,9 @@ Where a button has a jack beside it, a trigger there does the same thing.
 
 **Use Old Portamento Scaling** switches PORTA to an older curve, which leaves the bottom third of the range with almost no effect.
 
-<!-- bugs
 ## Bugs
 
 - **ENABLE INs may not turn off.** On a newly added 4Hands, this button can start on or off, and can be stuck on. If it's stuck, save the patch and reopen it. After that it works normally.
--->
 
 ## Gotchas
 

@@ -24,7 +24,7 @@ It can also store the bars, phases, and detuning as keyframes and glide from one
 |---|---|
 | **OUTPUT** knob and jack | Level and main output. |
 | **ODD**, **EVEN** | The odd-numbered and even-numbered harmonics separately. |
-| **BASE FREQ Hz** | Frequency at 0 V. Drag to change it. 65.41 Hz (C2) by default. <!-- bugs: by default, but see *Bugs*. --> |
+| **BASE FREQ Hz** | Frequency at 0 V. Drag to change it. 65.41 Hz (C2) by default, but see *Bugs*. |
 | **OCTAVE** | Drag the display to set −5 to 5. CV also sets it, rounded to whole octaves. With the knob fully up, 1 V is one octave. |
 | **LIN FM** knob and jack | Linear FM. With the knob fully up, 5 V doubles the frequency and −5 V stops it. |
 | **EXP FM** knob and jack | Exponential FM. With the knob fully up, it tracks 1 V per octave. |
@@ -104,12 +104,10 @@ Right-click the display, not the panel.
 | **square root of position** | 1, 1.41, 1.73, 2… |
 | **Hammond B3 wheels** | About 0.5, 1.5, 1, 2, 3, 4, 5, 6, and 8. Columns 10 to 16 are silent. |
 
-<!-- bugs
 ## Bugs
 
 - **Phasor is only in tune when Rack runs at 44.1 kHz.** At 48 kHz, it's about one and a half semitones sharp. At 96 kHz, it's more than an octave sharp. To get C2 at 0 V, set BASE FREQ to 60.09 at 48 kHz or 30.04 at 96 kHz.
 - **If you save a patch with harmonic 1 at zero, it comes back at full level.** The bar still shows zero. Move the bar and return it to zero after loading, or save it very slightly above zero.
--->
 
 ## Gotchas
 

@@ -38,11 +38,9 @@ To alternate down and up strums, patch the same trigger to ALTERNATE and to STRU
 
 A cable in the STRUM TIME jack overrides the display. With the knob all the way up, 1 V sets 0.1 seconds and 10 V sets 1 second; lower knob settings shorten the time in proportion. Negative voltages give 0. When you unplug the cable, the last time stays.
 
-<!-- bugs
 ## Bugs
 
 - **The strum time is wrong after you change Rack's sample rate.** Doubling the rate halves the time. Save and reopen the patch.
--->
 
 ## Gotchas
 

@@ -36,11 +36,9 @@ After a 5 V step, the gate stays high four to five times as long.
 
 To set it, start at 0.6 and turn SENSE down until RISING and FALLING light up. This gives the fastest response that still works for your signal. For a ±5 V sine LFO, that's about 0.4 at 1 Hz, 0.5 at 5 Hz, and 0.6 at 20 Hz.
 
-<!-- bugs
 ## Bugs
 
 - **It doesn't detect slope at the default setting.** With SENSE at 0 in a new module, or in a patch you've just opened, the input is only compared with 0 V. RISING is high whenever the voltage is above 0.1 V, even while it's falling. Turn SENSE up.
--->
 
 ## Gotchas
 

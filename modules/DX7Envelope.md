@@ -74,11 +74,9 @@ The gate cable sets the number of voices. Each VCA uses one voice for each chann
 
 The VCAs have unity gain when the envelope is at 10 V. OFFSET opens them too: at 0.5, sound comes through at half level even with no note playing.
 
-<!-- bugs
 ## Bugs
 
 - **Initialize breaks the envelope.** After you choose Initialize, the knobs look right but the envelope ignores them, and typically stays at 10 V after each note. Move all eight RATE and LEVEL knobs a little, or delete the module and add a new one.
--->
 
 ## Gotchas
 

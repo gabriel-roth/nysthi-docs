@@ -48,12 +48,10 @@ With 4 first-order stages, these are their frequencies:
 | 0.5 (10 kHz) | 2.6 and 12 kHz |
 | 1 (20 kHz) | 5 and 17 kHz |
 
-<!-- bugs
 ## Bugs
 
 - **Too much DEPTH CV silences the module permanently.** With RESONANCE at 0.7 and DEPTH at its default, 10 V at the DEPTH jack does it. With both at maximum, 7 V is enough. Choose **Initialize** from the menu or reopen the patch to get the sound back. To avoid it, attenuate the DEPTH CV to about 5 V, or lower the knob.
 - **The frequency labels on the green lights are wrong.** The lights are evenly spaced from 0 to 20 kHz.
--->
 
 ## Gotchas
 

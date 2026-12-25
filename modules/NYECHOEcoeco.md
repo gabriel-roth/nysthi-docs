@@ -34,7 +34,7 @@ Compared with JIRAJIRAECHO, it has simpler repeats, with no BIAS or repeat butto
 |---|---|
 | **SPEED** knob | Speed of the disc, 1 to 100 cm/s. At the default 12 cm/s, the heads are 83 ms apart. |
 | **TAP-TRIG TEMPO** button and jack | Set the speed from taps or a clock. The time between taps becomes the time of head 4. |
-| **CV** knob and jack | Speed CV and its amount. At full amount, 10 V doubles the speed and −5 V halves it. <!-- bugs: **See the warning under *Bugs*.** --> |
+| **CV** knob and jack | Speed CV and its amount. At full amount, 10 V doubles the speed and −5 V halves it. **See the warning under *Bugs*.** |
 | **TIME x 0.1** | Makes the times ten times longer. |
 | **PANIC** | Erases the whole disc at once. |
 | **FINGER GATE** | A high gate slows the disc to a stop. It spins up again when the gate ends. |
@@ -63,15 +63,13 @@ SWELL's effect depends on how many heads are on.
 
 Even at maximum the output stays around 5.5 V.
 
-<!-- bugs
 ## Bugs
 
+- **Too much negative speed CV crashes Rack.** With the CV amount at maximum, anything below −10 V does it. With the amount at the middle, it takes −20 V. Keep the CV amount below maximum, or make sure the voltage can't go below −10 V.
 - **The times are 20% too long after Initialize**, until you move SPEED.
--->
 
 ## Gotchas
 
-- **Too much negative speed CV crashes Rack.** With the CV amount at maximum, anything below −10 V does it. With the amount at the middle, it takes −20 V. Keep the CV amount below maximum, or make sure the voltage can't go below −10 V.
 - **Signals above 5 V distort**, even with DRY-WET at minimum. Turn INPUT down for hot signals.
 - **Only the first channel of a polyphonic cable is used.**
 

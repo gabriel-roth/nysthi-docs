@@ -49,12 +49,10 @@ At the blue jacks, 0 V is middle C (262 Hz), so ordinary clock speeds are far be
 |---|---|
 | **No CLOCK OUT If No CLOCK IN Connected** | Silences the outputs when nothing is plugged into CLK IN. Off by default. |
 
-<!-- bugs
 ## Bugs
 
 - **After a tempo change, the outputs have the right speed but fall off the beat.** They stay off the beat until you use SYNC. The same happens when a clock stops and starts again.
 - **RESET can also leave the outputs off the beat.** Press SYNC afterward.
--->
 
 ## Gotchas
 

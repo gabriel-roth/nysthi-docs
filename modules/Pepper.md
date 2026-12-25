@@ -50,11 +50,9 @@ With **USE OLD STYLE CV SELECT (all range)** on, 0–10 V is divided evenly amon
 | **PREV-NEXT SCENE AUTOLOAD** | On by default. When off, PREV and NEXT only change the scene number, and the text stays the same until you press LOAD. |
 | **USE OLD STYLE CV SELECT (all range)** | See *Selecting scenes by voltage*. |
 
-<!-- bugs
 ## Bugs
 
 - **When you reopen a patch, the OUTPUTS fields show the notes from the last scene in the list, whichever scene is current.** The stored scenes are intact, so press LOAD to correct the display. Output notes that you hadn't stored in a scene are lost, so press ADD or UPDATE before saving.
--->
 
 ## Gotchas
 

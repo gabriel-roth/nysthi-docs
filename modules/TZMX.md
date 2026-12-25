@@ -33,11 +33,9 @@ All seven knobs have the same range:
 
 The output has as many channels as the input with the most. A mono input goes only to channel 1; it isn't copied to the other voices.
 
-<!-- bugs
 ## Bugs
 
 - **The tooltips show the wrong levels**, except at the maximum. Use the table above.
--->
 
 ## Gotchas
 

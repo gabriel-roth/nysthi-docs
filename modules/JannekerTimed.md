@@ -60,13 +60,11 @@ Recording sets scene lengths by timing you as you play. ACTIVE must also be on.
 2. Press ADD when you want the first scene to end. The time is stored and SECONDS starts again from 0.
 3. Repeat for each scene, then turn RECORD off.
 
-<!-- bugs
 ## Bugs
 
 - **The first recorded scene is too long.** Recording starts from whatever SECONDS already shows. On a new module that is 1 second, so a 5-second scene is stored as 6. Either correct the first scene afterward, or press ADD at the moment you begin, which restarts the count from 0, and delete that extra scene later.
 - **DELETE leaves the old length running.** The scene that takes the deleted one's place first plays with the deleted scene's length. Press LOAD after DELETE.
 - **Initialize doesn't erase scenes.** They seem to be gone, but come back when you press ADD or reopen the patch. Use DELETE ALL.
--->
 
 ## Gotchas
 

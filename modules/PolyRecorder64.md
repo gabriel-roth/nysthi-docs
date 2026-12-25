@@ -30,11 +30,9 @@ A mono cable fills all 16 channels of its jack, except at the last patched jack,
 
 A 64-channel recording at 16 bits and 48 kHz takes about 6 MB per second. During the recording, the temporary file takes twice that.
 
-<!-- bugs
 ## Bugs
 
 - **Choosing Initialize while recording turns off the recording light, but the `.pcm` file keeps growing and is never converted.** Press STOP before initializing.
--->
 
 ## Gotchas
 

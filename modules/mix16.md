@@ -43,11 +43,9 @@ With **SHOW POST OUTPUTS** on in the menu, strip 1's post outputs carry all sixt
 
 The same as on [mix4](mix4.md#menu), except that **Polyphony channels POST OUT Channel 1** goes up to 16.
 
-<!-- bugs
 ## Bugs
 
 - **The -24 dB attenuation in the menu is really −18 dB.**
--->
 
 ## Gotchas
 

@@ -63,14 +63,12 @@ Speeds then match the panel exactly: 5 V plays at normal speed, and 10 V at doub
 | **Send Tape Machine Sounds to the EXPANDER** | Mixes the button clicks into the output of the connected sampler. Off by default. |
 | **Fast Fwd and Fast Bwd Superfast** | Makes ◁◁ and ▷▷ run at four times normal speed instead of twice. AUX OUT then reaches ±20 V. Off by default. |
 
-<!-- bugs
 ## Bugs
 
 - **The center jack starts a paused tape.** The tape runs in reverse at full speed, but the lights and HOLD OUT still show it as paused. Press play and then pause to stop it.
 - **Letting go of the reel while paused leaves the tape running** at the speed you were dragging it. Press play and then pause to stop it.
 - **The center jack cancels the superfast setting.** The tape drops from four times to twice normal speed. Press ◁◁ or ▷▷ to restore it.
 - **select is unreliable outside C4 to F4.** The C in every higher octave is ignored, and some other notes select the neighboring speed. Keep the CV between 0 and 0.45 V.
--->
 
 ## Gotchas
 

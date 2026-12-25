@@ -51,19 +51,17 @@ These intervals are approximate.
 | **BANDWIDTH** | Low-pass filter on the reverb's input. |
 | **DECAY** | Length of the tail, about 0.6 to 16 seconds. |
 | **DAMPING** | Darkens the tail slightly. At maximum, it cuts the tail to about half a second. |
-| **DRY-WET** | Amount of reverb. <!-- bugs: See *Bugs*. --> |
+| **DRY-WET** | Amount of reverb. See *Bugs*. |
 | **BOOST** | Output gain, from silent at 0 to unity at 0.5 and double at 1. |
 | **FREEZE** button and trigger input | Sustains the tail for about a minute. While it's on, the shifter controls don't respond. |
 | **out L**, **out R** | Limited to ±12 V. |
 
 The four shifter controls, BANDWIDTH, DECAY, DAMPING, DRY-WET, and BOOST each have a CV input that adds to the knob. 10 V covers the full range.
 
-<!-- bugs
 ## Bugs
 
 - **DRY-WET never removes the dry sound, and makes it louder as you turn it up.** The reverb is also quieter than PlateVerb's, about 16 dB below the dry sound at the default settings. Turn down BOOST to compensate, or see PlateVerb's page for a way to get only the reverb.
 - **A knob saved at exactly 0 is ignored when the patch opens**, until you move it. This affects EARLY REFLECTIONS, PREDELAY, PREDELAY MIX, DECAY, DRY-WET, and BOOST. Leave the knob slightly above 0 instead.
--->
 
 ## Gotchas
 

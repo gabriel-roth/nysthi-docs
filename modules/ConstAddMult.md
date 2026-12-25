@@ -39,11 +39,9 @@ The trigger must reach 1 V to work, and return to 0 V before it can work again.
 
 The number of channels follows A. A number set on the display applies to every channel. The trigger input is mono and affects all channels.
 
-<!-- bugs
 ## Bugs
 
 - **The outputs stay polyphonic when A stops being polyphonic.** If you replace a polyphonic cable in A with a mono one, or remove it, channels 2 and up keep repeating their last values. Unplug the output cables and plug them in again.
--->
 
 ## Gotchas
 

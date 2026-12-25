@@ -29,7 +29,7 @@ The CV inputs replace the typed numbers, and the last value stays when you unplu
 
 ## Quantizing modes
 
-**Pure quantize mode** outputs a note close to the input voltage. <!-- bugs: (see Bugs). --> 0 V in is always 0 V out. The notes run from about −4 V to +6 V, and voltages beyond that give the lowest or highest note.
+**Pure quantize mode** outputs a note close to the input voltage (see *Bugs*). 0 V in is always 0 V out. The notes run from about −4 V to +6 V, and voltages beyond that give the lowest or highest note.
 
 **Midinote map mode** turns each semitone of the input into one step of the scale, so that successive keys on a keyboard play successive steps.
 
@@ -38,14 +38,12 @@ In this mode, 0 V plays the lowest step, near −4 V, and lower voltages do too.
 ## Menu
 
 - **MIDINOTE MAP Voltage Offset** adds 0 to 5 V to the input in midinote map mode. It has no effect in pure quantize mode.
-- **USE Old Quantizing Mode** does nothing. <!-- bugs: See Bugs. -->
+- **USE Old Quantizing Mode** does nothing. See *Bugs*.
 
-<!-- bugs
 ## Bugs
 
 - **Pure quantize mode rounds down instead of to the nearest note.** In 12 divisions of 2, 0.08 V gives C (0 V), although C# is at 0.083 V. A note that's even slightly flat drops a whole step. Add half a step to the input with an offset module, such as [Scale and Offset](ScaleOffset.md): 0.042 V for 12 divisions of 2. Voltages that are already exact semitones come out correctly in 12 divisions of 2.
 - **USE Old Quantizing Mode makes no difference.** Both settings give the same notes.
--->
 
 ## Gotchas
 

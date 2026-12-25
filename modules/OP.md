@@ -24,7 +24,7 @@ From top to bottom:
 | **OCT** | ±8 octaves. |
 | **TUNE** | ±1 semitone. |
 | **SY-TM**, upper jack | Sync: a trigger resets the phase. |
-| **SY-TM**, lower jack | Clock: sets the base frequency to one cycle per pulse. <!-- bugs: See *Bugs*. --> |
+| **SY-TM**, lower jack | Clock: sets the base frequency to one cycle per pulse. See *Bugs*. |
 | **CVIO**, upper jack | Pitch input, 1 V per octave. A polyphonic cable gives one voice per channel. |
 | **CVIO**, lower jack | Copy of the pitch input. |
 | **FM** knob and jack | Exponential FM. With the knob fully up, 10 V raises the pitch one octave. |
@@ -44,11 +44,9 @@ From top to bottom:
 
 The rest of the menu only shows information.
 
-<!-- bugs
 ## Bugs
 
 - **The clock input ignores a mono clock unless something is patched to the sync jack above it.** Patch any mono cable carrying 0 V to the sync jack. A polyphonic clock cable works by itself.
--->
 
 ## Gotchas
 

@@ -93,11 +93,9 @@ Strip 1's post outputs are polyphonic. They carry every strip in the mixer, one 
 | **Soft limit +0dB** | 8 V |
 | **Soft limit +3dB** | 11 V |
 
-<!-- bugs
 ## Bugs
 
 - **The -24 dB attenuation is really −18 dB.** The other attenuation settings are correct.
--->
 
 ## Gotchas
 

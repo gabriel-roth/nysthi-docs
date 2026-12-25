@@ -103,12 +103,10 @@ Numbers are semitones above C. [SQUONK](SQUONK.md) and [TheCage](TheCage.md) use
 | PHRYGIAN | 0 1 3 5 7 8 10 |
 | TURKISH | 0 1 3 5 7 10 11 |
 
-<!-- bugs
 ## Bugs
 
 - **ADDR picks one stage too low at some exact semitones.** 5, 7, 10, 14, and 17 semitones give stages 5, 7, 10, 14, and 1 instead of 6, 8, 11, 15, and 2. Add about 0.03 V to the ADDR signal, for example with [Scale and Offset](ScaleOffset.md).
 - **Some scales have wrong notes.** NATURAL MINOR has an extra note, 11; use MINOR instead. LYDIAN has 10 where a Lydian scale has 11, and NEAPOLITAN MINOR has a major third.
--->
 
 ## Gotchas
 

@@ -58,11 +58,9 @@ The patch saves the location of the file, not its contents. When you reopen the 
 | **OPEN a LOGAN CSV** | Chooses the file. |
 | **LOGGING IMPORT SEPARATOR** | The character between columns. It must match the file, or all outputs stay at 0 V. |
 
-<!-- bugs
 ## Bugs
 
 - **CV ADDR ignores a move to the next row up.** A slowly rising voltage skips every second row, and stepping up one row at a time doesn't always change the output. Falling voltages and larger jumps work. To step through every row, use TRIG TO NEXT.
--->
 
 ## Gotchas
 

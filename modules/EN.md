@@ -72,12 +72,10 @@ A mono signal in the VCA is shaped only by the first voice's envelope. With noth
 
 The rest of the menu only shows information.
 
-<!-- bugs
 ## Bugs
 
 - **Turning the sustain down can make the decay very slow.** This happens once you've moved the decay knob. In one test, lowering the sustain from 0.8 to 0.2 made the decay take about 2 seconds instead of 0.65. After you lower the sustain, move the decay knob slightly to correct it.
 - **A patch saved with decay or release fully up opens with that stage instant.** This happens in the default 10 second range. Move the knob slightly to correct it.
--->
 
 ## Gotchas
 

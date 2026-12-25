@@ -73,11 +73,9 @@ A cable in a time jack replaces the time you dragged. The time depends on the vo
 
 Voltages at or below 0 V give the shortest time, 0.004 seconds. When you unplug the cable, the last time stays.
 
-<!-- bugs
 ## Bugs
 
 - **With FADE EXP on, changing direction partway makes the level jump.** Pressing FADE OUT when the level is at 25% drops it at once to 6%, which clicks. Pressing FADE IN again during a fade in does the same. Let fades finish, or turn FADE EXP off.
--->
 
 ## Gotchas
 

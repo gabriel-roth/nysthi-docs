@@ -25,8 +25,8 @@ There are no CV inputs for the knobs. The module is silent for the first second 
 | **ATTACK**, **RELEASE** | 1 ms to 0.5 s. |
 | **RATIO** | 0.2 to 20. Below 1, it expands. |
 | **THRESHOLD** | 0.05 to 5 V. The knob's range is 0.01 to 1, where 1 is 5 V. |
-| **KNEE** | Meant to soften the transition at the threshold. Leave it at 0. <!-- bugs: See *Bugs*. --> |
-| **LOOKAHEAD** | Delays the audio. Leave it at 0. <!-- bugs: See *Bugs*. --> |
+| **KNEE** | Meant to soften the transition at the threshold. Leave it at 0. See *Bugs*. |
+| **LOOKAHEAD** | Delays the audio. Leave it at 0. See *Bugs*. |
 | **PRE** | Gain before the compressor, 0.01 to 10. |
 | **POST** | Gain after it, 0.01 to 10. It doesn't affect the sidechain outputs. |
 | **DUCKING** button and jack | Turns the output down as the input rises. |
@@ -67,13 +67,11 @@ LIMITER doesn't turn the gain down smoothly. While the level is above the thresh
 
 Patch both sidechain inputs for stereo, since a single one doesn't feed both sides.
 
-<!-- bugs
 ## Bugs
 
 - **When one side is above the threshold, the other side is boosted if it's quieter.** The left and right gains are calculated separately, but both are applied when either side is over the threshold. With 5 V on the left and almost nothing on the right, the noise on the right comes out at more than 1 V. If the right input is patched but completely silent, that side's output fails while the left is over the threshold, and the sidechain output can jump to an extreme voltage. For signals that differ between the sides, use a separate DYNAMO for each, with only one input patched. LIMITER isn't affected.
 - **LOOKAHEAD only delays the sound.** Any setting above 0 delays the audio by one second minus the setting, so 0.1 gives a delay of 0.9 s. The compressor hears the delayed audio too, so it doesn't react any earlier. The sidechain signal isn't delayed.
 - **KNEE makes some levels louder.** Just below the top of the knee, the signal comes out louder than it went in, then drops sharply as the level rises further. With a threshold of 1 V, a ratio of 4, and KNEE at maximum, a 4.9 V input comes out at 5.7 V, and 5.1 V comes out at 2 V.
--->
 
 ## Gotchas
 

@@ -39,11 +39,9 @@ With sorting on, the voltages are rearranged among the active rows, lowest first
 | **Sort poly voltages** | Sorts the active rows by voltage. |
 | **Sort voltages ascending** | On by default. Off, the highest voltage comes first. |
 
-<!-- bugs
 ## Bugs
 
 - **Output 1 stays polyphonic when you turn off its poly option.** The first channel is correct, but the others freeze at their last voltages. Unplug the cable from output 1 and patch it again.
--->
 
 ## Gotchas
 

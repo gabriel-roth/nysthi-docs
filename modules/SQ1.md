@@ -50,19 +50,17 @@ With the internal clock, GATE LEN is a percentage of a *beat*, which is four ste
 
 - **OCTAVE + 1**, **OCTAVE − 1:** shifts the output by an octave, up to five either way.
 - **NORMAL:** plays from step 1 to the last step and starts over.
-- **REVERSE:** plays downward. <!-- bugs: See Bugs. -->
+- **REVERSE:** plays downward. See *Bugs*.
 - **PENDULUM 1:** up and down, playing the end steps once.
 - **PENDULUM 2:** up and down. The end steps last twice as long.
 - **RANDOM:** any step up to NUM STEPS. The same step can come up twice in a row, and LAST OUT never fires.
 
-<!-- bugs
 ## Bugs
 
 - **The gate starts out stuck on.** In a new module, or when a patch opens with µSEQUENCER1 stopped, GATE is at 10 V until the sequence first moves. Press STAGE SELECT once to clear it.
 - **REVERSE plays from step 16 down to NUM STEPS.** With NUM STEPS at 16 it stays on step 16. Set it to 1 to play all 16 steps backward, or to 9 to play 16 down to 9.
 - **CLK OUT stops if you patch CLK IN after the internal clock has been running.** Press RESET to restart it.
 - **PENDULUM 1 with NUM STEPS at 1 plays a wrong voltage.** Use NORMAL for a one-step sequence.
--->
 
 ## Gotchas
 

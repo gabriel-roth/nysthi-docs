@@ -53,9 +53,12 @@ A number after a vowel adds stress: `/HEH4LOW`. If the ERROR light comes on, SAM
 
 **Random Sentence Mode** is on by default: RANDOM picks any sentence. Turn it off and RANDOM steps through the list in order.
 
-## Gotchas
+## Bugs
 
 - **Typing nonsense words can crash or freeze Rack for good.** Repeating XXXX or QQQQ does it within 20 to 70 characters. SAM works out the pronunciation at every keystroke, so it happens while you type and unsaved work is lost. Ordinary text, unusual names, and long strings of digits are safe.
+
+## Gotchas
+
 - **Positive voltage at the SPEED and PITCH inputs makes the voice slower and lower.** Invert the CV for the opposite.
 - **PITCH isn't tuned to 1 V/oct.**
 - **English text longer than about 100 characters is cut off.** Phonetic text can be longer, up to about 250 characters.

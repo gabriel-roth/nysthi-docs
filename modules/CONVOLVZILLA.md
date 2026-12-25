@@ -79,11 +79,9 @@ The dry sound and the reverb are both late by an amount set by the block size. A
 
 Bypassed sound isn't late.
 
-<!-- bugs
 ## Bugs
 
 - **The −24dB button lowers the level by 18 dB, not 24 dB.** Lower the OUT fader to make up the difference.
--->
 
 ## Gotchas
 

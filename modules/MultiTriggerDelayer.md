@@ -51,11 +51,9 @@ With a cable in CLOCK-IN, DELAY and DURATION are multiplied by the time between 
 
 Rack's Randomize command gives every row new times, between zero and twice the current ones. A delay of 0 becomes a very short one.
 
-<!-- bugs
 ## Bugs
 
 - **Long times are inaccurate.** Up to about two minutes, they're within half a percent. A delay of 200 seconds ends 1 second early, one of 400 seconds ends 12 seconds late, and gate lengths can be off by nearly 10%. For a long wait, chain rows: patch one row's GATE OUT to the next row's TRIG and keep each delay under two minutes.
--->
 
 ## Gotchas
 

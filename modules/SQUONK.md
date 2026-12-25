@@ -79,11 +79,9 @@ The menu decides what changes and by how much. At first only columns A and B cha
 | **RANDOMIZE FULL**, **20%**, **10%**, **5%** | The most a knob can move. |
 | **RANDOMIZE CV LINE A** to **E**, **REP(etitions)**, **DIRECTION**, **x5 multiplier**, **MODE** | Which controls are included. |
 
-<!-- bugs
 ## Bugs
 
 - **Some scales have wrong notes.** See [Programmer](Programmer.md#bugs).
--->
 
 ## Gotchas
 

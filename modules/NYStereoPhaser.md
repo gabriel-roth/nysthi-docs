@@ -60,12 +60,10 @@ The right LFO runs 10% faster than the left, so the two sides drift in and out o
 
 The row of green lights shows the range set by BANDWIDTH and CENTER FREQ.
 
-<!-- bugs
 ## Bugs
 
 - **Too much DEPTH CV silences the module permanently.** When RESONANCE and DEPTH are both high, the feedback runs away and the output fails. With RESONANCE at 0.7 and DEPTH at its default, 10 V at the DEPTH jack does it. With both at maximum, 7 V is enough. Turning the knobs down doesn't bring the sound back. Choose **Initialize** from the menu or reopen the patch. To avoid it, attenuate the DEPTH CV to about 5 V, or lower the knob.
 - **The frequency labels on the green lights are wrong.** The lights are evenly spaced from 0 to 20 kHz, so the one in the middle is 10 kHz.
--->
 
 ## Gotchas
 

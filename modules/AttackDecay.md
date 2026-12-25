@@ -62,11 +62,9 @@ Turn on **LOOP**, then send a trigger or press TRIG to start it. When you turn L
 
 With ATTACK at 0 and DECAY at 0.1, it repeats 10 times a second. With both at 0.01, it runs at about 500 Hz.
 
-<!-- bugs
 ## Bugs
 
 - **Turning SCALE from negative to exactly 0 can leave the output stuck.** If the knob jumps there, for example when you type 0, the output keeps its old resting voltage, up to 20 V. Set SCALE slightly above 0 to clear it.
--->
 
 ## Gotchas
 

@@ -55,12 +55,10 @@ Input outside the range is treated as the nearest edge. The output can go outsid
 
 [BZ-ENVELOPE](BZENVELOPE.md) uses the same kind of curve as an envelope.
 
-<!-- bugs
 ## Bugs
 
 - **With 2, 3, or 4 nodes, moving the first control point sideways changes the picture but not the sound.** Its height works. The output can differ from the drawing by several volts. Keep that point midway between its nodes, where the two agree, or use 5 or 6 nodes, where every point works.
 - **[OP](OP.md) and [TZOP](TZOP.md) to the left can give a harsh buzz instead of the curve.** The module accepts them as it does the LFOs, but depending on the order in which the modules were added to the patch, every other sample drops to the left edge of the curve. If that happens, patch a sawtooth to IN instead.
--->
 
 ## Gotchas
 

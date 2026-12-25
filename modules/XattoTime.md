@@ -55,12 +55,10 @@ CV can take the time past what the display allows, up to 40 seconds at a 48 kHz 
 
 **Delay CV Input Mapping Modes** picks one of the four modes above.
 
-<!-- bugs
 ## Bugs
 
 - **Unplugging CV leaves the delay at the last CV value**, while the display shows something else. Change MSEC DELAY to correct it, or bring the CV to 0 V before unplugging.
 - **Right-clicking MSEC DELAY changes the number but not the delay.** Drag the number to make the two agree.
--->
 
 ## Gotchas
 

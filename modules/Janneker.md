@@ -87,14 +87,12 @@ Point the mouse at the module. Shortcuts don't work while REC is on.
 | Option-keypad `-` | DELETE |
 | Option-P | DEL ALL |
 
-<!-- bugs
 ## Bugs
 
 - **A single scene with LOOP on doesn't repeat properly.** After the first time through, END OF PULSES fires on every pulse and EOL never fires. Turn LOOP off, or store two identical scenes.
 - **DELETE leaves the old length running.** The scene that takes the deleted one's place first plays with the deleted scene's length. Press LOAD after DELETE.
 - **Initialize doesn't erase scenes.** They seem to be gone, but come back when you press ADD or reopen the patch. Use DEL ALL.
 - **Two Jannekers recording at once interfere.** Pressing ADD on one can store the scene in the other, whichever gets a pulse first.
--->
 
 ## Gotchas
 

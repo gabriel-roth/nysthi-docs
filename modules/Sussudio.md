@@ -84,11 +84,9 @@ Every button has a trigger jack below it. Recalling a keyframe moves the knobs, 
 
 Right-click the display for **BUSY mode**, which ignores the start inputs of playheads that are already running, for commands that select the whole sample for a playhead, and for **DELETE ALL Slices (option key down!)**, which deletes the keyframes.
 
-<!-- bugs
 ## Bugs
 
 - **Initialize leaves the module silent.** It keeps the name of the loaded file but empties every section, and moving the knobs doesn't bring the sound back. At most, ▶ puts out a constant voltage. Load a file again.
--->
 
 ## Gotchas
 

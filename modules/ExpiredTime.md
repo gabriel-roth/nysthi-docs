@@ -27,11 +27,9 @@ For the time of day instead of elapsed time, see [TIMEX](TIMEX.md).
 |---|---|
 | **Restart Timer on open** | Starts the timer from zero when you open the patch. Off by default. |
 
-<!-- bugs
 ## Bugs
 
 - **Alarms 2 and 3 work only if alarm 1 is set.** With alarm 1 at 00:00:00, none of them fire. Set alarm 1 even if you don't use its output.
--->
 
 ## Gotchas
 

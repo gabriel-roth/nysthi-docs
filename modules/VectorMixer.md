@@ -102,11 +102,9 @@ Keyframes can't be added while the animation is running. SNAP KF !, AUTOREC KFs,
 
 The mix has as many channels as the input with the most. Mono inputs reach only the first channel. The corner, X, and Y outputs repeat the same voltage on every channel.
 
-<!-- bugs
 ## Bugs
 
 - **AZIMUTH and MAGNITUDE work only while the square is visible on screen.** They're read when the square is drawn, so the dot freezes when you scroll the module out of view, and it moves in steps at the screen's frame rate. For dependable movement, use X and Y with two sine LFOs 90° apart.
--->
 
 ## Gotchas
 

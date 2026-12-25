@@ -31,7 +31,7 @@ TZOPs placed side by side modulate each other without cables, so you can build a
 | **RATIO** | Multiplies the frequency by 0.1, 0.133, 0.167, 0.2, 0.25, 0.333, 0.5, 0.667, 1, 1.5, or any whole number from 2 to 13. Default 1. |
 | **EXP FM** jack and knob | Exponential FM. With the knob at its default, 10 V raises the pitch one octave. With it fully up, it takes 5 V. |
 | **SYNC** | A trigger resets the phase. A mono trigger resets every voice. |
-| **CLKIN** | Sets the base frequency from a clock. See *Following a clock*. <!-- bugs: See *Following a clock* and *Bugs*. --> |
+| **CLKIN** | Sets the base frequency from a clock. See *Following a clock* and *Bugs*. |
 | **DETACH** | Disconnects the pitch from the operator on the left. See *Side by side*. |
 
 ### Phase and FM
@@ -90,11 +90,9 @@ For example, `120 bpm` gives 2 Hz. If TZOP can't read the text, the old value co
 | **Randomize Base Phase** 10% or 20% | Gives each voice a slightly different starting phase. |
 | **Reset Base Phase** | Puts the voices back in phase. |
 
-<!-- bugs
 ## Bugs
 
 - **CLKIN ignores a mono clock unless something is patched to SYNC.** Patch any mono cable carrying 0 V to SYNC, such as one from an idle envelope. A polyphonic clock cable works by itself.
--->
 
 ## Gotchas
 

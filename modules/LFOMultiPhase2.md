@@ -39,11 +39,9 @@ Like LFOMultiPhase, it can drive a [BZ-MAPPER](BZ-MAPPER.md) placed directly to 
 | **USE -10v to 10V BIPOLAR mode** | Doubles the BI range to −10 to 10 V. Off by default. |
 | **Set Output 1 to Poly 6** | The 0° output carries all six phases on one polyphonic cable. Off by default. |
 
-<!-- bugs
 ## Bugs
 
 - **TAP TRIG gets the tempo wrong at first,** and is right only after about eleven steady taps. Type the tempo instead, or patch in a clock and let it run.
--->
 
 ## Gotchas
 
