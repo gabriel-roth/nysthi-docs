@@ -91,7 +91,6 @@ Each trigger switches the yellow output between 0 and 10 V.
 ## Bugs
 
 - **The CV input of the quantized section is too weak.** 10 V raises N by only 1. Use the knob, or map it to a controller.
-- **PROBABILITY is misspelled on the panel** as PROBABILTY.
 -->
 
 ## Gotchas

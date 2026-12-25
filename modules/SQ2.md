@@ -99,7 +99,6 @@ Option-**P** deletes every stage.
 - **EOP never fires.** If you don't need CV2 for anything else, you can use it as a marker: set it to 9.99 on a pattern's first stage and to 0 on the others.
 - **CLK OUT runs at the wrong speed** unless Rack's sample rate is 44.1 kHz. At 48 kHz, it is about 9% too fast, and at 96 kHz, it runs at more than twice the correct speed. The sequence itself keeps time. Clock other modules from the same source as µSEQUENCER2 instead.
 - **Initialize doesn't erase anything.** The counters show 0, but the stages and patterns are still there and still play. Use DELETE SEQUENCE and DELETE ALL PATTERNS with Option held.
-- **The START/STOP output listed in the menu's legend doesn't exist.**
 -->
 
 ## Gotchas
